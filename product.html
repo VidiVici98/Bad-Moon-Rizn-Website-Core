@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Page - Custom Shirts</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product - Colorize Shirt</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="product-page">
     <section class="product-gallery">
-      <div class="shirt-container">
-        <img id="shirtImage" src="images/shirt-test.webp" alt="Product Shirt" />
+      <div class="shirt-container" id="shirtContainer">
+        <!-- color layer (uses the shirt image as a mask) -->
+        <div id="colorLayer" class="color-layer" aria-hidden="true"></div>
+
+        <!-- your white shirt image (best as PNG with transparent background) -->
+        <img id="shirtImage" class="shirt-img" src="images/shirt-test.webp" alt="White shirt product" />
       </div>
     </section>
 
     <section class="product-details">
       <h1 class="product-title">Customizable Shirt</h1>
       <p class="product-description">
-        Our premium cotton tee lets you pick your perfect color and design.
-        Made to last — soft, breathable, and perfect for everyday wear.
+        Select a color — the shirt will be recolored client-side without additional images.
       </p>
 
-      <div class="color-selector">
-        <h3>Choose Your Color</h3>
-        <div class="color-buttons">
-          <button class="color-btn" data-color="white" title="White"></button>
-          <button class="color-btn" data-color="black" title="Black"></button>
-          <button class="color-btn" data-color="blue" title="Blue"></button>
-          <button class="color-btn" data-color="red" title="Red"></button>
-          <button class="color-btn" data-color="green" title="Green"></button>
-        </div>
+      <div class="color-selector" role="tablist" aria-label="Shirt Colors">
+        <button class="color-btn" data-color="#ffffff" data-name="white" title="White" aria-label="White"></button>
+        <button class="color-btn" data-color="#111111" data-name="black" title="Black" aria-label="Black"></button>
+        <button class="color-btn" data-color="#3b82f6" data-name="blue" title="Blue" aria-label="Blue"></button>
+        <button class="color-btn" data-color="#ef4444" data-name="red" title="Red" aria-label="Red"></button>
+        <button class="color-btn" data-color="#16a34a" data-name="green" title="Green" aria-label="Green"></button>
       </div>
 
       <button class="add-to-cart">Add to Cart</button>
