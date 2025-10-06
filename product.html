@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Page - Custom Shirts</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="product-page">
+    <section class="product-gallery">
+      <div class="shirt-container">
+        <img id="shirtImage" src="images/shirt-test.webp" alt="Product Shirt" />
+      </div>
+    </section>
+
+    <section class="product-details">
+      <h1 class="product-title">Customizable Shirt</h1>
+      <p class="product-description">
+        Our premium cotton tee lets you pick your perfect color and design.
+        Made to last — soft, breathable, and perfect for everyday wear.
+      </p>
+
+      <div class="color-selector">
+        <h3>Choose Your Color</h3>
+        <div class="color-buttons">
+          <button class="color-btn" data-color="white" title="White"></button>
+          <button class="color-btn" data-color="black" title="Black"></button>
+          <button class="color-btn" data-color="blue" title="Blue"></button>
+          <button class="color-btn" data-color="red" title="Red"></button>
+          <button class="color-btn" data-color="green" title="Green"></button>
+        </div>
+      </div>
+
+      <button class="add-to-cart">Add to Cart</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

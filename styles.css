@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f7f8fa;
+  color: #222;
+  padding: 2rem;
+}
+
+.product-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-gallery {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shirt-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.shirt-container img {
+  width: 100%;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.product-details {
+  flex: 1 1 400px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.product-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-description {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.color-selector h3 {
+  margin-bottom: 0.5rem;
+}
+
+.color-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+}
+
+.color-btn[data-color="white"] { background-color: #fff; }
+.color-btn[data-color="black"] { background-color: #222; }
+.color-btn[data-color="blue"] { background-color: #3b82f6; }
+.color-btn[data-color="red"] { background-color: #ef4444; }
+.color-btn[data-color="green"] { background-color: #22c55e; }
+
+.add-to-cart {
+  background-color: #222;
+  color: #fff;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-to-cart:hover {
+  background-color: #444;
+}
+
+/* Optional: subtle animation for when the shirt color changes */
+.shirt-container img.color-change {
+  transform: scale(1.03);
+}
