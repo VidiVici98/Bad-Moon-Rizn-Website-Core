@@ -68,7 +68,6 @@ body {
   scale: .5;
   transform: translateY(-125px);
   z-index: 3; /* on top of color layer and shirt base */
-  background-image: url('images/overlay-test.webp');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -109,6 +108,18 @@ body {
               0 2px 8px rgba(0,0,0,0.08);
   transform: scale(1.12);
 }
+.design-overlay {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
 /* Add to cart */
 .add-to-cart {
   background: linear-gradient(hsla(255, 75%, 50%), hsla(200, 80%, 25%));
@@ -131,6 +142,31 @@ body {
 }
 .shirt-container.no-alpha .shirt-img {
   transition: filter 300ms ease, transform 300ms ease;
+}
+.design-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.design-select {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: linear-gradient(white, #f8f8f8);
+  margin-bottom: 1.2rem;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.design-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
 /* responsive adjustments */
 @media (max-width: 780px) {

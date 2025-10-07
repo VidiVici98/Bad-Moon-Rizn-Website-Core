@@ -117,3 +117,28 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
   };
 }
 detectAlphaSupport(shirtImage);
+// --- Design Selector Logic ---
+const designSelect = document.getElementById('designSelect');
+
+// Create overlay element if not already in DOM
+let designOverlay = document.createElement('img');
+designOverlay.id = 'designOverlay';
+designOverlay.className = 'design-overlay';
+shirtContainer.appendChild(designOverlay);
+
+// Initial overlay
+designOverlay.src = `images/${designSelect.value}`;
+designOverlay.alt = 'Shirt design overlay';
+designOverlay.setAttribute('aria-hidden', 'true');
+
+// Handle changes
+designSelect.addEventListener('change', (e) => {
+  const selected = e.target.value;
+  designOverlay.style.opacity = '0';
+  setTimeout(() => {
+    designOverlay.src = `images/${selected}`;
+    designOverlay.onload = () => {
+      designOverlay.style.opacity = '1';
+    };
+  }, 150);
+});
