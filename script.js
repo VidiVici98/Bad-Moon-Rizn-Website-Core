@@ -1,24 +1,19 @@
-/*
-  Behavior:
-  - Uses a masked colored overlay to recolor the shirt image (recommended; preserves texture).
-  - If the PNG lacks alpha (no transparent background), JS detects that and falls back by
-    applying console guidance and using a simple filter-based tint on the image.
-*/
-
 const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
 const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
-
-// color map (hex) - easy to expand
 const colorMap = {
   white: '#ffffff',
   black: '#111111',
-  blue: '#3b82f6',
-  red: '#ef4444',
-  green: '#16a34a'
+  grey: '#505050',
+  charcoal: '#252525',
+  lightGrey: '#757575',
+  blue: '#3c83f6',
+  lightBlue: '#8cb7f2',
+  garnet: '#7D2935',
+  green: '#205C40',
+  odGreen: '#6B8E23'
 };
-
 // Optional small filter fallbacks for non-alpha images (not perfect; varies by image)
 const fallbackFilters = {
   white: 'none',
@@ -27,42 +22,38 @@ const fallbackFilters = {
   red: 'sepia(1) saturate(6) hue-rotate(-10deg) brightness(.94)',
   green: 'sepia(0.4) saturate(3) hue-rotate(90deg) brightness(.95)'
 };
-
 // set initial color
 let activeName = 'white';
 applyColor('white', true);
-
 // button events
 colorButtons.forEach(btn => {
   const name = btn.dataset.name;
   const hex = btn.dataset.color;
-
   // paint the button to match its color
   btn.style.backgroundColor = hex;
-
   btn.addEventListener('click', () => {
     setActiveButton(btn);
     applyColor(name);
   });
 });
-
 function setActiveButton(btn) {
   colorButtons.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
-
 // small "pop" visual for the overlay
 function pulseColorLayer() {
   colorLayer.classList.add('color-change');
-  setTimeout(() => colorLayer.classList.remove('color-change'), 320);
+  const overlayLayer = document.querySelector('.overlay-layer');
+  if (overlayLayer) overlayLayer.classList.add('color-change');
+  setTimeout(() => {
+    colorLayer.classList.remove('color-change');
+    if (overlayLayer) overlayLayer.classList.remove('color-change');
+  }, 320);
 }
 
-/* Primary function: apply color using the mask-overlay method.
-   If the container has the `.no-alpha` fallback class, we apply CSS filters instead. */
 function applyColor(name, initial = false) {
   const hex = colorMap[name] || '#ffffff';
   activeName = name;
-
   // If mask overlay is available, just change its background color
   if (!shirtContainer.classList.contains('no-alpha')) {
     colorLayer.style.backgroundColor = hex;
@@ -75,16 +66,10 @@ function applyColor(name, initial = false) {
     shirtImage.style.filter = filter;
   }
 }
-
-/* Detect whether the PNG has transparency (alpha).
-   If *no* alpha channel is found we add `.no-alpha` to the container (fallback mode).
-   We sample pixels on a canvas (safest for same-origin images).
-*/
 function detectAlphaSupport(imgEl, sampleStep = 10) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.src = imgEl.src;
-
   img.onload = () => {
     try {
       const w = img.width;
@@ -95,7 +80,6 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
-
       // sample pixels at an interval to avoid heavy loops
       let hasAlpha = false;
       for (let y = 0; y < h; y += sampleStep) {
@@ -109,7 +93,6 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
         }
         if (hasAlpha) break;
       }
-
       if (!hasAlpha) {
         shirtContainer.classList.add('no-alpha');
         console.warn('Shirt image appears to lack transparency (alpha). The mask-based recolor needs a PNG with transparent background. Falling back to a filter-based tint. For best results: export your shirt PNG with a transparent background (PNG-24, alpha).');
@@ -120,7 +103,6 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
         shirtContainer.classList.remove('no-alpha');
         applyColor(activeName);
       }
-
     } catch (err) {
       // CORS or other errors when drawing to canvas
       console.warn('Could not check image alpha (CORS or security restriction). Assuming image has transparency. If colorization fails, ensure the PNG is same-origin and has transparent background.', err);
@@ -128,13 +110,10 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       applyColor(activeName);
     }
   };
-
   img.onerror = () => {
     console.warn('Could not load shirt image for alpha detection. Make sure the path is correct: ', img.src);
     shirtContainer.classList.remove('no-alpha');
     applyColor(activeName);
   };
 }
-
-// run detection (no-op if CORS blocks it — handled in catch)
 detectAlphaSupport(shirtImage);

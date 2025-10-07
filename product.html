@@ -3,39 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Product - Colorize Shirt</title>
+  <title>BadMoonRizn Custom Apparel</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 </head>
 <body>
   <main class="product-page">
     <section class="product-gallery">
       <div class="shirt-container" id="shirtContainer">
-        <!-- color layer (uses the shirt image as a mask) -->
         <div id="colorLayer" class="color-layer" aria-hidden="true"></div>
-
-        <!-- your white shirt image (best as PNG with transparent background) -->
+        <div class="overlay-layer" aria-hidden="true"></div>
         <img id="shirtImage" class="shirt-img" src="images/shirt-test.webp" alt="White shirt product" />
       </div>
     </section>
-
     <section class="product-details">
-      <h1 class="product-title">Customizable Shirt</h1>
+      <h1 class="product-title">Moo-ve Over, Cows!</h1>
       <p class="product-description">
-        Select a color — the shirt will be recolored client-side without additional images.
+        Embrace the spirit of the Toggenburg with this cozy tee! Perfect for goat lovers who want to show off their passion in style.
       </p>
-
       <div class="color-selector" role="tablist" aria-label="Shirt Colors">
         <button class="color-btn" data-color="#ffffff" data-name="white" title="White" aria-label="White"></button>
         <button class="color-btn" data-color="#111111" data-name="black" title="Black" aria-label="Black"></button>
+        <button class="color-btn" data-color="#252525" data-name="charcoal" title="Charcoal" aria-label="Charcoal"></button>
+        <button class="color-btn" data-color="#505050" data-name="grey" title="Grey" aria-label="Grey"></button>
+        <button class="color-btn" data-color="#757575" data-name="lightGrey" title="Light Grey" aria-label="Light Grey"></button>
         <button class="color-btn" data-color="#3b82f6" data-name="blue" title="Blue" aria-label="Blue"></button>
-        <button class="color-btn" data-color="#ef4444" data-name="red" title="Red" aria-label="Red"></button>
-        <button class="color-btn" data-color="#16a34a" data-name="green" title="Green" aria-label="Green"></button>
-      </div>
-
+        <button class="color-btn" data-color="#8cb7f2" data-name="lightBlue" title="Light Blue" aria-label="Light Blue"></button>
+        <button class="color-btn" data-color="#7D2935" data-name="garnet" title="Garnet" aria-label="Garnet"></button>
+        <button class="color-btn" data-color="#205C40" data-name="green" title="Green" aria-label="Green"></button>
+        <button class="color-btn" data-color="#6B8E23" data-name="odGreen" title="Olive Drab" aria-label="Olive Drab"></button>
+       </div>
       <button class="add-to-cart">Add to Cart</button>
     </section>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>
