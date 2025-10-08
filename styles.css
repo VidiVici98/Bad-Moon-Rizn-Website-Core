@@ -107,6 +107,7 @@ body {
   display: flex;
   gap: 0.6rem;
   margin-bottom: 1.2rem;
+  justify-content: center;
 }
 .side-btn {
   padding: 0.5rem 1.2rem;
@@ -163,6 +164,35 @@ body {
   opacity: 1;
   transition: all 0.3s ease;
 }
+.product-type-toggle {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  justify-content: center;
+}
+
+.product-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: linear-gradient(white, #f3f3f3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.product-btn:hover {
+  background: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.product-btn.active {
+  background: #10b981;
+  color: white;
+  border-color: #0c8b65;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+}
+
 /* Add to cart */
 .add-to-cart {
   background: linear-gradient(
@@ -191,7 +221,9 @@ body {
 .design-label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+  margin-top: 2rem;
+  text-align: center;
 }
 .design-select {
   display: block;
@@ -205,6 +237,7 @@ body {
   margin-bottom: 1.2rem;
   box-shadow: 1px 2px 4px rgba(0,0,0,0.1);
   transition: all 0.2s ease;
+  justify-self: center;
 }
 .design-select:focus {
   outline: none;

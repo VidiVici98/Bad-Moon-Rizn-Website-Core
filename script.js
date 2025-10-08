@@ -14,6 +14,7 @@ const colorMap = {
   green: '#205C40',
   odGreen: '#4B5320'
 };
+
 // Optional small filter fallbacks for non-alpha images (not perfect; varies by image)
 const fallbackFilters = {
   white: 'none',
@@ -22,9 +23,58 @@ const fallbackFilters = {
   red: 'sepia(1) saturate(6) hue-rotate(-10deg) brightness(.94)',
   green: 'sepia(0.4) saturate(3) hue-rotate(90deg) brightness(.95)'
 };
+
+// --- Product Type Toggle Logic ---
+const productButtons = Array.from(document.querySelectorAll('.product-btn'));
+const productImages = {
+  shirt: {
+    front: 'images/shirt-test.webp',
+    back: 'images/shirt-test-back.webp'
+  },
+  hoodie: {
+    front: 'images/hoodie-test.webp',
+    back: 'images/hoodie-test-back.webp'
+  }
+};
+
+let currentProduct = 'shirt';
+let currentSide = 'front';
+
+// Handle product toggle
+productButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const product = btn.dataset.product;
+    if (product === currentProduct) return;
+
+    // Update button states
+    productButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Fade out
+    shirtImage.style.opacity = '0';
+    colorLayer.style.opacity = '0';
+
+    setTimeout(() => {
+      const newImage = productImages[product][currentSide];
+      shirtImage.src = newImage;
+
+      colorLayer.style.webkitMaskImage = `url(${newImage})`;
+      colorLayer.style.maskImage = `url(${newImage})`;
+
+      shirtImage.onload = () => {
+        shirtImage.style.opacity = '1';
+        colorLayer.style.opacity = '1';
+      };
+
+      currentProduct = product;
+    }, 180);
+  });
+});
+
 // set initial color
 let activeName = 'white';
 applyColor('white', true);
+
 // button events
 colorButtons.forEach(btn => {
   const name = btn.dataset.name;
@@ -36,10 +86,12 @@ colorButtons.forEach(btn => {
     applyColor(name);
   });
 });
+
 function setActiveButton(btn) {
   colorButtons.forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
+
 // small "pop" visual for the overlay
 function pulseColorLayer() {
   colorLayer.classList.add('color-change');
@@ -66,6 +118,7 @@ function applyColor(name, initial = false) {
     shirtImage.style.filter = filter;
   }
 }
+
 function detectAlphaSupport(imgEl, sampleStep = 10) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -80,13 +133,12 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
-      // sample pixels at an interval to avoid heavy loops
       let hasAlpha = false;
       for (let y = 0; y < h; y += sampleStep) {
         for (let x = 0; x < w; x += sampleStep) {
           const idx = (y * w + x) * 4;
-          const alpha = data[idx + 3]; // alpha 0..255
-          if (alpha < 250) { // some images may have near-opaque anti-aliased edges
+          const alpha = data[idx + 3];
+          if (alpha < 250) {
             hasAlpha = true;
             break;
           }
@@ -95,32 +147,28 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       }
       if (!hasAlpha) {
         shirtContainer.classList.add('no-alpha');
-        console.warn('Shirt image appears to lack transparency (alpha). The mask-based recolor needs a PNG with transparent background. Falling back to a filter-based tint. For best results: export your shirt PNG with a transparent background (PNG-24, alpha).');
-        // re-apply currently active color to use fallback filters
+        console.warn('Shirt image appears to lack transparency (alpha). Falling back to filter-based tint.');
         applyColor(activeName);
       } else {
-        // good: we can use the mask overlay approach
         shirtContainer.classList.remove('no-alpha');
         applyColor(activeName);
       }
     } catch (err) {
-      // CORS or other errors when drawing to canvas
-      console.warn('Could not check image alpha (CORS or security restriction). Assuming image has transparency. If colorization fails, ensure the PNG is same-origin and has transparent background.', err);
+      console.warn('Could not check image alpha (CORS/security). Assuming transparency.', err);
       shirtContainer.classList.remove('no-alpha');
       applyColor(activeName);
     }
   };
   img.onerror = () => {
-    console.warn('Could not load shirt image for alpha detection. Make sure the path is correct: ', img.src);
+    console.warn('Could not load shirt image for alpha detection.', img.src);
     shirtContainer.classList.remove('no-alpha');
     applyColor(activeName);
   };
 }
 detectAlphaSupport(shirtImage);
+
 // --- Design Selector Logic ---
 const designSelect = document.getElementById('designSelect');
-
-// Create overlay element if not already in DOM
 let designOverlay = document.createElement('img');
 designOverlay.id = 'designOverlay';
 designOverlay.className = 'design-overlay';
@@ -142,14 +190,9 @@ designSelect.addEventListener('change', (e) => {
     };
   }, 150);
 });
-// --- Shirt Side Toggle Logic ---
-const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
-const shirtSides = {
-  front: 'images/shirt-test.webp',
-  back: 'images/shirt-test-back.webp'
-};
 
-let currentSide = 'front';
+// --- Side Toggle Logic (Updated) ---
+const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
 
 sideButtons.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -160,17 +203,16 @@ sideButtons.forEach(btn => {
     sideButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    // Fade out shirt image and color layer
+    // Fade out
     shirtImage.style.opacity = '0';
     colorLayer.style.opacity = '0';
 
     setTimeout(() => {
-      // Swap to new shirt image
-      shirtImage.src = shirtSides[side];
-      
-      // Update the color-layer mask to the new image
-      colorLayer.style.webkitMaskImage = `url(${shirtSides[side]})`;
-      colorLayer.style.maskImage = `url(${shirtSides[side]})`;
+      const newImage = productImages[currentProduct][side];
+      shirtImage.src = newImage;
+
+      colorLayer.style.webkitMaskImage = `url(${newImage})`;
+      colorLayer.style.maskImage = `url(${newImage})`;
 
       shirtImage.onload = () => {
         shirtImage.style.opacity = '1';
