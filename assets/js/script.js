@@ -16,7 +16,7 @@ const colorMap = {
   odGreen: '#4B5320'
 };
 
-// Optional small filter fallbacks for non-alpha images (not perfect; varies by image)
+// Optional small filter fallbacks for non-alpha images
 const fallbackFilters = {
   white: 'none',
   black: 'brightness(0) saturate(100%)',
@@ -25,7 +25,7 @@ const fallbackFilters = {
   green: 'sepia(0.4) saturate(3) hue-rotate(90deg) brightness(.95)'
 };
 
-// --- Product Type Toggle Logic ---
+// --- Product Type Toggle ---
 const productButtons = Array.from(document.querySelectorAll('.product-btn'));
 const productImages = {
   shirt: {
@@ -55,20 +55,22 @@ function updateProductPrice() {
   priceElement.textContent = `Price: $${price.toFixed(2)}`;
 }
 
+// --- State ---
 let currentProduct = 'shirt';
 let currentSide = 'front';
 
-// Handle product toggle
+// --- Product Toggle Logic ---
 productButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     const product = btn.dataset.product;
     if (product === currentProduct) return;
 
-    // Update button states
+    // Update active button
     productButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    // Update price display
+    // Update product first, then price
+    currentProduct = product;
     updateProductPrice();
 
     // Fade out
@@ -76,7 +78,7 @@ productButtons.forEach(btn => {
     colorLayer.style.opacity = '0';
 
     setTimeout(() => {
-      const newImage = productImages[product][currentSide];
+      const newImage = productImages[currentProduct][currentSide];
       shirtImage.src = newImage;
 
       colorLayer.style.webkitMaskImage = `url(${newImage})`;
@@ -86,24 +88,35 @@ productButtons.forEach(btn => {
         shirtImage.style.opacity = '1';
         colorLayer.style.opacity = '1';
       };
-
-      currentProduct = product;
     }, 180);
   });
 });
 
-// Set initial color
+// --- Out-of-stock Setup ---
+const outOfStockColors = ['blue']; // list of colors that are currently out of stock
+
+// --- Color Selection ---
 let activeName = 'white';
 applyColor('white', true);
 updateProductPrice();
 
-// Button events
 colorButtons.forEach(btn => {
   const name = btn.dataset.name;
   const hex = btn.dataset.color;
-  // Paint the button to match its color
   btn.style.backgroundColor = hex;
+
+  // Apply out-of-stock class if necessary
+  if (outOfStockColors.includes(name)) {
+    btn.classList.add('out-of-stock');
+  }
+
   btn.addEventListener('click', () => {
+    if (btn.classList.contains('out-of-stock')) {
+      // Show temporary tooltip
+      btn.classList.add('selected');
+      setTimeout(() => btn.classList.remove('selected'), 1200);
+      return; // prevent selection
+    }
     setActiveButton(btn);
     applyColor(name);
   });
@@ -114,7 +127,6 @@ function setActiveButton(btn) {
   btn.classList.add('active');
 }
 
-// Small "pop" visual for the overlay
 function pulseColorLayer() {
   colorLayer.classList.add('color-change');
   const overlayLayer = document.querySelector('.overlay-layer');
@@ -128,19 +140,18 @@ function pulseColorLayer() {
 function applyColor(name, initial = false) {
   const hex = colorMap[name] || '#ffffff';
   activeName = name;
-  // If mask overlay is available, just change its background color
+
   if (!shirtContainer.classList.contains('no-alpha')) {
     colorLayer.style.backgroundColor = hex;
     if (!initial) pulseColorLayer();
-    // Remove any image filters if previously applied
     shirtImage.style.filter = '';
   } else {
-    // Fallback: colorizing via filters (not as accurate; depends on source image)
     const filter = fallbackFilters[name] || 'none';
     shirtImage.style.filter = filter;
   }
 }
 
+// --- Alpha Detection ---
 function detectAlphaSupport(imgEl, sampleStep = 10) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -169,16 +180,14 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       }
       if (!hasAlpha) {
         shirtContainer.classList.add('no-alpha');
-        console.warn(
-          'Shirt image appears to lack transparency (alpha). Falling back to filter-based tint.'
-        );
+        console.warn('Shirt image appears to lack transparency. Using filter-based tint.');
         applyColor(activeName);
       } else {
         shirtContainer.classList.remove('no-alpha');
         applyColor(activeName);
       }
     } catch (err) {
-      console.warn('Could not check image alpha (CORS/security). Assuming transparency.', err);
+      console.warn('Alpha check failed. Assuming transparency.', err);
       shirtContainer.classList.remove('no-alpha');
       applyColor(activeName);
     }
@@ -191,19 +200,17 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
 }
 detectAlphaSupport(shirtImage);
 
-// --- Design Selector Logic ---
+// --- Design Selector ---
 const designSelect = document.getElementById('designSelect');
 let designOverlay = document.createElement('img');
 designOverlay.id = 'designOverlay';
 designOverlay.className = 'design-overlay';
 shirtContainer.appendChild(designOverlay);
 
-// Initial overlay
 designOverlay.src = `assets/images/${designSelect.value}`;
 designOverlay.alt = 'Shirt design overlay';
 designOverlay.setAttribute('aria-hidden', 'true');
 
-// Handle changes
 designSelect.addEventListener('change', (e) => {
   const selected = e.target.value;
   designOverlay.style.opacity = '0';
@@ -215,7 +222,7 @@ designSelect.addEventListener('change', (e) => {
   }, 150);
 });
 
-// --- Side Toggle Logic ---
+// --- Side Toggle ---
 const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
 
 sideButtons.forEach(btn => {
@@ -223,7 +230,7 @@ sideButtons.forEach(btn => {
     const side = btn.dataset.side;
     if (side === currentSide) return;
 
-    // Update button active state
+    // Update button state
     sideButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 

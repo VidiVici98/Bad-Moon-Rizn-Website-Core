@@ -44,24 +44,6 @@ body {
   overflow: hidden;
   background: transparent;
 }
-/* subtle shine sweep */
-.shirt-container::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(120deg, 
-            rgba(255,255,255,0.25) 0%, 
-            rgba(255,255,255,0) 80%);
-  transform: skewX(-25deg);
-  transition: left 1.2s ease;
-  pointer-events: none;
-}
-.shirt-container:hover::before {
-  left: 125%;
-}
 .shirt-img {
   display: block;
   width: 100%;
@@ -123,7 +105,7 @@ body {
   font-size: 2rem; 
   margin-bottom: 0.6rem;
   text-align: center;
-  color: hsla(100, 50%, 20%, .75);
+  color: hsla(100, 50%, 20%, .7);
   text-shadow: 1px 1px 3px purple;
 }
 .product-description { 
@@ -158,22 +140,23 @@ body {
 .product-btn,
 .color-btn {
   border-radius: 6px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: all .3s ease;
+  font-size: 1rem;
 }
 .side-btn,
 .product-btn {
   padding: 0.5rem 1.2rem;
-  border: 1px solid #ccc;
+  border: 1px groove #bbb;
   background: linear-gradient(
-              white, 
+              white,
               #f3f3f3);
   cursor: pointer;
   font-weight: 600;
 }
 .side-btn:hover,
 .product-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 6px rgba(0,0,0,0.15);
+  transform: translateY(-3px);
+  filter: brightness(1.5);
 }
 .side-btn:active,
 .product-btn:active {
@@ -260,7 +243,7 @@ body {
 /* Design selector */
 .design-label {
   display: block;
-  font-weight: 600;
+  font-weight: bold;
   margin-bottom: 0.75rem;
   margin-top: 2rem;
   text-align: center;
@@ -304,6 +287,29 @@ body {
 }
 .product-price.updating {
   opacity: 0;
+}
+/* Out-of-stock state for color or design options */
+.out-of-stock {
+  filter: grayscale(80%) brightness(60%);
+  position: relative;
+  cursor: not-allowed;
+}
+/* Diagonal red slash overlay */
+.color-btn.out-of-stock::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;       /* slightly longer than the button diagonal */
+  height: 2px;       /* thickness of the slash */
+  background-color: red;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+  border-radius: 1px; /* optional, makes line slightly smoother */
+}
+.color-btn.out-of-stock {
+  filter: grayscale(70%) brightness(70%) opacity(50%);
+  cursor: not-allowed;
 }
 /* Responsive Adjustments */
 @media (max-width: 780px) {
