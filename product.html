@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>BadMoonRizn Custom Apparel</title>
   <link rel="stylesheet" href="styles.css" />
+<!--Web Font Styles-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
@@ -20,17 +21,20 @@
     </section>
     <section class="product-details">
       <h1 class="product-title">Moo-ve Over, Cows!</h1>
-      <p class="product-description">
-        Embrace the spirit of the Toggenburg with this cozy tee! Perfect for goat lovers who want to show off their passion in style.
-      </p>
+      <p class="product-description">Embrace the spirit of the Toggenburg with this cozy tee! Perfect for goat lovers who want to show off their passion in style.</p>
       <label for="designSelect" class="design-label">Select Design:</label>
-<select id="designSelect" class="design-select">
-  <option value="overlay-test.webp">Halloween Goats</option>
-  <option value="overlay-test-2.webp">Goats Too</option>
-  <option value="overlay-test-3.webp">More Goats</option>
-</select>
-
+      <select id="designSelect" class="design-select">
+      <!--Design Overlays-->
+        <option value="overlay-test.webp">Its A Togg Thing</option>
+        <option value="overlay-test-2.webp">Haunted By Goats</option>
+        <option value="overlay-test-3.webp">Son Of A Buck Doe-Nut</option>
+      </select>
+      <div class="shirt-side-toggle" role="group" aria-label="Shirt side selection">
+        <button class="side-btn active" data-side="front">Front</button>
+        <button class="side-btn" data-side="back">Back</button>
+      </div>
       <div class="color-selector" role="tablist" aria-label="Shirt Colors">
+      <!--Apparel Color Overlays-->
         <button class="color-btn" data-color="#ffffff" data-name="white" title="White" aria-label="White"></button>
         <button class="color-btn" data-color="#111111" data-name="black" title="Black" aria-label="Black"></button>
         <button class="color-btn" data-color="#252525" data-name="charcoal" title="Charcoal" aria-label="Charcoal"></button>
@@ -40,7 +44,7 @@
         <button class="color-btn" data-color="#8cb7f2" data-name="lightBlue" title="Light Blue" aria-label="Light Blue"></button>
         <button class="color-btn" data-color="#7D2935" data-name="garnet" title="Garnet" aria-label="Garnet"></button>
         <button class="color-btn" data-color="#205C40" data-name="green" title="Green" aria-label="Green"></button>
-        <button class="color-btn" data-color="#6B8E23" data-name="odGreen" title="Olive Drab" aria-label="Olive Drab"></button>
+        <button class="color-btn" data-color="#4B5320" data-name="odGreen" title="Olive Drab" aria-label="Olive Drab"></button>
        </div>
       <button class="add-to-cart">Add to Cart</button>
     </section>

@@ -12,7 +12,7 @@ const colorMap = {
   lightBlue: '#8cb7f2',
   garnet: '#7D2935',
   green: '#205C40',
-  odGreen: '#6B8E23'
+  odGreen: '#4B5320'
 };
 // Optional small filter fallbacks for non-alpha images (not perfect; varies by image)
 const fallbackFilters = {
@@ -141,4 +141,43 @@ designSelect.addEventListener('change', (e) => {
       designOverlay.style.opacity = '1';
     };
   }, 150);
+});
+// --- Shirt Side Toggle Logic ---
+const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
+const shirtSides = {
+  front: 'images/shirt-test.webp',
+  back: 'images/shirt-test-back.webp'
+};
+
+let currentSide = 'front';
+
+sideButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const side = btn.dataset.side;
+    if (side === currentSide) return;
+
+    // Update button active state
+    sideButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Fade out shirt image and color layer
+    shirtImage.style.opacity = '0';
+    colorLayer.style.opacity = '0';
+
+    setTimeout(() => {
+      // Swap to new shirt image
+      shirtImage.src = shirtSides[side];
+      
+      // Update the color-layer mask to the new image
+      colorLayer.style.webkitMaskImage = `url(${shirtSides[side]})`;
+      colorLayer.style.maskImage = `url(${shirtSides[side]})`;
+
+      shirtImage.onload = () => {
+        shirtImage.style.opacity = '1';
+        colorLayer.style.opacity = '1';
+      };
+
+      currentSide = side;
+    }, 180);
+  });
 });
