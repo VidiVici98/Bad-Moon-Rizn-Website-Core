@@ -2,6 +2,7 @@ const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
 const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
+
 const colorMap = {
   white: '#ffffff',
   black: '#111111',
@@ -28,14 +29,31 @@ const fallbackFilters = {
 const productButtons = Array.from(document.querySelectorAll('.product-btn'));
 const productImages = {
   shirt: {
-    front: 'images/shirt-test.webp',
-    back: 'images/shirt-test-back.webp'
+    front: '/assets/images/shirt-test.webp',
+    back: '/assets/images/shirt-test-back.webp'
   },
   hoodie: {
-    front: 'images/hoodie-test.webp',
-    back: 'images/hoodie-test-back.webp'
+    front: '/assets/images/hoodie-test.webp',
+    back: '/assets/images/hoodie-test-back.webp'
   }
 };
+
+// --- Pricing Setup ---
+const basePrices = {
+  shirt: 14.99,
+  hoodie: 29.99
+};
+
+const priceElement = document.createElement('p');
+priceElement.classList.add('product-price');
+document
+  .querySelector('.product-details')
+  .insertBefore(priceElement, document.querySelector('.add-to-cart'));
+
+function updateProductPrice() {
+  const price = basePrices[currentProduct];
+  priceElement.textContent = `Price: $${price.toFixed(2)}`;
+}
 
 let currentProduct = 'shirt';
 let currentSide = 'front';
@@ -49,6 +67,9 @@ productButtons.forEach(btn => {
     // Update button states
     productButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+
+    // Update price display
+    updateProductPrice();
 
     // Fade out
     shirtImage.style.opacity = '0';
@@ -71,15 +92,16 @@ productButtons.forEach(btn => {
   });
 });
 
-// set initial color
+// Set initial color
 let activeName = 'white';
 applyColor('white', true);
+updateProductPrice();
 
-// button events
+// Button events
 colorButtons.forEach(btn => {
   const name = btn.dataset.name;
   const hex = btn.dataset.color;
-  // paint the button to match its color
+  // Paint the button to match its color
   btn.style.backgroundColor = hex;
   btn.addEventListener('click', () => {
     setActiveButton(btn);
@@ -92,7 +114,7 @@ function setActiveButton(btn) {
   btn.classList.add('active');
 }
 
-// small "pop" visual for the overlay
+// Small "pop" visual for the overlay
 function pulseColorLayer() {
   colorLayer.classList.add('color-change');
   const overlayLayer = document.querySelector('.overlay-layer');
@@ -110,10 +132,10 @@ function applyColor(name, initial = false) {
   if (!shirtContainer.classList.contains('no-alpha')) {
     colorLayer.style.backgroundColor = hex;
     if (!initial) pulseColorLayer();
-    // remove any image filters if previously applied
+    // Remove any image filters if previously applied
     shirtImage.style.filter = '';
   } else {
-    // fallback: colorizing via filters (not as accurate; depends on source image)
+    // Fallback: colorizing via filters (not as accurate; depends on source image)
     const filter = fallbackFilters[name] || 'none';
     shirtImage.style.filter = filter;
   }
@@ -147,7 +169,9 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
       }
       if (!hasAlpha) {
         shirtContainer.classList.add('no-alpha');
-        console.warn('Shirt image appears to lack transparency (alpha). Falling back to filter-based tint.');
+        console.warn(
+          'Shirt image appears to lack transparency (alpha). Falling back to filter-based tint.'
+        );
         applyColor(activeName);
       } else {
         shirtContainer.classList.remove('no-alpha');
@@ -175,7 +199,7 @@ designOverlay.className = 'design-overlay';
 shirtContainer.appendChild(designOverlay);
 
 // Initial overlay
-designOverlay.src = `images/${designSelect.value}`;
+designOverlay.src = `assets/images/${designSelect.value}`;
 designOverlay.alt = 'Shirt design overlay';
 designOverlay.setAttribute('aria-hidden', 'true');
 
@@ -184,14 +208,14 @@ designSelect.addEventListener('change', (e) => {
   const selected = e.target.value;
   designOverlay.style.opacity = '0';
   setTimeout(() => {
-    designOverlay.src = `images/${selected}`;
+    designOverlay.src = `assets/images/${selected}`;
     designOverlay.onload = () => {
       designOverlay.style.opacity = '1';
     };
   }, 150);
 });
 
-// --- Side Toggle Logic (Updated) ---
+// --- Side Toggle Logic ---
 const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
 
 sideButtons.forEach(btn => {

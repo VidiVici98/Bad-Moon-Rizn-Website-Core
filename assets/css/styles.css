@@ -1,5 +1,6 @@
 /* Page Styles Reset */
-* { box-sizing: border-box; 
+* { 
+  box-sizing: border-box; 
   margin: 0; 
   padding: 0;
 }
@@ -11,11 +12,13 @@ body {
   color: #111;
   padding: 2rem;
 }
+/* Typography */
 .luckiest-guy-regular {
   font-family: "Luckiest Guy", cursive;
   font-weight: 400;
   font-style: normal;
 }
+/* Layout */
 .product-page {
   max-width: 1100px;
   margin: 0 auto;
@@ -24,25 +27,47 @@ body {
   align-items: flex-start;
   flex-wrap: wrap;
 }
-/* gallery */
+/* Gallery */
 .product-gallery { 
   flex: 1 1 420px;
-   display:flex; 
-   justify-content:center; 
-   align-items:center;
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
 }
+/* Shirt container and polish */
 .shirt-container {
   position: relative;
   width: 100%;
   max-width: 420px;
   aspect-ratio: 1 / 1.1;
+  display: inline-block;
+  overflow: hidden;
+  background: transparent;
+}
+/* subtle shine sweep */
+.shirt-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, 
+            rgba(255,255,255,0.25) 0%, 
+            rgba(255,255,255,0) 80%);
+  transform: skewX(-25deg);
+  transition: left 1.2s ease;
+  pointer-events: none;
+}
+.shirt-container:hover::before {
+  left: 125%;
 }
 .shirt-img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 300ms ease;
+  transition: transform 300ms ease, opacity 0.25s ease;
   will-change: transform;
   position: relative;
   z-index: 1;
@@ -60,17 +85,19 @@ body {
   transition: all 300ms ease;
   pointer-events: none;
   mix-blend-mode: multiply;
-  -webkit-mask-image: url('images/shirt-test.webp');
+  -webkit-mask-image: url('/assets/images/shirt-test.webp');
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  mask-image: url('images/shirt-test.webp');
+  mask-image: url('/assets/images/shirt-test.webp');
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
   transform-origin: center;
 }
-.color-layer.color-change { transform: scale(1.01); }
+.color-layer.color-change { 
+  transform: scale(1.01); 
+}
 .overlay-layer {
   position: absolute;
   inset: 0;
@@ -82,7 +109,7 @@ body {
   pointer-events: none;
   opacity: 1;
 }
-/* product details */
+/* Product Details */
 .product-details {
   flex: 1 1 360px;
   background: white;
@@ -103,24 +130,54 @@ body {
   color: #555; 
   margin-bottom: 1rem;
 }
-.shirt-side-toggle {
+/* Control Groups */
+.control-group {
+  margin-top: 1rem;
+}
+.control-group h4 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.button-row, .color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+/* Toggle Buttons */
+.shirt-side-toggle,
+.product-type-toggle {
   display: flex;
   gap: 0.6rem;
   margin-bottom: 1.2rem;
   justify-content: center;
 }
-.side-btn {
-  padding: 0.5rem 1.2rem;
+.side-btn,
+.product-btn,
+.color-btn {
   border-radius: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.side-btn,
+.product-btn {
+  padding: 0.5rem 1.2rem;
   border: 1px solid #ccc;
-  background: linear-gradient(white, #f3f3f3);
+  background: linear-gradient(
+              white, 
+              #f3f3f3);
   cursor: pointer;
-  transition: all 0.2s ease;
   font-weight: 600;
 }
-.side-btn:hover {
-  background: #f9f9f9;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+.side-btn:hover,
+.product-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 6px rgba(0,0,0,0.15);
+}
+.side-btn:active,
+.product-btn:active {
+  transform: scale(0.97);
 }
 .side-btn.active {
   background: #3b82f6;
@@ -128,10 +185,18 @@ body {
   border-color: #2a64c4;
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
+.product-btn.active {
+  background: #10b981;
+  color: white;
+  border-color: #0c8b65;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+}
+/* Color Selector */
 .color-selector { 
-  display:flex; 
-  gap:0.6rem; 
-  margin-bottom:1.2rem; 
+  display: flex; 
+  gap: 0.6rem; 
+  margin-bottom: 1.2rem; 
+  justify-content: center;
 }
 .color-btn {
   width: 36px;
@@ -143,6 +208,7 @@ body {
 }
 .color-btn:hover { 
   transform: scale(1.08); 
+  box-shadow: 0 0 6px rgba(0,0,0,0.15);
 }
 .color-btn:focus { 
   outline: 3px solid rgba(59,130,246,0.2); 
@@ -152,6 +218,7 @@ body {
               0 2px 8px rgba(0,0,0,0.08);
   transform: scale(1.12);
 }
+/* Design Overlay */
 .design-overlay {
   position: absolute;
   transform: translate(100px, 50px);
@@ -164,36 +231,7 @@ body {
   opacity: 1;
   transition: all 0.3s ease;
 }
-.product-type-toggle {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 1.2rem;
-  justify-content: center;
-}
-
-.product-btn {
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: linear-gradient(white, #f3f3f3);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-weight: 600;
-}
-
-.product-btn:hover {
-  background: #f9f9f9;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-}
-
-.product-btn.active {
-  background: #10b981;
-  color: white;
-  border-color: #0c8b65;
-  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
-}
-
-/* Add to cart */
+/* Add to Cart */
 .add-to-cart {
   background: linear-gradient(
               hsla(255, 75%, 50%),
@@ -212,12 +250,14 @@ body {
   filter: brightness(1.5);
   box-shadow: 2px 3px 8px hsla(255, 50%, 0%, .35);
 }
+/* No alpha fallback */
 .shirt-container.no-alpha .color-layer {
   display: none;
 }
 .shirt-container.no-alpha .shirt-img {
   transition: all 300ms ease;
 }
+/* Design selector */
 .design-label {
   display: block;
   font-weight: 600;
@@ -233,7 +273,9 @@ body {
   font-size: 1rem;
   border-radius: 8px;
   border: 1px groove #bbb;
-  background: linear-gradient(#f1f1f1, #f8f8f8);
+  background: linear-gradient(
+              #f1f1f1, 
+              #f8f8f8);
   margin-bottom: 1.2rem;
   box-shadow: 1px 2px 4px rgba(0,0,0,0.1);
   transition: all 0.2s ease;
@@ -244,7 +286,26 @@ body {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
-/* responsive adjustments */
+/* Product price with subtle fade animation */
+.product-price {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, 
+              #f3f3f3, 
+              #fafafa);
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.5rem;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.05);
+  transition: opacity 0.2s ease;
+}
+.product-price.updating {
+  opacity: 0;
+}
+/* Responsive Adjustments */
 @media (max-width: 780px) {
   .product-page { 
     padding: 0 1rem; 
