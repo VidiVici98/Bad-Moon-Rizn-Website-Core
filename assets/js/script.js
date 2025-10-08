@@ -59,6 +59,19 @@ function updateProductPrice() {
 let currentProduct = 'shirt';
 let currentSide = 'front';
 
+// --- Overlays Setup ---
+let hoodOverlay = document.createElement('img');
+hoodOverlay.id = 'hoodOverlay';
+hoodOverlay.className = 'hood-overlay';
+hoodOverlay.style.display = 'none';
+shirtContainer.appendChild(hoodOverlay);
+
+let frontStringsOverlay = document.createElement('img');
+frontStringsOverlay.id = 'frontStringsOverlay';
+frontStringsOverlay.className = 'front-strings-overlay';
+frontStringsOverlay.style.display = 'none';
+shirtContainer.appendChild(frontStringsOverlay);
+
 // --- Product Toggle Logic ---
 productButtons.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -69,13 +82,14 @@ productButtons.forEach(btn => {
     productButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    // Update product first, then price
     currentProduct = product;
     updateProductPrice();
 
     // Fade out
     shirtImage.style.opacity = '0';
     colorLayer.style.opacity = '0';
+    hoodOverlay.style.opacity = '0';
+    frontStringsOverlay.style.opacity = '0';
 
     setTimeout(() => {
       const newImage = productImages[currentProduct][currentSide];
@@ -87,6 +101,24 @@ productButtons.forEach(btn => {
       shirtImage.onload = () => {
         shirtImage.style.opacity = '1';
         colorLayer.style.opacity = '1';
+
+        // --- Show overlays depending on product + side ---
+        if (currentProduct === 'hoodie') {
+          if (currentSide === 'back') {
+            hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
+            hoodOverlay.style.display = 'block';
+            hoodOverlay.style.opacity = '1';
+            frontStringsOverlay.style.display = 'none';
+          } else if (currentSide === 'front') {
+            frontStringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
+            frontStringsOverlay.style.display = 'block';
+            frontStringsOverlay.style.opacity = '1';
+            hoodOverlay.style.display = 'none';
+          }
+        } else {
+          hoodOverlay.style.display = 'none';
+          frontStringsOverlay.style.display = 'none';
+        }
       };
     }, 180);
   });
@@ -237,6 +269,8 @@ sideButtons.forEach(btn => {
     // Fade out
     shirtImage.style.opacity = '0';
     colorLayer.style.opacity = '0';
+    hoodOverlay.style.opacity = '0';
+    frontStringsOverlay.style.opacity = '0';
 
     setTimeout(() => {
       const newImage = productImages[currentProduct][side];
@@ -248,9 +282,81 @@ sideButtons.forEach(btn => {
       shirtImage.onload = () => {
         shirtImage.style.opacity = '1';
         colorLayer.style.opacity = '1';
+
+        // --- Show overlays depending on product + side ---
+        if (currentProduct === 'hoodie') {
+          if (side === 'back') {
+            hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
+            hoodOverlay.style.display = 'block';
+            hoodOverlay.style.opacity = '1';
+            frontStringsOverlay.style.display = 'none';
+          } else if (side === 'front') {
+            frontStringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
+            frontStringsOverlay.style.display = 'block';
+            frontStringsOverlay.style.opacity = '1';
+            hoodOverlay.style.display = 'none';
+          }
+        } else {
+          hoodOverlay.style.display = 'none';
+          frontStringsOverlay.style.display = 'none';
+        }
       };
 
       currentSide = side;
     }, 180);
   });
+});
+
+// --- Request Modal ---
+const modalHTML = `
+<div id="requestModal" class="request-modal">
+  <div class="request-modal-content">
+    <span id="closeRequestModal" class="request-modal-close">&times;</span>
+    <h3>Request a New Color or Design</h3>
+    <form id="requestForm">
+      <label>
+        Your Name (optional):
+        <input type="text" name="name" placeholder="John Doe">
+      </label>
+      <label>
+        Email (optional):
+        <input type="email" name="email" placeholder="you@example.com">
+      </label>
+      <label>
+        Product Type:
+        <select name="product">
+          <option value="shirt">Shirt</option>
+          <option value="hoodie">Hoodie</option>
+        </select>
+      </label>
+      <label>
+        Desired Color/Design:
+        <input type="text" name="request" placeholder="e.g., Purple / New Goat Design">
+      </label>
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+</div>
+`;
+document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+document.getElementById('requestOptionBtn').addEventListener('click', () => {
+  document.getElementById('requestModal').style.display = 'flex';
+});
+
+document.getElementById('closeRequestModal').addEventListener('click', () => {
+  document.getElementById('requestModal').style.display = 'none';
+});
+
+document.getElementById('requestModal').addEventListener('click', (e) => {
+  if (e.target.id === 'requestModal') {
+    document.getElementById('requestModal').style.display = 'none';
+  }
+});
+
+document.getElementById('requestForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert("Thanks! We'll consider your request.");
+  document.getElementById('requestModal').style.display = 'none';
+  e.target.reset();
 });
