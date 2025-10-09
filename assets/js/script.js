@@ -1,8 +1,10 @@
+// Full product JS - complete copy-paste
 const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
 const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
 
+// Color map
 const colorMap = {
   white: '#ffffff',
   black: '#111111',
@@ -44,146 +46,51 @@ const basePrices = {
   hoodie: 29.99
 };
 
+// Insert price element
 const priceElement = document.createElement('p');
 priceElement.classList.add('product-price');
-document
-  .querySelector('.product-details')
-  .insertBefore(priceElement, document.querySelector('.add-to-cart'));
-
+const detailsEl = document.querySelector('.product-details');
+const addToCartBtn = document.querySelector('.add-to-cart');
+if (detailsEl && addToCartBtn) {
+  detailsEl.insertBefore(priceElement, addToCartBtn);
+}
 function updateProductPrice() {
   const price = basePrices[currentProduct];
-  priceElement.textContent = `Price: $${price.toFixed(2)}`;
+  if (priceElement) priceElement.textContent = `Price: $${price.toFixed(2)}`;
 }
 
 // --- State ---
 let currentProduct = 'shirt';
 let currentSide = 'front';
+let activeName = 'white';
 
-// --- Overlays Setup ---
+// --- Overlays Setup (hood back + front strings + design overlay) ---
 let hoodOverlay = document.createElement('img');
 hoodOverlay.id = 'hoodOverlay';
 hoodOverlay.className = 'hood-overlay';
 hoodOverlay.style.display = 'none';
+hoodOverlay.style.opacity = '0';
 shirtContainer.appendChild(hoodOverlay);
 
 let frontStringsOverlay = document.createElement('img');
 frontStringsOverlay.id = 'frontStringsOverlay';
 frontStringsOverlay.className = 'front-strings-overlay';
 frontStringsOverlay.style.display = 'none';
+frontStringsOverlay.style.opacity = '0';
 shirtContainer.appendChild(frontStringsOverlay);
 
-// --- Product Toggle Logic ---
-productButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const product = btn.dataset.product;
-    if (product === currentProduct) return;
+let designOverlay = document.createElement('img');
+designOverlay.id = 'designOverlay';
+designOverlay.className = 'design-overlay';
+designOverlay.style.opacity = '0';
+shirtContainer.appendChild(designOverlay);
 
-    // Update active button
-    productButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+// Preload hood & strings images to reduce flicker
+const _preload = (src) => { const i = new Image(); i.src = src; };
+_preload('/assets/images/hoodie-test-back-hood.webp');
+_preload('/assets/images/hoodie-test-strings.webp');
 
-    currentProduct = product;
-    updateProductPrice();
-
-    // Fade out
-    shirtImage.style.opacity = '0';
-    colorLayer.style.opacity = '0';
-    hoodOverlay.style.opacity = '0';
-    frontStringsOverlay.style.opacity = '0';
-
-    setTimeout(() => {
-      const newImage = productImages[currentProduct][currentSide];
-      shirtImage.src = newImage;
-
-      colorLayer.style.webkitMaskImage = `url(${newImage})`;
-      colorLayer.style.maskImage = `url(${newImage})`;
-
-      shirtImage.onload = () => {
-        shirtImage.style.opacity = '1';
-        colorLayer.style.opacity = '1';
-
-        // --- Show overlays depending on product + side ---
-        if (currentProduct === 'hoodie') {
-          if (currentSide === 'back') {
-            hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
-            hoodOverlay.style.display = 'block';
-            hoodOverlay.style.opacity = '1';
-            frontStringsOverlay.style.display = 'none';
-          } else if (currentSide === 'front') {
-            frontStringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
-            frontStringsOverlay.style.display = 'block';
-            frontStringsOverlay.style.opacity = '1';
-            hoodOverlay.style.display = 'none';
-          }
-        } else {
-          hoodOverlay.style.display = 'none';
-          frontStringsOverlay.style.display = 'none';
-        }
-      };
-    }, 180);
-  });
-});
-
-// --- Out-of-stock Setup ---
-const outOfStockColors = ['blue']; // list of colors that are currently out of stock
-
-// --- Color Selection ---
-let activeName = 'white';
-applyColor('white', true);
-updateProductPrice();
-
-colorButtons.forEach(btn => {
-  const name = btn.dataset.name;
-  const hex = btn.dataset.color;
-  btn.style.backgroundColor = hex;
-
-  // Apply out-of-stock class if necessary
-  if (outOfStockColors.includes(name)) {
-    btn.classList.add('out-of-stock');
-  }
-
-  btn.addEventListener('click', () => {
-    if (btn.classList.contains('out-of-stock')) {
-      // Show temporary tooltip
-      btn.classList.add('selected');
-      setTimeout(() => btn.classList.remove('selected'), 1200);
-      return; // prevent selection
-    }
-    setActiveButton(btn);
-    applyColor(name);
-  });
-});
-
-function setActiveButton(btn) {
-  colorButtons.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function pulseColorLayer() {
-  colorLayer.classList.add('color-change');
-  const overlayLayer = document.querySelector('.overlay-layer');
-  if (overlayLayer) overlayLayer.classList.add('color-change');
-  setTimeout(() => {
-    colorLayer.classList.remove('color-change');
-    if (overlayLayer) overlayLayer.classList.remove('color-change');
-  }, 320);
-}
-
-function applyColor(name, initial = false) {
-  const hex = colorMap[name] || '#ffffff';
-  activeName = name;
-
-  if (!shirtContainer.classList.contains('no-alpha')) {
-    colorLayer.style.backgroundColor = hex;
-    if (!initial) pulseColorLayer();
-    shirtImage.style.filter = '';
-  } else {
-    const filter = fallbackFilters[name] || 'none';
-    shirtImage.style.filter = filter;
-  }
-}
-
-// --- Alpha Detection ---
+// --- Alpha detection (keeps fallback behavior) ---
 function detectAlphaSupport(imgEl, sampleStep = 10) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -230,47 +137,172 @@ function detectAlphaSupport(imgEl, sampleStep = 10) {
     applyColor(activeName);
   };
 }
+
+// Run initial alpha detection for the default image
 detectAlphaSupport(shirtImage);
 
-// --- Design Selector ---
-const designSelect = document.getElementById('designSelect');
-let designOverlay = document.createElement('img');
-designOverlay.id = 'designOverlay';
-designOverlay.className = 'design-overlay';
-shirtContainer.appendChild(designOverlay);
+// --- Color selection & out-of-stock setup ---
+const outOfStockColors = ['blue']; // mark blue OOS
 
-designOverlay.src = `assets/images/${designSelect.value}`;
-designOverlay.alt = 'Shirt design overlay';
-designOverlay.setAttribute('aria-hidden', 'true');
+function setActiveButton(btn) {
+  colorButtons.forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
 
-designSelect.addEventListener('change', (e) => {
-  const selected = e.target.value;
-  designOverlay.style.opacity = '0';
+function pulseColorLayer() {
+  colorLayer.classList.add('color-change');
+  const overlayLayer = document.querySelector('.overlay-layer');
+  if (overlayLayer) overlayLayer.classList.add('color-change');
   setTimeout(() => {
-    designOverlay.src = `assets/images/${selected}`;
-    designOverlay.onload = () => {
-      designOverlay.style.opacity = '1';
-    };
-  }, 150);
+    colorLayer.classList.remove('color-change');
+    if (overlayLayer) overlayLayer.classList.remove('color-change');
+  }, 320);
+}
+
+function applyColor(name, initial = false) {
+  const hex = colorMap[name] || '#ffffff';
+  activeName = name;
+  if (!shirtContainer.classList.contains('no-alpha')) {
+    colorLayer.style.backgroundColor = hex;
+    if (!initial) pulseColorLayer();
+    // clear filter fallback
+    shirtImage.style.filter = '';
+  } else {
+    // fallback for non-alpha images
+    const filter = fallbackFilters[name] || 'none';
+    shirtImage.style.filter = filter;
+  }
+}
+
+// initialize color buttons
+colorButtons.forEach(btn => {
+  const name = btn.dataset.name;
+  const hex = btn.dataset.color;
+  if (hex) btn.style.backgroundColor = hex;
+
+  if (outOfStockColors.includes(name)) {
+    btn.classList.add('out-of-stock');
+  }
+
+  btn.addEventListener('click', (e) => {
+    if (btn.classList.contains('out-of-stock')) {
+      // quick feedback
+      btn.classList.add('selected');
+      setTimeout(() => btn.classList.remove('selected'), 1200);
+      return;
+    }
+    setActiveButton(btn);
+    applyColor(name);
+  });
 });
 
-// --- Side Toggle ---
-const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
+// set initial active color button if present
+const initialBtn = document.querySelector(`.color-btn[data-name="${activeName}"]`);
+if (initialBtn) setActiveButton(initialBtn);
+applyColor(activeName, true);
 
+// --- Design selector setup ---
+const designSelect = document.getElementById('designSelect');
+if (designSelect) {
+  designOverlay.src = `/assets/images/${designSelect.value}`;
+  designOverlay.alt = 'Shirt design overlay';
+  designOverlay.setAttribute('aria-hidden', 'true');
+  designOverlay.style.opacity = '1'; // show by default after load
+  designOverlay.onload = () => { designOverlay.style.opacity = '1'; };
+
+  designSelect.addEventListener('change', (e) => {
+    const selected = e.target.value;
+    // fade design out, then change, then fade in
+    designOverlay.style.opacity = '0';
+    setTimeout(() => {
+      designOverlay.src = `/assets/images/${selected}`;
+      designOverlay.onload = () => {
+        designOverlay.style.opacity = '1';
+      };
+    }, 150);
+  });
+}
+
+// --- Product toggle logic (shirt vs hoodie) ---
+productButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const product = btn.dataset.product;
+    if (!product || product === currentProduct) return;
+
+    // update active visual
+    productButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // set product, update price right away
+    currentProduct = product;
+    updateProductPrice();
+
+    // fade out everything that should toggle
+    [shirtImage, colorLayer, designOverlay, hoodOverlay, frontStringsOverlay].forEach(el => {
+      if (el) el.style.opacity = '0';
+    });
+
+    // small timeout to let fade play
+    setTimeout(() => {
+      const newImage = productImages[currentProduct][currentSide];
+      shirtImage.src = newImage;
+
+      // update mask on color layer to new image (so color mask matches)
+      colorLayer.style.webkitMaskImage = `url(${newImage})`;
+      colorLayer.style.maskImage = `url(${newImage})`;
+
+      // re-check alpha for the new apparel image
+      detectAlphaSupport(shirtImage);
+
+      shirtImage.onload = () => {
+        // fade apparel layers and design back in
+        [shirtImage, colorLayer, designOverlay].forEach(el => {
+          if (el) el.style.opacity = '1';
+        });
+
+        // Show/hide overlays depending on product + side
+        if (currentProduct === 'hoodie') {
+          if (currentSide === 'back') {
+            hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
+            hoodOverlay.style.display = 'block';
+            // small timeout gives display change a chance before opacity transition
+            setTimeout(() => hoodOverlay.style.opacity = '1', 10);
+            frontStringsOverlay.style.display = 'none';
+          } else if (currentSide === 'front') {
+            frontStringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
+            frontStringsOverlay.style.display = 'block';
+            setTimeout(() => frontStringsOverlay.style.opacity = '1', 10);
+            hoodOverlay.style.display = 'none';
+          }
+        } else {
+          // hide hoodie-specific overlays
+          hoodOverlay.style.opacity = '0';
+          frontStringsOverlay.style.opacity = '0';
+          // remove after fade to avoid pointer/stack problems
+          setTimeout(() => {
+            hoodOverlay.style.display = 'none';
+            frontStringsOverlay.style.display = 'none';
+          }, 310);
+        }
+      };
+    }, 180);
+  });
+});
+
+// --- Side toggle (front/back) ---
+const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
 sideButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     const side = btn.dataset.side;
-    if (side === currentSide) return;
+    if (!side || side === currentSide) return;
 
-    // Update button state
     sideButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
-    // Fade out
-    shirtImage.style.opacity = '0';
-    colorLayer.style.opacity = '0';
-    hoodOverlay.style.opacity = '0';
-    frontStringsOverlay.style.opacity = '0';
+    // fade out layers
+    [shirtImage, colorLayer, designOverlay, hoodOverlay, frontStringsOverlay].forEach(el => {
+      if (el) el.style.opacity = '0';
+    });
 
     setTimeout(() => {
       const newImage = productImages[currentProduct][side];
@@ -279,26 +311,38 @@ sideButtons.forEach(btn => {
       colorLayer.style.webkitMaskImage = `url(${newImage})`;
       colorLayer.style.maskImage = `url(${newImage})`;
 
-      shirtImage.onload = () => {
-        shirtImage.style.opacity = '1';
-        colorLayer.style.opacity = '1';
+      // re-check alpha for the new apparel image
+      detectAlphaSupport(shirtImage);
 
-        // --- Show overlays depending on product + side ---
+      shirtImage.onload = () => {
+        // fade apparel & design back in
+        [shirtImage, colorLayer, designOverlay].forEach(el => {
+          if (el) el.style.opacity = '1';
+        });
+
+        // handle overlays for hoodie
         if (currentProduct === 'hoodie') {
           if (side === 'back') {
             hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
             hoodOverlay.style.display = 'block';
-            hoodOverlay.style.opacity = '1';
+            setTimeout(() => hoodOverlay.style.opacity = '1', 10);
+            frontStringsOverlay.style.opacity = '0';
             frontStringsOverlay.style.display = 'none';
           } else if (side === 'front') {
             frontStringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
             frontStringsOverlay.style.display = 'block';
-            frontStringsOverlay.style.opacity = '1';
-            hoodOverlay.style.display = 'none';
+            setTimeout(() => frontStringsOverlay.style.opacity = '1', 10);
+            hoodOverlay.style.opacity = '0';
+            setTimeout(() => hoodOverlay.style.display = 'none', 310);
           }
         } else {
-          hoodOverlay.style.display = 'none';
-          frontStringsOverlay.style.display = 'none';
+          // hide any hoodie overlays when not hoodie
+          hoodOverlay.style.opacity = '0';
+          frontStringsOverlay.style.opacity = '0';
+          setTimeout(() => {
+            hoodOverlay.style.display = 'none';
+            frontStringsOverlay.style.display = 'none';
+          }, 310);
         }
       };
 
@@ -307,11 +351,11 @@ sideButtons.forEach(btn => {
   });
 });
 
-// --- Request Modal ---
+// --- Request Modal (inline request button previously added in HTML) ---
 const modalHTML = `
-<div id="requestModal" class="request-modal">
+<div id="requestModal" class="request-modal" aria-hidden="true">
   <div class="request-modal-content">
-    <span id="closeRequestModal" class="request-modal-close">&times;</span>
+    <span id="closeRequestModal" class="request-modal-close" role="button" aria-label="Close">&times;</span>
     <h3>Request a New Color or Design</h3>
     <form id="requestForm">
       <label>
@@ -340,23 +384,48 @@ const modalHTML = `
 `;
 document.body.insertAdjacentHTML('beforeend', modalHTML);
 
-document.getElementById('requestOptionBtn').addEventListener('click', () => {
-  document.getElementById('requestModal').style.display = 'flex';
-});
+// Hook modal buttons (assumes a #requestOptionBtn exists in your page)
+const requestBtn = document.getElementById('requestOptionBtn');
+if (requestBtn) {
+  requestBtn.addEventListener('click', () => {
+    const modal = document.getElementById('requestModal');
+    if (modal) {
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    }
+  });
+}
+const closeRequestModalBtn = document.getElementById('closeRequestModal');
+if (closeRequestModalBtn) {
+  closeRequestModalBtn.addEventListener('click', () => {
+    const modal = document.getElementById('requestModal');
+    if (modal) {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+const requestModal = document.getElementById('requestModal');
+if (requestModal) {
+  requestModal.addEventListener('click', (e) => {
+    if (e.target.id === 'requestModal') {
+      requestModal.style.display = 'none';
+      requestModal.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+const requestForm = document.getElementById('requestForm');
+if (requestForm) {
+  requestForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert("Thanks! We'll consider your request.");
+    if (requestModal) {
+      requestModal.style.display = 'none';
+      requestModal.setAttribute('aria-hidden', 'true');
+    }
+    e.target.reset();
+  });
+}
 
-document.getElementById('closeRequestModal').addEventListener('click', () => {
-  document.getElementById('requestModal').style.display = 'none';
-});
-
-document.getElementById('requestModal').addEventListener('click', (e) => {
-  if (e.target.id === 'requestModal') {
-    document.getElementById('requestModal').style.display = 'none';
-  }
-});
-
-document.getElementById('requestForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  alert("Thanks! We'll consider your request.");
-  document.getElementById('requestModal').style.display = 'none';
-  e.target.reset();
-});
+// expose some things for debugging in console if needed
+window._productState = () => ({ currentProduct, currentSide, activeName });

@@ -163,15 +163,15 @@ body {
   transform: scale(0.97);
 }
 .side-btn.active {
-  background: #3b82f6;
+  background: linear-gradient(to right, #3b82f6, #10b981);
   color: white;
   border-color: #2a64c4;
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
 .product-btn.active {
-  background: #10b981;
+  background: linear-gradient(to right, #3b82f6, #10b981);
   color: white;
-  border-color: #0c8b65;
+  border-color: #2a64c4;
   box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
 }
 /* Color Selector */
@@ -216,14 +216,17 @@ body {
 }
 /* Add to Cart */
 .add-to-cart {
-  background: linear-gradient(
-              hsla(255, 75%, 50%),
-              hsla(200, 80%, 25%));
+  border-color: #2a64c4;
+  background: linear-gradient(to right, #3b82f6, #10b981);
   color: white;
   border: none;
   padding: 0.8rem 1.4rem;
+  margin-bottom: .75rem;
+  width: 100%;
   border: 1px groove #333;
   border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: bold;
   cursor: pointer;
   transition: all .3s ease;
   box-shadow: 1px 1px 2px hsla(255, 50%, 0%, .5);
@@ -316,23 +319,21 @@ body {
   margin-top: 1rem;
   text-align: center;
 }
-
 #requestOptionBtn {
-  background: linear-gradient(to right, #3b82f6, #10b981);
-  color: white;
+  background: transparent;
+  color: #666;
   border: none;
   padding: 0.6rem 1rem;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
+  font-style: italic;
   transition: all 0.25s ease;
   font-size: 0.9rem;
 }
-
 #requestOptionBtn:hover {
   transform: translateY(-2px);
   filter: brightness(1.2);
-  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
 }
 .request-modal {
   display: none;
@@ -347,7 +348,6 @@ body {
   justify-content: center;
   align-items: center;
 }
-
 .request-modal-content {
   background: white;
   padding: 1.6rem;
@@ -357,7 +357,6 @@ body {
   position: relative;
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
-
 .request-modal-close {
   position: absolute;
   top: 0.5rem;
@@ -366,17 +365,14 @@ body {
   cursor: pointer;
   color: #888;
 }
-
 .request-modal-close:hover {
   color: #111;
 }
-
 .request-modal form label {
   display: block;
   margin-bottom: 0.75rem;
   font-weight: 500;
 }
-
 .request-modal form input,
 .request-modal form select {
   width: 100%;
@@ -386,7 +382,6 @@ body {
   border-radius: 5px;
   border: 1px solid #ccc;
 }
-
 .request-modal form button {
   background: #10b981;
   color: white;
@@ -396,7 +391,6 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
-
 .request-modal form button:hover {
   filter: brightness(1.2);
 }
@@ -408,7 +402,7 @@ body {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  z-index: 4; /* above design overlay (z-index:3) and color layer (z-index:2) */
+  z-index: 4;
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -427,18 +421,13 @@ body {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-
-/* Front strings sit above the design for realism */
 .front-strings-overlay {
   z-index: 5;
   pointer-events: none;
 }
-
-/* Optional: subtle shadow for realism on strings if needed */
 .front-strings-overlay.enhanced {
   filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.2));
 }
-
 /* Responsive Adjustments */
 @media (max-width: 780px) {
   .product-page { 
