@@ -1,8 +1,8 @@
 // checkout.js (client-side)
 // IMPORTANT: Replace applicationId placeholder below with your Sandbox Application ID.
 // Example: const applicationId = 'sandbox-sq0idb-XXXXXXX';
-const applicationId = 'REPLACE_WITH_YOUR_SANDBOX_APPLICATION_ID';
-const locationId = 'REPLACE_WITH_YOUR_SANDBOX_LOCATION_ID'; // used only if you prefer to send to server; server should have authoritative locationId
+const applicationId = 'sandbox-sq0idb-H20ToPdJgDVil2PKEdjB0A';
+const locationId = 'LSHXBE9ZC0WVN'; // used only if you prefer to send to server; server should have authoritative locationId
 
 // Elements
 const cartItemsEl = document.getElementById('cartItems');
