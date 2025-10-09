@@ -25,7 +25,7 @@ function renderCart() {
   cartContainer.innerHTML = '';
 
   if (cart.length === 0) {
-    cartContainer.innerHTML = `<p>Your cart is empty. <a href="/index.html">Continue shopping</a>.</p>`;
+    cartContainer.innerHTML = `<p>Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>`;
     subtotalEl.textContent = formatPrice(0);
     totalEl.textContent = formatPrice(0);
     return;
