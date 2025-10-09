@@ -1,16 +1,18 @@
-// cart.js
+// ================================
+// Cart Page JS - Full Rewrite
+// ================================
+
 const cartContainer = document.getElementById('cartItems');
 const subtotalEl = document.getElementById('cartSubtotal');
 const totalEl = document.getElementById('cartTotal');
 const shippingEl = document.getElementById('cartShipping');
 const checkoutBtn = document.getElementById('checkoutBtn');
-
 const SHIPPING_RATE = 5.0;
 
-// Retrieve cart data (stored as JSON in localStorage)
+// Retrieve cart data
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-// Utility: Save back to localStorage
+// Utility: Save cart back to localStorage
 function saveCart() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
@@ -20,7 +22,7 @@ function formatPrice(price) {
   return `$${price.toFixed(2)}`;
 }
 
-// Render cart items
+// Render cart items with proper stacking overlays
 function renderCart() {
   cartContainer.innerHTML = '';
 
@@ -37,24 +39,97 @@ function renderCart() {
     const itemTotal = item.price * item.quantity;
     subtotal += itemTotal;
 
+    // Main container
     const div = document.createElement('div');
     div.className = 'cart-item';
-    div.innerHTML = `
-      <img src="${item.image}" alt="${item.name}">
-      <div class="cart-item-info">
-        <h3>${item.name}</h3>
-        <p>Product: ${item.productType}</p>
-        <p>Color: ${item.color}</p>
-        <p>Design: ${item.design}</p>
-        <p>Price: ${formatPrice(item.price)}</p>
-        <div class="quantity-control">
-          <button class="decrease" data-index="${index}">−</button>
-          <span>${item.quantity}</span>
-          <button class="increase" data-index="${index}">+</button>
-          <button class="remove" data-index="${index}" style="margin-left:auto;color:red;background:none;border:none;cursor:pointer;">Remove</button>
-        </div>
+    div.style.display = 'flex';
+    div.style.gap = '1rem';
+    div.style.marginBottom = '1.5rem';
+
+    // Image container
+    const imgContainer = document.createElement('div');
+    imgContainer.className = 'shirt-container';
+    imgContainer.style.position = 'relative';
+    imgContainer.style.width = '150px';
+    imgContainer.style.height = '150px';
+
+    // Base hoodie/shirt image
+    const baseImg = document.createElement('img');
+    baseImg.src = item.image; // base front/back hoodie/shirt
+    baseImg.alt = `${item.type} ${item.side}`;
+    baseImg.style.width = '100%';
+    baseImg.style.height = '100%';
+    baseImg.style.objectFit = 'contain';
+    baseImg.style.position = 'absolute';
+    baseImg.style.inset = '0';
+    baseImg.style.zIndex = '1';
+    imgContainer.appendChild(baseImg);
+
+    // Color layer (if applicable)
+    const colorLayer = document.createElement('div');
+    colorLayer.className = 'color-layer';
+    colorLayer.style.position = 'absolute';
+    colorLayer.style.inset = '0';
+    colorLayer.style.backgroundColor = item.color || '#ffffff';
+    colorLayer.style.zIndex = '2';
+    colorLayer.style.pointerEvents = 'none';
+    imgContainer.appendChild(colorLayer);
+
+    // Design overlay
+    const designOverlay = document.createElement('img');
+    designOverlay.src = `/assets/images/${item.design}`;
+    designOverlay.alt = 'Design overlay';
+    designOverlay.className = 'design-overlay';
+    designOverlay.style.position = 'absolute';
+    designOverlay.style.inset = '0';
+    designOverlay.style.width = '100%';
+    designOverlay.style.height = '100%';
+    designOverlay.style.objectFit = 'contain';
+    designOverlay.style.zIndex = '3';
+    designOverlay.style.pointerEvents = 'none';
+    imgContainer.appendChild(designOverlay);
+
+    // Hoodie overlays (hood/back strings)
+    if (item.type === 'hoodie') {
+      const hoodOverlay = document.createElement('img');
+      const stringsOverlay = document.createElement('img');
+
+      hoodOverlay.className = 'hood-overlay';
+      stringsOverlay.className = 'front-strings-overlay';
+
+      if (item.side === 'back') {
+        hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
+        hoodOverlay.style.zIndex = '4';
+        imgContainer.appendChild(hoodOverlay);
+      } else {
+        stringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
+        stringsOverlay.style.zIndex = '5';
+        imgContainer.appendChild(stringsOverlay);
+      }
+    }
+
+    // Info container
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'cart-item-info';
+    infoDiv.style.flex = '1';
+
+    infoDiv.innerHTML = `
+      <h3>${item.title}</h3>
+      <p>Product: ${item.type}</p>
+      <p>Side: ${item.side}</p>
+      <p>Color: ${item.color}</p>
+      <p>Design: ${item.design}</p>
+      <p>Price: ${formatPrice(item.price)}</p>
+      <div class="quantity-control" style="display:flex;align-items:center;gap:.5rem;">
+        <button class="decrease" data-index="${index}">−</button>
+        <span>${item.quantity}</span>
+        <button class="increase" data-index="${index}">+</button>
+        <button class="remove" data-index="${index}" style="margin-left:auto;color:red;background:none;border:none;cursor:pointer;">Remove</button>
       </div>
     `;
+
+    div.appendChild(imgContainer);
+    div.appendChild(infoDiv);
     cartContainer.appendChild(div);
   });
 
@@ -95,10 +170,9 @@ function attachEventListeners() {
   });
 }
 
-// Checkout button
+// Checkout
 checkoutBtn.addEventListener('click', () => {
   alert('Proceeding to checkout (to be implemented)');
-  // In the next step, we’ll add a checkout.html and pass along order details.
 });
 
 // Initialize
