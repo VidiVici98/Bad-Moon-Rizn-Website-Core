@@ -1,8 +1,7 @@
 // checkout.js (client-side)
-// IMPORTANT: Replace applicationId placeholder below with your Sandbox Application ID.
-// Example: const applicationId = 'sandbox-sq0idb-XXXXXXX';
+// Square Sandbox IDs
 const applicationId = 'sandbox-sq0idb-H20ToPdJgDVil2PKEdjB0A';
-const locationId = 'LSHXBE9ZC0WVN'; // used only if you prefer to send to server; server should have authoritative locationId
+const locationId = 'LSHXBE9ZC0WVN';
 
 // Elements
 const cartItemsEl = document.getElementById('cartItems');
@@ -13,11 +12,18 @@ const checkoutForm = document.getElementById('checkoutForm');
 const paymentErrors = document.getElementById('payment-errors');
 const payButton = document.getElementById('pay-button');
 
-// simple shipping
-const SHIPPING = 5.00;
-
 // helper to format
 function formatPrice(n) { return `$${n.toFixed(2)}`; }
+
+// --- NEW: Flat-rate shipping logic ---
+function calculateFlatRateShipping(cartItems) {
+  if (!cartItems || cartItems.length === 0) return 0;
+  const hasHoodie = cartItems.some(item =>
+    (item.type && item.type.toLowerCase().includes('hoodie')) ||
+    (item.name && item.name.toLowerCase().includes('hoodie'))
+  );
+  return hasHoodie ? 8.00 : 5.00;
+}
 
 // design filename -> friendly name mapping (extend as needed)
 const designNameMap = {
@@ -37,10 +43,12 @@ function loadCart() {
 function renderCart() {
   const cart = loadCart();
   cartItemsEl.innerHTML = '';
+
   if (!cart || cart.length === 0) {
     cartItemsEl.innerHTML = `<p class="empty-cart">Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>`;
     subtotalEl.textContent = formatPrice(0);
-    totalEl.textContent = formatPrice(0 + SHIPPING);
+    shippingEl.textContent = formatPrice(0);
+    totalEl.textContent = formatPrice(0);
     return;
   }
 
@@ -51,18 +59,14 @@ function renderCart() {
     const price = parseFloat(item.price || 0) || 0;
     subtotal += price * qty;
 
-    // create node
     const div = document.createElement('div');
     div.className = 'cart-item';
-    // Build preview stack HTML
-    // base image path fallback: item.image (if set) else /assets/images/{type}-test-{side}.webp
+
     const baseImage = item.image || `/assets/images/${item.type || 'shirt'}-test-${item.side || 'front'}.webp`;
-    const designFile = item.design || ''; // e.g. overlay-test.webp
+    const designFile = item.design || '';
     const designLabel = designNameMap[designFile] || (designFile ? designFile.replace(/\.[^/.]+$/, '') : 'Design');
 
-    // color overlay: we'll clip using mask url(baseImage). For the preview, we set backgroundColor to chosen color.
     const colorHex = (function(name){
-      // quick color map — expand if necessary
       const cmap = {
         white: '#ffffff', black:'#111111', grey:'#505050', charcoal:'#252525', lightGrey:'#757575',
         blue:'#3c83f6', lightBlue:'#8cb7f2', garnet:'#7D2935', green:'#205C40', odGreen:'#4B5320'
@@ -108,9 +112,12 @@ function renderCart() {
     cartItemsEl.appendChild(div);
   });
 
+  // NEW: dynamic flat-rate shipping calculation
+  const shippingCost = calculateFlatRateShipping(cart);
+
   subtotalEl.textContent = formatPrice(subtotal);
-  shippingEl.textContent = formatPrice(SHIPPING);
-  totalEl.textContent = formatPrice(subtotal + SHIPPING);
+  shippingEl.textContent = formatPrice(shippingCost);
+  totalEl.textContent = formatPrice(subtotal + shippingCost);
 
   attachCartButtons();
 }
@@ -145,8 +152,8 @@ function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&am
 
 // --- Square Payments Initialization ---
 
-let payments; // Square Payments instance
-let card;     // Square Card instance
+let payments;
+let card;
 
 async function initializeSquare() {
   paymentErrors.textContent = '';
@@ -154,12 +161,6 @@ async function initializeSquare() {
   if (!window.Square) {
     paymentErrors.textContent = 'Square SDK failed to load.';
     console.error('Square SDK not present on window.');
-    return;
-  }
-
-  if (!applicationId || applicationId.includes('REPLACE')) {
-    paymentErrors.textContent = 'Missing Square applicationId — set it in checkout.js';
-    console.error('Place your sandbox application ID in the checkout.js file.');
     return;
   }
 
@@ -173,7 +174,6 @@ async function initializeSquare() {
   }
 }
 
-// on form submit: tokenize then post to server
 checkoutForm.addEventListener('submit', async (evt) => {
   evt.preventDefault();
   paymentErrors.textContent = '';
@@ -181,9 +181,9 @@ checkoutForm.addEventListener('submit', async (evt) => {
   const cart = loadCart();
   if (!cart || cart.length === 0) { paymentErrors.textContent = 'Your cart is empty.'; return; }
 
-  // compute total in cents
   let subtotal = cart.reduce((s,it) => s + ((parseFloat(it.price)||0) * (it.quantity||1)), 0);
-  const total = subtotal + SHIPPING;
+  const shippingCost = calculateFlatRateShipping(cart);
+  const total = subtotal + shippingCost;
   const amountCents = Math.round(total * 100);
 
   if (!card) {
@@ -207,8 +207,7 @@ checkoutForm.addEventListener('submit', async (evt) => {
     const body = {
       sourceId: result.token,
       amountCents,
-      // optional: send order/cart for your records
-      order: { cart, subtotal, shipping: SHIPPING, total }
+      order: { cart, subtotal, shipping: shippingCost, total }
     };
 
     const resp = await fetch('/process-payment', {
@@ -226,9 +225,7 @@ checkoutForm.addEventListener('submit', async (evt) => {
       return;
     }
 
-    // success
     alert('Payment successful (sandbox). Order id: ' + (data.payment ? data.payment.id : 'unknown'));
-    // clear cart
     localStorage.removeItem('cart');
     renderCart();
 
@@ -241,7 +238,6 @@ checkoutForm.addEventListener('submit', async (evt) => {
   }
 });
 
-// Initialize page
 document.addEventListener('DOMContentLoaded', async () => {
   renderCart();
   await initializeSquare();
