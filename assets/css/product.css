@@ -112,6 +112,33 @@ body {
   color: #555; 
   margin-bottom: 1rem;
 }
+.size-btn {
+  padding: 0.5rem 1.2rem;
+  border: 1px groove #bbb;
+  border-radius: 6px;
+  background: linear-gradient(white, #f3f3f3);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.size-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.size-btn.active {
+  background: linear-gradient(to right, #3b82f6, #10b981);
+  color: white;
+  border-color: #2a64c4;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.size-btn.out-of-stock {
+  filter: grayscale(70%) brightness(70%) opacity(50%);
+  cursor: not-allowed;
+}
+
 /* Control Groups */
 .control-group {
   margin-top: 1rem;

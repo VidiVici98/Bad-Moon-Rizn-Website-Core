@@ -27,7 +27,16 @@
         <button class="product-btn active" data-product="shirt">Shirt</button>
         <button class="product-btn" data-product="hoodie">Hoodie</button>
       </div>
-      <label for="designSelect" class="design-label">Step 2. Pick Design:</label>
+      <p class="design-label">Step 2. Select Size</p>
+      <div class="control-group">
+        <div class="button-row size-selector">
+         <button type="button" class="size-btn" data-size="S">S</button>
+          <button type="button" class="size-btn" data-size="M">M</button>
+          <button type="button" class="size-btn" data-size="L">L</button>
+          <button type="button" class="size-btn" data-size="XL">XL</button>
+        </div>
+      </div>
+      <label for="designSelect" class="design-label">Step 3. Pick Design:</label>
       <select id="designSelect" class="design-select">
       <!--Design Overlays-->
         <option value="overlay-test.webp">It's A Togg Thing</option>
@@ -38,12 +47,12 @@
         <option value="herd-bitch.webp">Herd Bitch</option>
       </select>
       <!--Design Location-->
-      <p class="design-label">Step 3. Select Design Location:</p>
+      <p class="design-label">Step 4. Select Design Location:</p>
       <div class="shirt-side-toggle" role="group" aria-label="Shirt side selection">
         <button class="side-btn active" data-side="front">Front</button>
         <button class="side-btn" data-side="back">Back</button>
       </div>
-      <p class="design-label">Step 4. Choose Garment Color:</p>
+      <p class="design-label">Step 5. Choose Garment Color:</p>
       <div class="color-selector" role="tablist" aria-label="Shirt Colors">
       <!--Apparel Color Overlays-->
         <button class="color-btn" data-color="#ffffff" data-name="white" title="White" aria-label="White"></button>

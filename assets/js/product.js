@@ -1,10 +1,44 @@
 // ===============================
-// Full Product JS with Inventory Integration
+// Full Product JS with Inventory & Sizes
 // ===============================
 const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
 const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
+const productButtons = Array.from(document.querySelectorAll('.product-btn'));
+const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
+const sizeButtons = Array.from(document.querySelectorAll('.size-btn'));
+const addToCartBtn = document.querySelector('.add-to-cart');
+const detailsEl = document.querySelector('.product-details');
+
+// --- Inventory ---
+// product -> color -> size -> stock count
+const inventory = {
+  shirt: {
+    white: { S: 5, M: 5, L: 5, XL: 5 },
+    black: { S: 5, M: 5, L: 5, XL: 5 },
+    grey: { S: 5, M: 5, L: 5, XL: 5 },
+    charcoal: { S: 5, M: 5, L: 5, XL: 5 },
+    lightGrey: { S: 5, M: 5, L: 5, XL: 5 },
+    blue: { S: 5, M: 5, L: 5, XL: 5 },
+    lightBlue: { S: 5, M: 5, L: 5, XL: 5 },
+    garnet: { S: 5, M: 5, L: 5, XL: 5 },
+    green: { S: 5, M: 5, L: 5, XL: 5 },
+    odGreen: { S: 5, M: 5, L: 5, XL: 5 }
+  },
+  hoodie: {
+    white: { S: 5, M: 5, L: 5, XL: 5 },
+    black: { S: 5, M: 5, L: 5, XL: 5 },
+    grey: { S: 5, M: 5, L: 5, XL: 5 },
+    charcoal: { S: 5, M: 5, L: 5, XL: 5 },
+    lightGrey: { S: 5, M: 5, L: 5, XL: 5 },
+    blue: { S: 5, M: 5, L: 5, XL: 5 },
+    lightBlue: { S: 5, M: 5, L: 5, XL: 5 },
+    garnet: { S: 5, M: 5, L: 5, XL: 5 },
+    green: { S: 5, M: 5, L: 5, XL: 5 },
+    odGreen: { S: 5, M: 5, L: 5, XL: 5 }
+  }
+};
 
 // --- Color Map ---
 const colorMap = {
@@ -20,7 +54,7 @@ const colorMap = {
   odGreen: '#4B5320'
 };
 
-// --- Fallback filters ---
+// --- Fallback filters for non-alpha images ---
 const fallbackFilters = {
   white: 'none',
   black: 'brightness(0) saturate(100%)',
@@ -29,28 +63,22 @@ const fallbackFilters = {
   green: 'sepia(0.4) saturate(3) hue-rotate(90deg) brightness(.95)'
 };
 
-// --- Product Type Toggle ---
-const productButtons = Array.from(document.querySelectorAll('.product-btn'));
+// --- Product Images ---
 const productImages = {
   shirt: { front: '/assets/images/shirt-test.webp', back: '/assets/images/shirt-test-back.webp' },
   hoodie: { front: '/assets/images/hoodie-test.webp', back: '/assets/images/hoodie-test-back.webp' }
 };
 
-// --- Pricing ---
+// --- Base Pricing ---
 const basePrices = { shirt: 14.99, hoodie: 29.99 };
 const priceElement = document.createElement('p');
 priceElement.classList.add('product-price');
-const detailsEl = document.querySelector('.product-details');
-const addToCartBtn = document.querySelector('.add-to-cart');
 if (detailsEl && addToCartBtn) detailsEl.insertBefore(priceElement, addToCartBtn);
-function updateProductPrice() {
-  const price = basePrices[currentProduct];
-  if (priceElement) priceElement.textContent = `Price: $${price.toFixed(2)}`;
-}
 
 // --- State ---
 let currentProduct = 'shirt';
 let currentSide = 'front';
+let currentSize = 'S';
 let activeName = 'white';
 
 // --- Overlays ---
@@ -75,184 +103,232 @@ designOverlay.style.opacity = '0';
 shirtContainer.appendChild(designOverlay);
 
 // Preload images
-['/assets/images/hoodie-test-back-hood.webp','/assets/images/hoodie-test-strings.webp'].forEach(src => { const i = new Image(); i.src = src; });
+['/assets/images/hoodie-test-back-hood.webp', '/assets/images/hoodie-test-strings.webp']
+  .forEach(src => { const i = new Image(); i.src = src; });
 
-// --- INVENTORY SETUP ---
-const inventory = {
-  shirt: { 
-          white:5, 
-          black:3, 
-          grey:4, 
-          charcoal:2, 
-          lightGrey:6, 
-          blue:0, 
-          lightBlue:3, 
-          garnet:2, 
-          green:1, 
-          odGreen:2 
-  },
-  hoodie: { 
-          white:2, 
-          black:4, 
-          grey:3, 
-          charcoal:1, 
-          lightGrey:2, 
-          blue:1, 
-          lightBlue:0, 
-          garnet:3, 
-          green:2, 
-          odGreen:1 
-  }
-};
-
-// --- Update stock status ---
-function updateStockStatus() {
-  colorButtons.forEach(btn => {
-    const name = btn.dataset.name;
-    const stockQty = inventory[currentProduct]?.[name] || 0;
-    btn.classList.toggle('out-of-stock', stockQty <= 0);
-  });
-}
-
-// --- Alpha detection ---
-function detectAlphaSupport(imgEl,sampleStep=10){
-  const img=new Image();
-  img.crossOrigin='anonymous';
-  img.src=imgEl.src;
-  img.onload=()=>{
-    try{
-      const w=img.width,h=img.height;
-      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-      const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);
-      const data=ctx.getImageData(0,0,w,h).data;
-      let hasAlpha=false;
-      for(let y=0;y<h;y+=sampleStep){
-        for(let x=0;x<w;x+=sampleStep){
-          if(data[(y*w+x)*4+3]<250){hasAlpha=true;break;}
+// --- Alpha Detection ---
+function detectAlphaSupport(imgEl, sampleStep = 10) {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = imgEl.src;
+  img.onload = () => {
+    try {
+      const w = img.width, h = img.height;
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let hasAlpha = false;
+      for (let y = 0; y < h; y += sampleStep) {
+        for (let x = 0; x < w; x += sampleStep) {
+          if (data[(y * w + x) * 4 + 3] < 250) { hasAlpha = true; break; }
         }
-        if(hasAlpha) break;
+        if (hasAlpha) break;
       }
-      shirtContainer.classList.toggle('no-alpha',!hasAlpha);
+      if (!hasAlpha) shirtContainer.classList.add('no-alpha');
+      else shirtContainer.classList.remove('no-alpha');
       applyColor(activeName);
-    }catch(err){shirtContainer.classList.remove('no-alpha');applyColor(activeName);}
+    } catch (err) {
+      shirtContainer.classList.remove('no-alpha');
+      applyColor(activeName);
+    }
   };
 }
 detectAlphaSupport(shirtImage);
 
-// --- Color selection ---
-function setActiveButton(btn){ colorButtons.forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); }
-function pulseColorLayer(){ colorLayer.classList.add('color-change'); setTimeout(()=>colorLayer.classList.remove('color-change'),320);}
-function applyColor(name,initial=false){
-  const hex=colorMap[name]||'#fff';
-  activeName=name;
-  if(!shirtContainer.classList.contains('no-alpha')){ colorLayer.style.backgroundColor=hex; if(!initial)pulseColorLayer(); shirtImage.style.filter=''; }
-  else shirtImage.style.filter=fallbackFilters[name]||'none';
+// --- Price Update ---
+function updateProductPrice() {
+  const price = basePrices[currentProduct];
+  if (priceElement) priceElement.textContent = `Price: $${price.toFixed(2)}`;
 }
-colorButtons.forEach(btn=>{
-  const name=btn.dataset.name; const hex=btn.dataset.color;
-  if(hex) btn.style.backgroundColor=hex;
-  btn.addEventListener('click',()=>{
-    const stockQty=inventory[currentProduct]?.[name]||0;
-    if(stockQty<=0){ btn.classList.add('selected'); setTimeout(()=>btn.classList.remove('selected'),1200); return; }
-    setActiveButton(btn); applyColor(name);
+
+// --- Color Buttons ---
+function setActiveButton(btn) {
+  colorButtons.forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function pulseColorLayer() {
+  colorLayer.classList.add('color-change');
+  setTimeout(() => colorLayer.classList.remove('color-change'), 320);
+}
+
+function applyColor(name, initial = false) {
+  const hex = colorMap[name] || '#fff';
+  activeName = name;
+  if (!shirtContainer.classList.contains('no-alpha')) {
+    colorLayer.style.backgroundColor = hex;
+    if (!initial) pulseColorLayer();
+    shirtImage.style.filter = '';
+  } else {
+    shirtImage.style.filter = fallbackFilters[name] || 'none';
+  }
+  updateOutOfStock();
+}
+
+// Update out-of-stock based on product/color/size
+function updateOutOfStock() {
+  colorButtons.forEach(btn => {
+    const color = btn.dataset.name;
+    const stock = inventory[currentProduct]?.[color]?.[currentSize] || 0;
+    btn.classList.toggle('out-of-stock', stock <= 0);
+  });
+  sizeButtons.forEach(btn => {
+    const size = btn.dataset.size;
+    const stock = inventory[currentProduct]?.[activeName]?.[size] || 0;
+    btn.classList.toggle('out-of-stock', stock <= 0);
+    btn.disabled = stock <= 0;
+  });
+}
+
+// Color button events
+colorButtons.forEach(btn => {
+  const name = btn.dataset.name;
+  const hex = btn.dataset.color;
+  if (hex) btn.style.backgroundColor = hex;
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('out-of-stock')) return;
+    setActiveButton(btn);
+    applyColor(name);
+    updateSizeButtons();
   });
 });
-const initialBtn=document.querySelector(`.color-btn[data-name="${activeName}"]`);
-if(initialBtn) setActiveButton(initialBtn);
-applyColor(activeName,true);
-updateStockStatus();
 
-// --- Design selector ---
-const designSelect=document.getElementById('designSelect');
-if(designSelect){
-  const updateDesign=src=>{ designOverlay.style.opacity='0'; setTimeout(()=>{ designOverlay.src=`/assets/images/${src}`; designOverlay.onload=()=>{designOverlay.style.opacity='1';}},150); };
-  designOverlay.src=`/assets/images/${designSelect.value}`; designOverlay.onload=()=>designOverlay.style.opacity='1';
-  designSelect.addEventListener('change',e=>updateDesign(e.target.value));
+const initialBtn = document.querySelector(`.color-btn[data-name="${activeName}"]`);
+if (initialBtn) setActiveButton(initialBtn);
+applyColor(activeName, true);
+
+// --- Size Buttons ---
+function setActiveSize(btn) {
+  if (!btn || btn.classList.contains('out-of-stock')) return;
+  sizeButtons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSize = btn.dataset.size;
+  updateOutOfStock();
 }
 
-// --- Product type toggle ---
-productButtons.forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const product=btn.dataset.product;
-    if(!product||product===currentProduct)return;
-    productButtons.forEach(b=>b.classList.remove('active'));
+function updateSizeButtons() {
+  sizeButtons.forEach(btn => {
+    const size = btn.dataset.size;
+    const stock = inventory[currentProduct]?.[activeName]?.[size] || 0;
+    btn.classList.toggle('out-of-stock', stock <= 0);
+    btn.disabled = stock <= 0;
+  });
+}
+
+sizeButtons.forEach(btn => btn.addEventListener('click', () => setActiveSize(btn)));
+
+// Initialize default size
+const defaultSizeBtn = sizeButtons.find(b => b.dataset.size === currentSize);
+if (defaultSizeBtn) setActiveSize(defaultSizeBtn);
+
+// --- Design Selector ---
+const designSelect = document.getElementById('designSelect');
+if (designSelect) {
+  const updateDesign = (src) => {
+    designOverlay.style.opacity = '0';
+    setTimeout(() => {
+      designOverlay.src = `/assets/images/${src}`;
+      designOverlay.onload = () => { designOverlay.style.opacity = '1'; };
+    }, 150);
+  };
+  designOverlay.src = `/assets/images/${designSelect.value}`;
+  designOverlay.onload = () => (designOverlay.style.opacity = '1');
+  designSelect.addEventListener('change', (e) => updateDesign(e.target.value));
+}
+
+// --- Product Toggle ---
+productButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const product = btn.dataset.product;
+    if (!product || product === currentProduct) return;
+    productButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentProduct=product;
+    currentProduct = product;
     updateProductPrice();
-    updateStockStatus();
-    [shirtImage,colorLayer,designOverlay,hoodOverlay,frontStringsOverlay].forEach(el=>el.style.opacity='0');
-    setTimeout(()=>{
-      const newImage=productImages[currentProduct][currentSide];
-      shirtImage.src=newImage;
-      colorLayer.style.webkitMaskImage=`url(${newImage})`;
-      colorLayer.style.maskImage=`url(${newImage})`;
+    [shirtImage, colorLayer, designOverlay, hoodOverlay, frontStringsOverlay].forEach(el => el.style.opacity = '0');
+    setTimeout(() => {
+      const newImage = productImages[currentProduct][currentSide];
+      shirtImage.src = newImage;
+      colorLayer.style.webkitMaskImage = `url(${newImage})`;
+      colorLayer.style.maskImage = `url(${newImage})`;
       detectAlphaSupport(shirtImage);
-      shirtImage.onload=()=>{
-        [shirtImage,colorLayer,designOverlay].forEach(el=>el.style.opacity='1');
-        if(currentProduct==='hoodie'){
-          if(currentSide==='back'){ hoodOverlay.src='/assets/images/hoodie-test-back-hood.webp'; hoodOverlay.style.display='block'; setTimeout(()=>hoodOverlay.style.opacity='1',10); frontStringsOverlay.style.display='none'; }
-          else{ frontStringsOverlay.src='/assets/images/hoodie-test-strings.webp'; frontStringsOverlay.style.display='block'; setTimeout(()=>frontStringsOverlay.style.opacity='1',10); hoodOverlay.style.display='none'; }
-        }else{ hoodOverlay.style.opacity='0'; frontStringsOverlay.style.opacity='0'; setTimeout(()=>{ hoodOverlay.style.display='none'; frontStringsOverlay.style.display='none'; },300);}
+      shirtImage.onload = () => {
+        [shirtImage, colorLayer, designOverlay].forEach(el => el.style.opacity = '1');
       };
-    },180);
+      updateOutOfStock();
+    }, 180);
   });
 });
 
-// --- Side toggle ---
-const sideButtons=Array.from(document.querySelectorAll('.side-btn'));
-sideButtons.forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const side=btn.dataset.side;
-    if(!side||side===currentSide)return;
-    sideButtons.forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-    [shirtImage,colorLayer,designOverlay,hoodOverlay,frontStringsOverlay].forEach(el=>el.style.opacity='0');
-    setTimeout(()=>{
-      const newImage=productImages[currentProduct][side];
-      shirtImage.src=newImage;
-      colorLayer.style.webkitMaskImage=`url(${newImage})`;
-      colorLayer.style.maskImage=`url(${newImage})`;
+// --- Side Toggle ---
+sideButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const side = btn.dataset.side;
+    if (!side || side === currentSide) return;
+    sideButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSide = side;
+    [shirtImage, colorLayer, designOverlay, hoodOverlay, frontStringsOverlay].forEach(el => el.style.opacity = '0');
+    setTimeout(() => {
+      const newImage = productImages[currentProduct][currentSide];
+      shirtImage.src = newImage;
+      colorLayer.style.webkitMaskImage = `url(${newImage})`;
+      colorLayer.style.maskImage = `url(${newImage})`;
       detectAlphaSupport(shirtImage);
-      shirtImage.onload=()=>{
-        [shirtImage,colorLayer,designOverlay].forEach(el=>el.style.opacity='1');
-        if(currentProduct==='hoodie'){
-          if(side==='back'){ hoodOverlay.src='/assets/images/hoodie-test-back-hood.webp'; hoodOverlay.style.display='block'; setTimeout(()=>hoodOverlay.style.opacity='1',10); frontStringsOverlay.style.display='none'; }
-          else{ frontStringsOverlay.src='/assets/images/hoodie-test-strings.webp'; frontStringsOverlay.style.display='block'; setTimeout(()=>frontStringsOverlay.style.opacity='1',10); hoodOverlay.style.display='none'; }
-        }else{ hoodOverlay.style.opacity='0'; frontStringsOverlay.style.opacity='0'; setTimeout(()=>{ hoodOverlay.style.display='none'; frontStringsOverlay.style.display='none'; },300);}
+      shirtImage.onload = () => {
+        [shirtImage, colorLayer, designOverlay].forEach(el => el.style.opacity = '1');
       };
-      currentSide=side;
-    },180);
+    }, 180);
   });
 });
 
 // --- Add to Cart ---
-if(addToCartBtn){
-  addToCartBtn.addEventListener('click',()=>{
-    const selectedColor=activeName;
-    const stockQty=inventory[currentProduct]?.[selectedColor]||0;
-    if(stockQty<=0){ alert('Sorry, this color is out of stock!'); return; }
+if (addToCartBtn) {
+  addToCartBtn.addEventListener('click', () => {
+    const selectedDesign = designSelect?.value || 'default-design.webp';
+    const title = document.querySelector('.product-title')?.innerText.trim() || 'Unnamed Product';
+    const stock = inventory[currentProduct]?.[activeName]?.[currentSize] || 0;
 
-    const selectedDesign=designSelect?.value||'default-design.webp';
-    const title=document.querySelector('.product-title')?.innerText.trim()||'Unnamed Product';
-    const price=basePrices[currentProduct]||0;
-    const item={ id:`${currentProduct}-${selectedColor}-${selectedDesign}-${currentSide}`, title, type:currentProduct, color:selectedColor, side:currentSide, design:selectedDesign, quantity:1, price, image:`/assets/images/${currentProduct}-test-${currentSide}.webp` };
-    
-    let cart=JSON.parse(localStorage.getItem('cart'))||[];
-    const existing=cart.find(i=>i.id===item.id);
-    if(existing) existing.quantity++;
+    if (stock <= 0) {
+      alert('Selected combination is out of stock.');
+      return;
+    }
+
+    const item = {
+      id: `${currentProduct}-${activeName}-${currentSize}-${selectedDesign}-${currentSide}`,
+      title,
+      type: currentProduct,
+      color: activeName,
+      size: currentSize,
+      side: currentSide,
+      design: selectedDesign,
+      quantity: 1,
+      price: basePrices[currentProduct],
+      image: `/assets/images/${currentProduct}-test-${currentSide}.webp`
+    };
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existing = cart.find(i => i.id === item.id);
+    if (existing) existing.quantity++;
     else cart.push(item);
-    localStorage.setItem('cart',JSON.stringify(cart));
+    localStorage.setItem('cart', JSON.stringify(cart));
 
-    // Decrement inventory and update stock
-    inventory[currentProduct][selectedColor]--;
-    updateStockStatus();
+    inventory[currentProduct][activeName][currentSize]--; // decrement inventory
+    updateOutOfStock();
 
-    addToCartBtn.textContent='Added!'; addToCartBtn.disabled=true;
-    setTimeout(()=>{ addToCartBtn.textContent='Add to Cart'; addToCartBtn.disabled=false; },1500);
+    addToCartBtn.textContent = 'Added!';
+    addToCartBtn.disabled = true;
+    setTimeout(() => {
+      addToCartBtn.textContent = 'Add to Cart';
+      addToCartBtn.disabled = false;
+    }, 1500);
   });
 }
 
 // --- Request Modal ---
-const modalHTML=`
+const modalHTML = `
 <div id="requestModal" class="request-modal" aria-hidden="true">
   <div class="request-modal-content">
     <span id="closeRequestModal" class="request-modal-close" role="button" aria-label="Close">&times;</span>
@@ -273,15 +349,17 @@ const modalHTML=`
     </form>
   </div>
 </div>`;
-document.body.insertAdjacentHTML('beforeend',modalHTML);
-const requestBtn=document.getElementById('requestOptionBtn');
-if(requestBtn) requestBtn.addEventListener('click',()=>{ const modal=document.getElementById('requestModal'); modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); });
-const closeRequestModalBtn=document.getElementById('closeRequestModal');
-if(closeRequestModalBtn) closeRequestModalBtn.addEventListener('click',()=>{ const modal=document.getElementById('requestModal'); modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
-const requestModal=document.getElementById('requestModal');
-if(requestModal) requestModal.addEventListener('click',e=>{ if(e.target.id==='requestModal'){ requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); }});
-const requestForm=document.getElementById('requestForm');
-if(requestForm) requestForm.addEventListener('submit',e=>{ e.preventDefault(); alert("Thanks! We'll consider your request."); requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); e.target.reset(); });
+document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+const requestBtn = document.getElementById('requestOptionBtn');
+const closeRequestModalBtn = document.getElementById('closeRequestModal');
+const requestModal = document.getElementById('requestModal');
+const requestForm = document.getElementById('requestForm');
+
+if (requestBtn) requestBtn.addEventListener('click', () => { requestModal.style.display='flex'; requestModal.setAttribute('aria-hidden','false'); });
+if (closeRequestModalBtn) closeRequestModalBtn.addEventListener('click', () => { requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); });
+if (requestModal) requestModal.addEventListener('click', (e) => { if(e.target.id==='requestModal'){ requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); }});
+if (requestForm) requestForm.addEventListener('submit', (e) => { e.preventDefault(); alert("Thanks! We'll consider your request."); requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); e.target.reset(); });
 
 // Debug helper
-window._productState = ()=>({ currentProduct, currentSide, activeName, inventory });
+window._productState = () => ({ currentProduct, currentSide, activeName, currentSize, inventory });
