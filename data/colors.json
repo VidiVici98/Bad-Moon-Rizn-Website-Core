@@ -1,1 +1,54 @@
-
+{
+  "colors": [ 
+             {data-color="#ffffff",
+              data-name="white",
+              title="White",
+              aria-label="White"
+             },
+             {data-color="#111111",
+              data-name="black",
+              title="Black",
+              aria-label="Black"
+             },
+             {data-color="#252525",
+              data-name="charcoal",
+              title="Charcoal",
+              aria-label="Charcoal"
+             },
+             {data-color="#505050",
+              data-name="grey",
+              title="Grey",
+              aria-label="Grey"
+             },
+             {data-color="#757575",
+              data-name="lightGrey",
+              title="Light Grey",
+              aria-label="Light Grey"
+             },
+             {data-color="#3b82f6",
+              data-name="blue",
+              title="Blue",
+              aria-label="Blue"
+             },
+             {data-color="#8cb7f2",
+              data-name="lightBlue",
+              title="Light Blue",
+              aria-label="Light Blue"
+             },
+             {data-color="#7D2935",
+              data-name="garnet",
+              title="Garnet",
+              aria-label="Garnet"
+             },
+             {data-color="#205C40",
+              data-name="green",
+              title="Green" 
+              aria-label="Green"
+             },
+             {data-color="#4B5320",
+              data-name="odGreen",
+              title="Olive Drab",
+              aria-label="Olive Drab"
+             }
+  ]
+}
