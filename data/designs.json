@@ -1,22 +1,27 @@
 {
-  designs: [
+  designs:
     {"image": "overlay-test.webp",
-     "title": "A Togg Thing"
+     "title": "A Togg Thing",
+     "related": ""
     },
     {"image": "overlay-test-2.webp",
-     "title": "Haunted By Goats"
+     "title": "Haunted By Goats",
+     "related": ""
     },
     {"image": "overlay-test-3.webp",
-     "title": "Son Of A Buck Doe-Nut"
+     "title": "Son Of A Buck Doe-Nut",
+     "related": ""
     },
     {"image": "are-you-still-talking.webp",
-    "title": "Are You Still Talking"
+    "title": "Are You Still Talking",
+    "related": ""
     },
     {"image": "resting-bitch-face.webp", 
-    "title": "Resting Bitch Face"
+    "title": "Resting Bitch Face",
+    "related": "Herd Bitch"
     },
     {"image": "herd-bitch.webp"
-     "title": "Herd Bitch"
+     "title": "Herd Bitch",
+     "related": "Resting Bitch Face"
     }
-  ]
 }
