@@ -1,3 +1,12 @@
+## To Do
+- Fix hoodie component color glitch
+- Related items
+- Import designs
+- Dynamic product description?
+- Square payment handling
+
+
+
 ## To Edit Product Details:
 1. Navigate to /data folder.
 2. Open **colors.json** to tweak apparel color options, or **designs.json** for design overlays.
