@@ -65,8 +65,8 @@ const fallbackFilters = {
 
 // --- Product Images ---
 const productImages = {
-  shirt: { front: '/assets/images/shirt-test.webp', back: '/assets/images/shirt-test-back.webp' },
-  hoodie: { front: '/assets/images/hoodie-test.webp', back: '/assets/images/hoodie-test-back.webp' }
+  shirt: { front: 'assets/images/shirt-test.webp', back: 'assets/images/shirt-test-back.webp' },
+  hoodie: { front: 'assets/images/hoodie-test.webp', back: 'assets/images/hoodie-test-back.webp' }
 };
 
 // --- Base Pricing ---
@@ -103,7 +103,7 @@ designOverlay.style.opacity = '0';
 shirtContainer.appendChild(designOverlay);
 
 // Preload images
-['/assets/images/hoodie-test-back-hood.webp', '/assets/images/hoodie-test-strings.webp']
+['assets/images/hoodie-test-back-hood.webp', '/assets/images/hoodie-test-strings.webp']
   .forEach(src => { const i = new Image(); i.src = src; });
 
 // --- Alpha Detection ---
@@ -229,11 +229,11 @@ if (designSelect) {
   const updateDesign = (src) => {
     designOverlay.style.opacity = '0';
     setTimeout(() => {
-      designOverlay.src = `/assets/images/${src}`;
+      designOverlay.src = `assets/images/${src}`;
       designOverlay.onload = () => { designOverlay.style.opacity = '1'; };
     }, 150);
   };
-  designOverlay.src = `/assets/images/${designSelect.value}`;
+  designOverlay.src = `assets/images/${designSelect.value}`;
   designOverlay.onload = () => (designOverlay.style.opacity = '1');
   designSelect.addEventListener('change', (e) => updateDesign(e.target.value));
 }
@@ -306,7 +306,7 @@ if (addToCartBtn) {
       design: selectedDesign,
       quantity: 1,
       price: basePrices[currentProduct],
-      image: `/assets/images/${currentProduct}-test-${currentSide}.webp`
+      image: `assets/images/${currentProduct}-test-${currentSide}.webp`
     };
 
     let cart = JSON.parse(localStorage.getItem('cart')) || [];

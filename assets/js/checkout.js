@@ -210,7 +210,7 @@ checkoutForm.addEventListener('submit', async (evt) => {
       order: { cart, subtotal, shipping: shippingCost, total }
     };
 
-    const resp = await fetch('/process-payment', {
+    const resp = await fetch('process-payment', {
       method: 'POST',
       headers: { 'Content-Type':'application/json' },
       body: JSON.stringify(body)

@@ -77,7 +77,7 @@ function renderCart() {
 
     // Design overlay
     const designOverlay = document.createElement('img');
-    designOverlay.src = `/assets/images/${item.design}`;
+    designOverlay.src = `assets/images/${item.design}`;
     designOverlay.alt = 'Design overlay';
     designOverlay.className = 'design-overlay';
     designOverlay.style.position = 'absolute';
@@ -98,11 +98,11 @@ function renderCart() {
       stringsOverlay.className = 'front-strings-overlay';
 
       if (item.side === 'back') {
-        hoodOverlay.src = '/assets/images/hoodie-test-back-hood.webp';
+        hoodOverlay.src = 'assets/images/hoodie-test-back-hood.webp';
         hoodOverlay.style.zIndex = '4';
         imgContainer.appendChild(hoodOverlay);
       } else {
-        stringsOverlay.src = '/assets/images/hoodie-test-strings.webp';
+        stringsOverlay.src = 'assets/images/hoodie-test-strings.webp';
         stringsOverlay.style.zIndex = '5';
         imgContainer.appendChild(stringsOverlay);
       }
