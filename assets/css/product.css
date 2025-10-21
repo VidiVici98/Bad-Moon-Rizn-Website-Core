@@ -1,23 +1,3 @@
-/* Page Styles Reset */
-* { 
-  box-sizing: border-box; 
-  margin: 0; 
-  padding: 0;
-}
-body {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  background: radial-gradient(
-               hsl(224, 70%, 75%),
-               hsl(215, 50%, 90%));
-  color: #111;
-  padding: 2rem;
-}
-/* Typography */
-.luckiest-guy-regular {
-  font-family: "Luckiest Guy", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
 /* Layout */
 .product-page {
   max-width: 1100px;
@@ -28,14 +8,14 @@ body {
   flex-wrap: wrap;
 }
 /* Gallery */
-.product-gallery { 
+.product-page .product-gallery { 
   flex: 1 1 420px;
   display: flex; 
   justify-content: center; 
   align-items: center;
 }
 /* Shirt container and polish */
-.shirt-container {
+.product-page .shirt-container {
   position: relative;
   width: 100%;
   max-width: 420px;
@@ -44,7 +24,7 @@ body {
   overflow: hidden;
   background: transparent;
 }
-.shirt-img {
+.product-page .shirt-img {
   display: block;
   width: 100%;
   height: 100%;
@@ -55,11 +35,11 @@ body {
   z-index: 1;
   pointer-events: none;
 }
-.shirt-img,
-.color-layer {
+.product-page .shirt-img,
+.product-page .color-layer {
   transition: opacity 0.25s ease, transform 300ms ease;
 }
-.color-layer {
+.product-page .color-layer {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -77,7 +57,7 @@ body {
   mask-position: center;
   transform-origin: center;
 }
-.color-layer.color-change { 
+.product-page .color-layer.color-change { 
   transform: scale(1.01); 
 }
 .overlay-layer {
@@ -92,7 +72,7 @@ body {
   opacity: 1;
 }
 /* Product Details */
-.product-details {
+.product-page .product-details {
   flex: 1 1 360px;
   background: white;
   border-radius: 10px;
@@ -100,7 +80,7 @@ body {
   padding: 1.6rem;
   box-shadow: 3px 6px 12px rgba(12, 15, 20, 0.6);
 }
-.product-title { 
+.product-page .product-title { 
   font-family: "Luckiest Guy", cursive;
   font-size: 2rem; 
   margin-bottom: 0.6rem;
@@ -108,11 +88,11 @@ body {
   color: hsla(100, 50%, 20%, .7);
   text-shadow: 1px 1px 3px purple;
 }
-.product-description { 
+.product-page .product-description { 
   color: #555; 
   margin-bottom: 1rem;
 }
-.size-btn {
+.product-page .size-btn {
   padding: 0.5rem 1.2rem;
   border: 1px groove #bbb;
   border-radius: 6px;
@@ -122,56 +102,57 @@ body {
   transition: all 0.3s ease;
 }
 
-.size-btn:hover {
+.product-page .size-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.2);
 }
 
-.size-btn.active {
-  background: linear-gradient(to right, #3b82f6, #10b981);
+.product-page .size-btn.active {
+  background: var(--button-background);
   color: white;
-  border-color: #2a64c4;
+  border-color: var(--blue-border-color);
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
 
-.size-btn.out-of-stock {
+.product-page .size-btn.out-of-stock {
   filter: grayscale(70%) brightness(70%) opacity(50%);
   cursor: not-allowed;
 }
 
 /* Control Groups */
-.control-group {
+.product-page .control-group {
   margin-top: 1rem;
 }
-.control-group h4 {
+.product-page .control-group h4 {
   font-weight: 600;
   font-size: 1rem;
   margin-bottom: 0.5rem;
   text-align: center;
 }
-.button-row, .color-swatches {
+.product-page .button-row, 
+.product-page .color-swatches {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
 }
 /* Toggle Buttons */
-.shirt-side-toggle,
-.product-type-toggle {
+.product-page .shirt-side-toggle,
+.product-page .product-type-toggle {
   display: flex;
   gap: 0.6rem;
   margin-bottom: 1.2rem;
   justify-content: center;
 }
-.side-btn,
-.product-btn,
-.color-btn {
+.product-page .side-btn,
+.product-page .product-btn,
+.product-page .color-btn {
   border-radius: 6px;
   transition: all .3s ease;
   font-size: 1rem;
 }
-.side-btn,
-.product-btn {
+.product-page .side-btn,
+.product-page .product-btn {
   padding: 0.5rem 1.2rem;
   border: 1px groove #bbb;
   background: linear-gradient(
@@ -180,35 +161,35 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
-.side-btn:hover,
-.product-btn:hover {
+.product-page .side-btn:hover,
+.product-page .product-btn:hover {
   transform: translateY(-3px);
   filter: brightness(1.5);
 }
-.side-btn:active,
-.product-btn:active {
+.product-page .side-btn:active,
+.product-page .product-btn:active {
   transform: scale(0.97);
 }
-.side-btn.active {
-  background: linear-gradient(to right, #3b82f6, #10b981);
+.product-page .side-btn.active {
+  background: var(--button-background);
   color: white;
-  border-color: #2a64c4;
+  border-color: var(--blue-border-color);
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
-.product-btn.active {
-  background: linear-gradient(to right, #3b82f6, #10b981);
+.product-page .product-btn.active {
+  background: var(--button-background);
   color: white;
-  border-color: #2a64c4;
+  border-color: var(--blue-border-color);
   box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
 }
 /* Color Selector */
-.color-selector { 
+.product-page .color-selector { 
   display: flex; 
   gap: 0.6rem; 
   margin-bottom: 1.2rem; 
   justify-content: center;
 }
-.color-btn {
+.product-page .color-btn {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -216,20 +197,20 @@ body {
   cursor: pointer;
   transition: all 160ms ease;
 }
-.color-btn:hover { 
+.product-page .color-btn:hover { 
   transform: scale(1.08); 
   box-shadow: 0 0 6px rgba(0,0,0,0.15);
 }
-.color-btn:focus { 
-  outline: 3px solid rgba(59,130,246,0.2); 
+.product-page .color-btn:focus { 
+  outline: 3px solid #3b82f633; 
 }
-.color-btn.active {
+.product-page .color-btn.active {
   box-shadow: 0 0 0 3px rgba(59,130,246,0.12),
               0 2px 8px rgba(0,0,0,0.08);
   transform: scale(1.12);
 }
 /* Design Overlay */
-.design-overlay {
+.product-page .design-overlay {
   position: absolute;
   transform: translate(100px, 50px);
   inset: 0;
@@ -242,9 +223,9 @@ body {
   transition: all 0.3s ease;
 }
 /* Add to Cart */
-.add-to-cart {
-  border-color: #2a64c4;
-  background: linear-gradient(to right, #3b82f6, #10b981);
+.product-page .add-to-cart {
+  border-color: var(--blue-border-color);
+  background: var(--button-background);
   color: white;
   border: none;
   padding: 0.8rem 1.4rem;
@@ -258,27 +239,27 @@ body {
   transition: all .3s ease;
   box-shadow: 1px 1px 2px hsla(255, 50%, 0%, .5);
 }
-.add-to-cart:hover {
+.product-page .add-to-cart:hover {
   transform: translateY(-3px);
   filter: brightness(1.5);
   box-shadow: 2px 3px 8px hsla(255, 50%, 0%, .35);
 }
 /* No alpha fallback */
-.shirt-container.no-alpha .color-layer {
+.product-page .shirt-container.no-alpha .color-layer {
   display: none;
 }
-.shirt-container.no-alpha .shirt-img {
+.product-page .shirt-container.no-alpha .shirt-img {
   transition: all 300ms ease;
 }
 /* Design selector */
-.design-label {
+.product-page .design-label {
   display: block;
   font-weight: bold;
   margin-bottom: 0.75rem;
   margin-top: 2rem;
   text-align: center;
 }
-.design-select {
+.product-page .design-select {
   display: block;
   width: 100%;
   max-width: 260px;
@@ -294,13 +275,13 @@ body {
   transition: all 0.2s ease;
   justify-self: center;
 }
-.design-select:focus {
+.product-page .design-select:focus {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
 }
 /* Product price with subtle fade animation */
-.product-price {
+.product-page .product-price {
   text-align: center;
   font-size: 1.25rem;
   font-weight: 700;
@@ -316,17 +297,17 @@ body {
   box-shadow: 1px 2px 4px rgba(0,0,0,0.05);
   transition: opacity 0.2s ease;
 }
-.product-price.updating {
+.product-page .product-price.updating {
   opacity: 0;
 }
 /* Out-of-stock state for color or design options */
-.out-of-stock {
+.product-page .out-of-stock {
   filter: grayscale(80%) brightness(60%);
   position: relative;
   cursor: not-allowed;
 }
 /* Diagonal red slash overlay */
-.color-btn.out-of-stock::after {
+.product-page .color-btn.out-of-stock::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -338,15 +319,15 @@ body {
   pointer-events: none;
   border-radius: 1px; /* optional, makes line slightly smoother */
 }
-.color-btn.out-of-stock {
+.product-page .color-btn.out-of-stock {
   filter: grayscale(70%) brightness(70%) opacity(50%);
   cursor: not-allowed;
 }
-.request-option {
+.product-page .request-option {
   margin-top: 1rem;
   text-align: center;
 }
-#requestOptionBtn {
+.product-page #requestOptionBtn {
   background: transparent;
   color: #666;
   border: none;
@@ -358,7 +339,7 @@ body {
   transition: all 0.25s ease;
   font-size: 0.9rem;
 }
-#requestOptionBtn:hover {
+.product-page #requestOptionBtn:hover {
   transform: translateY(-2px);
   filter: brightness(1.2);
 }
@@ -422,7 +403,7 @@ body {
   filter: brightness(1.2);
 }
 /* Hoodie Hood Overlay */
-.hood-overlay {
+.product-page .hood-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -433,12 +414,12 @@ body {
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
-.hood-overlay.show {
+.product-page .hood-overlay.show {
   opacity: 1;
 }
 /* --- Hoodie Overlay Layers --- */
-.hood-overlay,
-.front-strings-overlay {
+.product-page .hood-overlay,
+.product-page .front-strings-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -448,11 +429,11 @@ body {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.front-strings-overlay {
+.product-page .front-strings-overlay {
   z-index: 5;
   pointer-events: none;
 }
-.front-strings-overlay.enhanced {
+.product-page .front-strings-overlay.enhanced {
   filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.2));
 }
 /* Responsive Adjustments */
@@ -462,7 +443,7 @@ body {
     flex-direction: column; 
     align-items: center; 
   }
-  .product-details { 
+  .product-page .product-details { 
     width: 100%; 
   }
 }
