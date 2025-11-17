@@ -1,33 +1,40 @@
 {
-  "designs":
-    {"data-name":"its-a-togg-thing",
-     "image": "overlay-test.webp",
-     "title": "Its A Togg Thing",
-     "related": ""
+  "designs": [
+    {
+      "data-name": "its-a-togg-thing",
+      "image": "overlay-test.webp",
+      "title": "Its A Togg Thing",
+      "related": []
     },
-    {"data-name": "haunted-by-goats",
-     "image": "overlay-test-2.webp",
-     "title": "Haunted By Goats",
-     "related": ""
+    {
+      "data-name": "haunted-by-goats",
+      "image": "overlay-test-2.webp",
+      "title": "Haunted By Goats",
+      "related": []
     },
-    {"data-name": "sob-doe-nut",
-     "image": "overlay-test-3.webp",
-     "title": "Son Of A Buck Doe-Nut",
-     "related": ""
+    {
+      "data-name": "sob-doe-nut",
+      "image": "overlay-test-3.webp",
+      "title": "Son Of A Buck Doe-Nut",
+      "related": []
     },
-    {"data-name": "are-you-still-talking",
-    "image": "are-you-still-talking.webp",
-    "title": "Are You Still Talking",
-    "related": ""
+    {
+      "data-name": "are-you-still-talking",
+      "image": "are-you-still-talking.webp",
+      "title": "Are You Still Talking",
+      "related": []
     },
-    {"data-name": "resting-bitch-face",
-    "image": "resting-bitch-face.webp", 
-    "title": "Resting Bitch Face",
-    "related": "Herd Bitch"
+    {
+      "data-name": "resting-bitch-face",
+      "image": "resting-bitch-face.webp",
+      "title": "Resting Bitch Face",
+      "related": ["herd-bitch"]
     },
-    {"data-name": "herd-bitch",
-     "image": "herd-bitch.webp"
-     "title": "Herd Bitch",
-     "related": "Resting Bitch Face"
+    {
+      "data-name": "herd-bitch",
+      "image": "herd-bitch.webp",
+      "title": "Herd Bitch",
+      "related": ["resting-bitch-face"]
     }
+  ]
 }

@@ -3,12 +3,12 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { v4: uuidv4 } = require('uuid');
-const { Client, Environment } = require('@square/square');
+const { Client, Environment } = require('square');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public')); // serve static files if you put checkout.html under public or adjust
+app.use(express.static('.')); // serve static files from root
 
 const port = process.env.PORT || 3030;
 
