@@ -5,6 +5,9 @@ package-lock.json
 # Environment variables
 .env
 
+# Installation configuration
+.install.config
+
 # Logs
 logs
 *.log
@@ -30,3 +33,10 @@ build/
 tmp/
 temp/
 *.tmp
+
+# Backups
+backups/
+
+# Test files
+coverage/
+.nyc_output/

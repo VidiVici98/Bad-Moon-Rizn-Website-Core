@@ -40,6 +40,33 @@ Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-theme
 
 ## Quick Start
 
+### Automated Installation (Recommended)
+
+The easiest way to get started:
+
+```bash
+# Clone the repository
+git clone https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core.git
+cd Bad-Moon-Rizn-Website-Core
+
+# Run automated installer
+chmod +x install.sh
+./install.sh
+```
+
+The installer will:
+- ✅ Check system requirements (Node.js, npm)
+- ✅ Install dependencies automatically
+- ✅ Configure environment variables interactively
+- ✅ Set up Square payments (optional)
+- ✅ Enable WordPress integration (optional)
+- ✅ Validate all configuration files
+- ✅ Create systemd service (Linux, optional)
+
+### Manual Installation
+
+If you prefer to install manually:
+
 ### 1. Install Dependencies
 ```bash
 npm install
@@ -67,6 +94,69 @@ npm run dev
 
 ### 4. Access the Site
 Open `http://localhost:3030` in your browser
+
+## Customization
+
+### Theme Customization
+
+Easily customize colors and branding with the theme script:
+
+```bash
+# Run the theme customizer
+chmod +x customize-theme.sh
+./customize-theme.sh
+```
+
+Choose from preset themes:
+- **Ocean** - Blue/Cyan theme
+- **Forest** - Green nature theme
+- **Sunset** - Orange/Pink warm theme
+- **Purple** - Purple luxury theme
+- **Custom** - Define your own colors
+
+Or edit CSS variables directly in `assets/css/styles.css`:
+
+```css
+:root {
+  /* Primary Colors */
+  --primary-color: #3b82f6;      /* Main brand color */
+  --secondary-color: #10b981;    /* Accent color */
+  --accent-purple: #8b5cf6;      /* Highlight color */
+  
+  /* Customize any variable to match your brand */
+}
+```
+
+**All CSS uses variables** - No hard-coded colors!  
+Change once, updates everywhere automatically.
+
+### Square Payment Configuration
+
+Two ways to configure Square payments:
+
+**Option 1: Using the installer**
+```bash
+./install.sh
+# Follow prompts to enter Square credentials
+```
+
+**Option 2: Using the payment module directly**
+```javascript
+// In your checkout page
+const paymentHandler = await setupSquarePayment({
+  applicationId: 'YOUR_APP_ID',
+  locationId: 'YOUR_LOCATION_ID',
+  environment: 'sandbox', // or 'production'
+  onPaymentSuccess: (result) => {
+    // Handle successful payment
+  },
+  onPaymentError: (error) => {
+    // Handle payment error
+  }
+});
+```
+
+See `assets/js/square-payment.js` for full documentation.
 
 ## Project Structure
 ```
