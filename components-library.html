@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Components Library - Bad Moon Rizn</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: var(--gray-50);
+      padding: var(--spacing-xl);
+    }
+    .component-section {
+      background: white;
+      padding: var(--spacing-2xl);
+      margin-bottom: var(--spacing-2xl);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .component-section h2 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-lg);
+      color: var(--gray-900);
+    }
+    .component-section h3 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      margin: var(--spacing-xl) 0 var(--spacing-md);
+      color: var(--gray-800);
+    }
+    .component-example {
+      border: 1px solid var(--gray-200);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-lg);
+    }
+    code {
+      background: var(--gray-100);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 1400px; margin: 0 auto;">
+    <h1 style="font-size: 3rem; font-weight: bold; margin-bottom: 2rem; text-align: center;">
+      UI Components Library
+    </h1>
+    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; color: var(--gray-600);">
+      Copy and paste these pre-built components into your pages
+    </p>
+
+    <!-- Headers -->
+    <div class="component-section">
+      <h2>📋 Headers</h2>
+      
+      <h3>Header Style 1: Clean & Modern</h3>
+      <div class="component-example">
+        <header class="header-style-1">
+          <div class="header-content">
+            <img src="assets/images/badmoonrizin-logo.png" alt="Logo" class="logo">
+            <nav class="nav-menu">
+              <a href="#" class="nav-item active">Home</a>
+              <a href="#" class="nav-item">Shop</a>
+              <a href="#" class="nav-item">About</a>
+              <a href="#" class="nav-item cart-icon">
+                Cart
+                <span class="cart-badge">3</span>
+              </a>
+            </nav>
+          </div>
+        </header>
+      </div>
+      <p><strong>Use case:</strong> Main site header, sticky navigation</p>
+
+      <h3>Header Style 2: Centered Logo</h3>
+      <div class="component-example" style="background: linear-gradient(135deg, #3b82f6, #10b981);">
+        <header class="header-style-2">
+          <div class="logo-container">
+            <img src="assets/images/badmoonrizin-logo.png" alt="Logo" class="logo">
+          </div>
+          <nav class="nav-menu">
+            <a href="#" class="nav-item">Home</a>
+            <a href="#" class="nav-item">Shop All</a>
+            <a href="#" class="nav-item">Goat Gallery</a>
+            <a href="#" class="nav-item">About Us</a>
+            <a href="#" class="nav-item">Contact</a>
+          </nav>
+        </header>
+      </div>
+      <p><strong>Use case:</strong> Landing pages, special promotions</p>
+    </div>
+
+    <!-- Footers -->
+    <div class="component-section">
+      <h2>📄 Footers</h2>
+      
+      <h3>Footer Style 1: Multi-Column</h3>
+      <div class="component-example">
+        <footer class="footer-style-1">
+          <div class="footer-content">
+            <div class="footer-section">
+              <h3>About Bad Moon Rizn</h3>
+              <p style="color: var(--gray-400);">Premium goat-themed apparel and accessories for goat enthusiasts everywhere.</p>
+            </div>
+            <div class="footer-section">
+              <h3>Quick Links</h3>
+              <ul class="footer-links">
+                <li><a href="#">Shop All</a></li>
+                <li><a href="#">Goat Gallery</a></li>
+                <li><a href="#">About Our Goats</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+            <div class="footer-section">
+              <h3>Customer Service</h3>
+              <ul class="footer-links">
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Size Guide</a></li>
+                <li><a href="#">FAQ</a></li>
+              </ul>
+            </div>
+            <div class="footer-section">
+              <h3>Connect</h3>
+              <ul class="footer-links">
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Newsletter</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2025 Bad Moon Rizn. All rights reserved.</p>
+          </div>
+        </footer>
+      </div>
+
+      <h3>Footer Style 2: Compact</h3>
+      <div class="component-example">
+        <footer class="footer-style-2">
+          <div class="footer-content">
+            <div class="social-links">
+              <a href="#" class="social-icon">📘</a>
+              <a href="#" class="social-icon">📷</a>
+              <a href="#" class="social-icon">🐦</a>
+            </div>
+            <p>© 2025 Bad Moon Rizn. Made with love for goats.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Banners -->
+    <div class="component-section">
+      <h2>🎯 Banners</h2>
+      
+      <h3>Announcement Bar</h3>
+      <div class="component-example">
+        <div class="banner-announcement">
+          <button class="close-btn">×</button>
+          Free shipping on orders over $50! <a href="#">Shop Now</a>
+        </div>
+      </div>
+
+      <h3>Promotional Banner</h3>
+      <div class="component-example">
+        <div class="banner-promotional">
+          <h2>New Design Drop! 🐐</h2>
+          <p>Check out our latest goat-themed designs</p>
+          <a href="#" class="cta-btn">Shop New Arrivals</a>
+        </div>
+      </div>
+
+      <h3>Info Card Banner</h3>
+      <div class="component-example">
+        <div class="banner-info-card">
+          <div class="icon">🐐</div>
+          <h4>Support a Real Goat Farm!</h4>
+          <p style="color: var(--gray-700);">Every purchase helps support our Toggenburg goat farm in raising show-quality goats.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="component-section">
+      <h2>🎠 Carousels</h2>
+      
+      <h3>Hero Carousel</h3>
+      <div class="component-example">
+        <div class="carousel carousel-hero">
+          <div class="carousel-track" id="heroTrack">
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/images/shirt-test.webp')">
+              <div class="slide-content">
+                <h2>Welcome to Bad Moon Rizn</h2>
+                <p>Premium goat-themed apparel</p>
+                <a href="#" class="cta-btn">Shop Now</a>
+              </div>
+            </div>
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/images/hoodie-test.webp')">
+              <div class="slide-content">
+                <h2>Cozy Hoodies</h2>
+                <p>Perfect for cool weather</p>
+                <a href="#" class="cta-btn">Browse Hoodies</a>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-arrow prev" onclick="moveCarousel('hero', -1)">‹</button>
+          <button class="carousel-arrow next" onclick="moveCarousel('hero', 1)">›</button>
+          <div class="carousel-controls">
+            <button class="carousel-dot active"></button>
+            <button class="carousel-dot"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading States -->
+    <div class="component-section">
+      <h2>⏳ Loading States</h2>
+      
+      <h3>Skeleton Loaders</h3>
+      <div class="component-example">
+        <div class="skeleton skeleton-image"></div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text" style="width: 60%;"></div>
+        <div class="skeleton skeleton-button"></div>
+      </div>
+    </div>
+
+    <!-- Animations -->
+    <div class="component-section">
+      <h2>✨ Animations</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="component-example">
+          <div class="animate-fade-in" style="background: var(--primary-color); color: white; padding: 2rem; text-align: center; border-radius: 8px;">
+            Fade In
+          </div>
+        </div>
+        <div class="component-example">
+          <div class="hover-scale" style="background: var(--secondary-color); color: white; padding: 2rem; text-align: center; border-radius: 8px;">
+            Hover Scale
+          </div>
+        </div>
+        <div class="component-example">
+          <div class="pulse" style="background: var(--accent-purple); color: white; padding: 2rem; text-align: center; border-radius: 8px;">
+            Pulse
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Simple carousel functionality
+    let carouselPositions = { hero: 0 };
+    
+    function moveCarousel(carouselId, direction) {
+      const track = document.getElementById(carouselId + 'Track');
+      const slides = track.children;
+      const dots = track.parentElement.querySelectorAll('.carousel-dot');
+      
+      carouselPositions[carouselId] = (carouselPositions[carouselId] + direction + slides.length) % slides.length;
+      
+      track.style.transform = `translateX(-${carouselPositions[carouselId] * 100}%)`;
+      
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === carouselPositions[carouselId]);
+      });
+    }
+    
+    // Auto-advance carousel
+    setInterval(() => {
+      moveCarousel('hero', 1);
+    }, 5000);
+  </script>
+</body>
+</html>

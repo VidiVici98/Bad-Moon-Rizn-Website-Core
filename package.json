@@ -4,7 +4,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "validate-data": "node scripts/validate-data.js",
+    "test": "npm run validate-data"
   },
   "dependencies": {
     "square": "^39.0.0",

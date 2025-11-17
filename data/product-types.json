@@ -1,0 +1,116 @@
+{
+  "productTypes": [
+    {
+      "id": "shirt",
+      "name": "T-Shirt",
+      "basePrice": 14.99,
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "category": "apparel",
+      "imageFront": "shirt-test-front.webp",
+      "imageBack": "shirt-test-back.webp",
+      "description": "Premium cotton t-shirt with your choice of design",
+      "features": [
+        "100% premium cotton",
+        "Pre-shrunk fabric",
+        "Tear-away label",
+        "Side-seamed construction"
+      ]
+    },
+    {
+      "id": "hoodie",
+      "name": "Hoodie",
+      "basePrice": 29.99,
+      "sizes": ["S", "M", "L", "XL", "2XL"],
+      "category": "apparel",
+      "imageFront": "hoodie-test-front.webp",
+      "imageBack": "hoodie-test-back.webp",
+      "description": "Cozy hooded sweatshirt perfect for cool weather",
+      "features": [
+        "50/50 cotton/polyester blend",
+        "Double-lined hood with matching drawcord",
+        "Kangaroo pocket",
+        "Ribbed cuffs and waistband"
+      ]
+    },
+    {
+      "id": "tote-bag",
+      "name": "Tote Bag",
+      "basePrice": 19.99,
+      "sizes": ["One Size"],
+      "category": "accessories",
+      "imageFront": "tote-bag-template.webp",
+      "description": "Durable canvas tote bag for carrying your essentials",
+      "features": [
+        "Heavy-duty 12oz canvas",
+        "20\" handles for shoulder carry",
+        "15\" W x 16\" H x 3\" D",
+        "Perfect for groceries, books, or goat feed!"
+      ]
+    },
+    {
+      "id": "zip-pouch",
+      "name": "Zipper Pouch",
+      "basePrice": 14.99,
+      "sizes": ["Small", "Large"],
+      "category": "accessories",
+      "imageFront": "zip-pouch-template.webp",
+      "description": "Versatile zippered pouch for organization",
+      "features": [
+        "Durable canvas material",
+        "Metal zipper closure",
+        "Small: 6\" x 4\", Large: 9\" x 6\"",
+        "Great for cosmetics, pens, or snacks"
+      ]
+    },
+    {
+      "id": "mug",
+      "name": "Coffee Mug",
+      "basePrice": 12.99,
+      "sizes": ["11oz", "15oz"],
+      "category": "drinkware",
+      "imageFront": "mug-template.webp",
+      "description": "Ceramic mug for your morning coffee",
+      "features": [
+        "High-quality ceramic",
+        "Microwave and dishwasher safe",
+        "Vibrant, long-lasting print",
+        "Comfortable C-handle"
+      ]
+    },
+    {
+      "id": "sticker",
+      "name": "Vinyl Sticker",
+      "basePrice": 3.99,
+      "sizes": ["3\"", "5\""],
+      "category": "accessories",
+      "imageFront": "sticker-template.webp",
+      "description": "Weather-resistant vinyl sticker",
+      "features": [
+        "Die-cut to design shape",
+        "Waterproof and UV resistant",
+        "Perfect for laptops, water bottles, cars",
+        "Easy peel-and-stick application"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "apparel",
+      "name": "Apparel",
+      "description": "Shirts, hoodies, and wearable items",
+      "icon": "👕"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "description": "Bags, pouches, and other accessories",
+      "icon": "👜"
+    },
+    {
+      "id": "drinkware",
+      "name": "Drinkware",
+      "description": "Mugs, tumblers, and drinkware",
+      "icon": "☕"
+    }
+  ]
+}
