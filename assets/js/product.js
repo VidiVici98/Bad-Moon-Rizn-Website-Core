@@ -1,6 +1,48 @@
 // ===============================
 // Full Product JS with Inventory & Sizes
 // ===============================
+
+// Configuration for WordPress integration
+const CONFIG = {
+  useWordPress: false, // Set to true to enable WordPress integration
+  wordPressURL: 'https://your-wordpress-site.com/wp-json/wp/v2'
+};
+
+// Data loaded from JSON files
+let colorsData = [];
+let designsData = [];
+
+// Load data from JSON files
+async function loadProductData() {
+  try {
+    const [colorsRes, designsRes, inventoryRes] = await Promise.all([
+      fetch('./data/colors.json'),
+      fetch('./data/designs.json'),
+      fetch('./data/inventory.json').catch(() => null)
+    ]);
+    
+    const colorsJSON = await colorsRes.json();
+    const designsJSON = await designsRes.json();
+    
+    colorsData = colorsJSON.colors || [];
+    designsData = designsJSON.designs || [];
+    
+    // Load inventory if available
+    if (inventoryRes && inventoryRes.ok) {
+      const inventoryJSON = await inventoryRes.json();
+      if (inventoryJSON.inventory) {
+        Object.assign(inventory, inventoryJSON.inventory);
+        console.log('Loaded inventory from JSON');
+      }
+    }
+    
+    console.log('Loaded colors:', colorsData.length);
+    console.log('Loaded designs:', designsData.length);
+  } catch (error) {
+    console.error('Error loading product data:', error);
+  }
+}
+
 const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
@@ -360,6 +402,112 @@ if (requestBtn) requestBtn.addEventListener('click', () => { requestModal.style.
 if (closeRequestModalBtn) closeRequestModalBtn.addEventListener('click', () => { requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); });
 if (requestModal) requestModal.addEventListener('click', (e) => { if(e.target.id==='requestModal'){ requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); }});
 if (requestForm) requestForm.addEventListener('submit', (e) => { e.preventDefault(); alert("Thanks! We'll consider your request."); requestModal.style.display='none'; requestModal.setAttribute('aria-hidden','true'); e.target.reset(); });
+
+// --- Related Products ---
+function showRelatedProducts(currentDesignName) {
+  if (!designsData || designsData.length === 0) return;
+  
+  const currentDesign = designsData.find(d => d['data-name'] === currentDesignName);
+  if (!currentDesign || !currentDesign.related || currentDesign.related.length === 0) return;
+  
+  // Find related products section or create it
+  let relatedSection = document.getElementById('relatedProducts');
+  if (!relatedSection) {
+    relatedSection = document.createElement('section');
+    relatedSection.id = 'relatedProducts';
+    relatedSection.className = 'related-products';
+    relatedSection.innerHTML = `
+      <h3 style="text-align:center;margin:2rem 0 1rem;font-size:1.5rem;font-weight:700;">You May Also Like</h3>
+      <div id="relatedProductsGrid" class="related-products-grid"></div>
+    `;
+    const mainEl = document.querySelector('.product-page');
+    if (mainEl) mainEl.appendChild(relatedSection);
+  }
+  
+  const grid = document.getElementById('relatedProductsGrid');
+  if (!grid) return;
+  
+  grid.innerHTML = '';
+  
+  currentDesign.related.forEach(relatedName => {
+    const relatedDesign = designsData.find(d => d['data-name'] === relatedName);
+    if (!relatedDesign) return;
+    
+    const card = document.createElement('div');
+    card.className = 'related-product-card';
+    card.innerHTML = `
+      <img src="assets/images/${relatedDesign.image}" alt="${relatedDesign.title}" />
+      <h4>${relatedDesign.title}</h4>
+      <button onclick="selectRelatedDesign('${relatedDesign['data-name']}', '${relatedDesign.image}')">Select Design</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// Function to select a related design
+window.selectRelatedDesign = function(designName, imageName) {
+  const designSelect = document.getElementById('designSelect');
+  if (designSelect) {
+    // Find and select the option
+    for (let i = 0; i < designSelect.options.length; i++) {
+      if (designSelect.options[i].value === imageName) {
+        designSelect.selectedIndex = i;
+        designSelect.dispatchEvent(new Event('change'));
+        break;
+      }
+    }
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+};
+
+// Update related products when design changes
+if (designSelect) {
+  designSelect.addEventListener('change', (e) => {
+    const selectedImage = e.target.value;
+    const selectedDesign = designsData.find(d => d.image === selectedImage);
+    if (selectedDesign) {
+      showRelatedProducts(selectedDesign['data-name']);
+    }
+  });
+}
+
+// --- Initialize Everything ---
+async function initializeProductPage() {
+  // Load data from JSON
+  await loadProductData();
+  
+  // Check if we have a pre-selected design from homepage
+  const selectedDesign = localStorage.getItem('selectedDesign');
+  if (selectedDesign && designSelect) {
+    const design = designsData.find(d => d['data-name'] === selectedDesign);
+    if (design) {
+      for (let i = 0; i < designSelect.options.length; i++) {
+        if (designSelect.options[i].value === design.image) {
+          designSelect.selectedIndex = i;
+          designSelect.dispatchEvent(new Event('change'));
+          break;
+        }
+      }
+    }
+    localStorage.removeItem('selectedDesign');
+  }
+  
+  // Show initial related products
+  if (designSelect && designsData.length > 0) {
+    const initialImage = designSelect.value;
+    const initialDesign = designsData.find(d => d.image === initialImage);
+    if (initialDesign) {
+      showRelatedProducts(initialDesign['data-name']);
+    }
+  }
+  
+  updateProductPrice();
+}
+
+// Initialize when page loads
+initializeProductPage();
 
 // Debug helper
 window._productState = () => ({ currentProduct, currentSide, activeName, currentSize, inventory });

@@ -1,0 +1,22 @@
+# Bad Moon Rizn - Installation Configuration Template
+# Copy this file to .install.config and customize
+# Or run ./install.sh to generate interactively
+
+# Server Configuration
+SERVER_PORT=3030
+NODE_ENV=development
+
+# Square Payment Integration
+USE_SQUARE=false
+SQUARE_ACCESS_TOKEN=
+SQUARE_LOCATION_ID=
+
+# WordPress Integration
+USE_WORDPRESS=false
+WORDPRESS_URL=
+
+# Optional: Custom CSS Theme
+# Uncomment and modify to override default colors
+# PRIMARY_COLOR=#3b82f6
+# SECONDARY_COLOR=#10b981
+# ACCENT_COLOR=#8b5cf6

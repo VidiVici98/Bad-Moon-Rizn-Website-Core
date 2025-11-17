@@ -1,0 +1,415 @@
+#!/bin/bash
+
+# =====================================================
+# Bad Moon Rizn - Automated Installation Script
+# =====================================================
+
+set -e  # Exit on error
+
+# Color codes for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Configuration file
+CONFIG_FILE=".install.config"
+
+# Print colored output
+print_info() {
+    echo -e "${BLUE}ℹ ${NC}$1"
+}
+
+print_success() {
+    echo -e "${GREEN}✓ ${NC}$1"
+}
+
+print_warning() {
+    echo -e "${YELLOW}⚠ ${NC}$1"
+}
+
+print_error() {
+    echo -e "${RED}✗ ${NC}$1"
+}
+
+print_header() {
+    echo ""
+    echo -e "${BLUE}================================================${NC}"
+    echo -e "${BLUE}  $1${NC}"
+    echo -e "${BLUE}================================================${NC}"
+    echo ""
+}
+
+# Check if running as root
+check_not_root() {
+    if [ "$EUID" -eq 0 ]; then 
+        print_error "Please do not run this script as root"
+        exit 1
+    fi
+}
+
+# Check system requirements
+check_requirements() {
+    print_header "Checking System Requirements"
+    
+    # Check Node.js
+    if command -v node &> /dev/null; then
+        NODE_VERSION=$(node -v)
+        print_success "Node.js installed: $NODE_VERSION"
+    else
+        print_error "Node.js is not installed"
+        print_info "Please install Node.js 14+ from https://nodejs.org/"
+        exit 1
+    fi
+    
+    # Check npm
+    if command -v npm &> /dev/null; then
+        NPM_VERSION=$(npm -v)
+        print_success "npm installed: v$NPM_VERSION"
+    else
+        print_error "npm is not installed"
+        exit 1
+    fi
+    
+    # Check git
+    if command -v git &> /dev/null; then
+        GIT_VERSION=$(git --version)
+        print_success "Git installed: $GIT_VERSION"
+    else
+        print_warning "Git is not installed (optional)"
+    fi
+}
+
+# Load or create configuration
+load_config() {
+    if [ -f "$CONFIG_FILE" ]; then
+        print_info "Loading existing configuration..."
+        source "$CONFIG_FILE"
+    else
+        print_info "No existing configuration found. Starting interactive setup..."
+    fi
+}
+
+# Interactive configuration
+configure_installation() {
+    print_header "Installation Configuration"
+    
+    # Server port
+    if [ -z "$SERVER_PORT" ]; then
+        read -p "Enter server port [3030]: " PORT_INPUT
+        SERVER_PORT=${PORT_INPUT:-3030}
+    fi
+    print_info "Server Port: $SERVER_PORT"
+    
+    # Environment
+    if [ -z "$NODE_ENV" ]; then
+        echo ""
+        echo "Select environment:"
+        echo "  1) Development"
+        echo "  2) Production"
+        echo "  3) Staging"
+        read -p "Choice [1]: " ENV_CHOICE
+        case ${ENV_CHOICE:-1} in
+            1) NODE_ENV="development" ;;
+            2) NODE_ENV="production" ;;
+            3) NODE_ENV="staging" ;;
+            *) NODE_ENV="development" ;;
+        esac
+    fi
+    print_info "Environment: $NODE_ENV"
+    
+    # Square configuration
+    if [ -z "$USE_SQUARE" ]; then
+        echo ""
+        read -p "Enable Square payment integration? [y/N]: " SQUARE_INPUT
+        if [[ $SQUARE_INPUT =~ ^[Yy]$ ]]; then
+            USE_SQUARE="true"
+            read -p "Enter Square Access Token (sandbox): " SQUARE_ACCESS_TOKEN
+            read -p "Enter Square Location ID: " SQUARE_LOCATION_ID
+        else
+            USE_SQUARE="false"
+        fi
+    fi
+    
+    # WordPress integration
+    if [ -z "$USE_WORDPRESS" ]; then
+        echo ""
+        read -p "Enable WordPress integration? [y/N]: " WP_INPUT
+        if [[ $WP_INPUT =~ ^[Yy]$ ]]; then
+            USE_WORDPRESS="true"
+            read -p "Enter WordPress URL: " WORDPRESS_URL
+        else
+            USE_WORDPRESS="false"
+        fi
+    fi
+    
+    # Save configuration
+    cat > "$CONFIG_FILE" << EOF
+# Bad Moon Rizn Installation Configuration
+# Generated on $(date)
+
+SERVER_PORT=$SERVER_PORT
+NODE_ENV=$NODE_ENV
+USE_SQUARE=$USE_SQUARE
+SQUARE_ACCESS_TOKEN=${SQUARE_ACCESS_TOKEN:-}
+SQUARE_LOCATION_ID=${SQUARE_LOCATION_ID:-}
+USE_WORDPRESS=$USE_WORDPRESS
+WORDPRESS_URL=${WORDPRESS_URL:-}
+EOF
+    
+    print_success "Configuration saved to $CONFIG_FILE"
+}
+
+# Install dependencies
+install_dependencies() {
+    print_header "Installing Dependencies"
+    
+    if [ ! -f "package.json" ]; then
+        print_error "package.json not found. Are you in the correct directory?"
+        exit 1
+    fi
+    
+    print_info "Installing npm packages..."
+    npm install
+    print_success "Dependencies installed successfully"
+}
+
+# Setup environment file
+setup_environment() {
+    print_header "Setting Up Environment"
+    
+    if [ -f ".env" ]; then
+        print_warning ".env file already exists"
+        read -p "Overwrite existing .env file? [y/N]: " OVERWRITE
+        if [[ ! $OVERWRITE =~ ^[Yy]$ ]]; then
+            print_info "Keeping existing .env file"
+            return
+        fi
+    fi
+    
+    print_info "Creating .env file..."
+    cat > .env << EOF
+# Bad Moon Rizn Environment Configuration
+# Auto-generated by install.sh
+
+# Server Configuration
+PORT=$SERVER_PORT
+NODE_ENV=$NODE_ENV
+
+# Square Payment Configuration
+EOF
+    
+    if [ "$USE_SQUARE" = "true" ]; then
+        cat >> .env << EOF
+SQUARE_ACCESS_TOKEN=$SQUARE_ACCESS_TOKEN
+SQUARE_LOCATION_ID=$SQUARE_LOCATION_ID
+EOF
+    else
+        cat >> .env << EOF
+# Square disabled - Add your credentials to enable
+# SQUARE_ACCESS_TOKEN=your_token_here
+# SQUARE_LOCATION_ID=your_location_here
+EOF
+    fi
+    
+    cat >> .env << EOF
+
+# WordPress Integration
+EOF
+    
+    if [ "$USE_WORDPRESS" = "true" ]; then
+        cat >> .env << EOF
+WORDPRESS_URL=$WORDPRESS_URL
+WORDPRESS_ENABLED=true
+EOF
+    else
+        cat >> .env << EOF
+# WordPress disabled
+WORDPRESS_ENABLED=false
+# WORDPRESS_URL=https://your-wordpress-site.com
+EOF
+    fi
+    
+    chmod 600 .env
+    print_success ".env file created"
+}
+
+# Configure JavaScript files
+configure_app() {
+    print_header "Configuring Application"
+    
+    if [ "$USE_WORDPRESS" = "true" ]; then
+        print_info "Enabling WordPress integration in JavaScript files..."
+        
+        # Update home.js
+        if [ -f "assets/js/home.js" ]; then
+            sed -i "s/useWordPress: false/useWordPress: true/g" assets/js/home.js
+            sed -i "s|'https://your-wordpress-site.com/wp-json/wp/v2'|'$WORDPRESS_URL/wp-json/bmr/v1'|g" assets/js/home.js
+        fi
+        
+        # Update product.js
+        if [ -f "assets/js/product.js" ]; then
+            sed -i "s/useWordPress: false/useWordPress: true/g" assets/js/product.js
+            sed -i "s|'https://your-wordpress-site.com/wp-json/wp/v2'|'$WORDPRESS_URL/wp-json/bmr/v1'|g" assets/js/product.js
+        fi
+        
+        print_success "WordPress integration enabled"
+    else
+        print_info "WordPress integration disabled (using local JSON)"
+    fi
+}
+
+# Run tests
+run_tests() {
+    print_header "Running Tests"
+    
+    print_info "Validating JSON data files..."
+    
+    # Validate colors.json
+    if ! node -e "JSON.parse(require('fs').readFileSync('data/colors.json'))" 2>/dev/null; then
+        print_error "data/colors.json is invalid"
+        return 1
+    fi
+    print_success "colors.json is valid"
+    
+    # Validate designs.json
+    if ! node -e "JSON.parse(require('fs').readFileSync('data/designs.json'))" 2>/dev/null; then
+        print_error "data/designs.json is invalid"
+        return 1
+    fi
+    print_success "designs.json is valid"
+    
+    # Validate inventory.json
+    if ! node -e "JSON.parse(require('fs').readFileSync('data/inventory.json'))" 2>/dev/null; then
+        print_error "data/inventory.json is invalid"
+        return 1
+    fi
+    print_success "inventory.json is valid"
+    
+    print_success "All tests passed"
+}
+
+# Create systemd service (Linux only)
+create_service() {
+    if [ "$(uname)" != "Linux" ]; then
+        return
+    fi
+    
+    print_header "System Service Setup (Optional)"
+    
+    read -p "Create systemd service for automatic startup? [y/N]: " CREATE_SERVICE
+    if [[ ! $CREATE_SERVICE =~ ^[Yy]$ ]]; then
+        return
+    fi
+    
+    SERVICE_NAME="badmoonrizn"
+    WORKING_DIR=$(pwd)
+    SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
+    
+    print_info "Creating systemd service..."
+    
+    sudo tee "$SERVICE_FILE" > /dev/null << EOF
+[Unit]
+Description=Bad Moon Rizn E-commerce Server
+After=network.target
+
+[Service]
+Type=simple
+User=$USER
+WorkingDirectory=$WORKING_DIR
+Environment=NODE_ENV=$NODE_ENV
+ExecStart=$(which node) server.js
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    
+    sudo systemctl daemon-reload
+    sudo systemctl enable "$SERVICE_NAME"
+    
+    print_success "Service created: $SERVICE_NAME"
+    print_info "Start with: sudo systemctl start $SERVICE_NAME"
+    print_info "View logs with: sudo journalctl -u $SERVICE_NAME -f"
+}
+
+# Display completion message
+show_completion() {
+    print_header "Installation Complete!"
+    
+    echo ""
+    echo -e "${GREEN}🎉 Bad Moon Rizn is ready!${NC}"
+    echo ""
+    echo -e "${BLUE}Next Steps:${NC}"
+    echo "  1. Start the server:"
+    echo "     ${YELLOW}npm start${NC}"
+    echo ""
+    echo "  2. Open your browser:"
+    echo "     ${YELLOW}http://localhost:$SERVER_PORT${NC}"
+    echo ""
+    echo "  3. For development with auto-reload:"
+    echo "     ${YELLOW}npm run dev${NC}"
+    echo ""
+    
+    if [ "$USE_SQUARE" = "true" ]; then
+        echo -e "${BLUE}Square Payments:${NC}"
+        echo "  ✓ Configured for sandbox mode"
+        echo "  ✓ Test checkout at: http://localhost:$SERVER_PORT/checkout.html"
+        echo ""
+    fi
+    
+    if [ "$USE_WORDPRESS" = "true" ]; then
+        echo -e "${BLUE}WordPress Integration:${NC}"
+        echo "  ✓ Enabled for: $WORDPRESS_URL"
+        echo "  ✓ Follow WORDPRESS_INTEGRATION.md for setup"
+        echo ""
+    fi
+    
+    echo -e "${BLUE}Documentation:${NC}"
+    echo "  • README.md - Quick start guide"
+    echo "  • WORDPRESS_INTEGRATION.md - WordPress setup"
+    echo "  • API_DOCUMENTATION.md - API reference"
+    echo ""
+    
+    echo -e "${GREEN}Happy selling! 🐐${NC}"
+    echo ""
+}
+
+# Cleanup function
+cleanup() {
+    if [ $? -ne 0 ]; then
+        print_error "Installation failed!"
+        print_info "Check the error messages above for details"
+    fi
+}
+
+trap cleanup EXIT
+
+# Main installation flow
+main() {
+    clear
+    echo ""
+    echo -e "${GREEN}╔═══════════════════════════════════════════╗${NC}"
+    echo -e "${GREEN}║                                           ║${NC}"
+    echo -e "${GREEN}║     Bad Moon Rizn - Installation         ║${NC}"
+    echo -e "${GREEN}║     Goat-Themed Apparel Store            ║${NC}"
+    echo -e "${GREEN}║                                           ║${NC}"
+    echo -e "${GREEN}╚═══════════════════════════════════════════╝${NC}"
+    echo ""
+    
+    check_not_root
+    check_requirements
+    load_config
+    configure_installation
+    install_dependencies
+    setup_environment
+    configure_app
+    run_tests
+    create_service
+    show_completion
+}
+
+# Run installation
+main "$@"
