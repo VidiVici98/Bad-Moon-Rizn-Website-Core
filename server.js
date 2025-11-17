@@ -2,13 +2,23 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const { Client, Environment } = require('square');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('.')); // serve static files from root
+
+// Serve only specific directories to prevent exposing sensitive files
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
+app.use('/data', express.static(path.join(__dirname, 'data')));
+
+// Serve HTML files explicitly
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/product.html', (req, res) => res.sendFile(path.join(__dirname, 'product.html')));
+app.get('/cart.html', (req, res) => res.sendFile(path.join(__dirname, 'cart.html')));
+app.get('/checkout.html', (req, res) => res.sendFile(path.join(__dirname, 'checkout.html')));
 
 const port = process.env.PORT || 3030;
 
@@ -23,7 +33,31 @@ const client = new Client({
 
 const paymentsApi = client.paymentsApi;
 
-app.post('/process-payment', async (req, res) => {
+// Simple rate limiting for payment endpoint (prevent abuse)
+const paymentAttempts = new Map();
+const RATE_LIMIT_WINDOW = 60000; // 1 minute
+const MAX_ATTEMPTS = 5; // Max 5 payment attempts per minute per IP
+
+function rateLimitPayment(req, res, next) {
+  const ip = req.ip || req.connection.remoteAddress;
+  const now = Date.now();
+  
+  if (!paymentAttempts.has(ip)) {
+    paymentAttempts.set(ip, []);
+  }
+  
+  const attempts = paymentAttempts.get(ip).filter(time => now - time < RATE_LIMIT_WINDOW);
+  
+  if (attempts.length >= MAX_ATTEMPTS) {
+    return res.status(429).json({ error: 'Too many payment attempts. Please try again later.' });
+  }
+  
+  attempts.push(now);
+  paymentAttempts.set(ip, attempts);
+  next();
+}
+
+app.post('/process-payment', rateLimitPayment, async (req, res) => {
   try {
     const { sourceId, amountCents } = req.body;
 
