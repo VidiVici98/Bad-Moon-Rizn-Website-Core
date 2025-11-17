@@ -19,6 +19,8 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/product.html', (req, res) => res.sendFile(path.join(__dirname, 'product.html')));
 app.get('/cart.html', (req, res) => res.sendFile(path.join(__dirname, 'cart.html')));
 app.get('/checkout.html', (req, res) => res.sendFile(path.join(__dirname, 'checkout.html')));
+app.get('/index-minimal.html', (req, res) => res.sendFile(path.join(__dirname, 'index-minimal.html')));
+app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'catalog.html')));
 
 const port = process.env.PORT || 3030;
 
