@@ -15,9 +15,10 @@ let designsData = [];
 // Load data from JSON files
 async function loadProductData() {
   try {
-    const [colorsRes, designsRes] = await Promise.all([
+    const [colorsRes, designsRes, inventoryRes] = await Promise.all([
       fetch('./data/colors.json'),
-      fetch('./data/designs.json')
+      fetch('./data/designs.json'),
+      fetch('./data/inventory.json').catch(() => null)
     ]);
     
     const colorsJSON = await colorsRes.json();
@@ -25,6 +26,15 @@ async function loadProductData() {
     
     colorsData = colorsJSON.colors || [];
     designsData = designsJSON.designs || [];
+    
+    // Load inventory if available
+    if (inventoryRes && inventoryRes.ok) {
+      const inventoryJSON = await inventoryRes.json();
+      if (inventoryJSON.inventory) {
+        Object.assign(inventory, inventoryJSON.inventory);
+        console.log('Loaded inventory from JSON');
+      }
+    }
     
     console.log('Loaded colors:', colorsData.length);
     console.log('Loaded designs:', designsData.length);

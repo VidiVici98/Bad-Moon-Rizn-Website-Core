@@ -1,0 +1,30 @@
+{
+  "inventory": {
+    "shirt": {
+      "white": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "black": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "grey": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "charcoal": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "lightGrey": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "blue": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "lightBlue": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "garnet": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "green": { "S": 10, "M": 10, "L": 10, "XL": 10 },
+      "odGreen": { "S": 10, "M": 10, "L": 10, "XL": 10 }
+    },
+    "hoodie": {
+      "white": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "black": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "grey": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "charcoal": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "lightGrey": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "blue": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "lightBlue": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "garnet": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "green": { "S": 8, "M": 8, "L": 8, "XL": 8 },
+      "odGreen": { "S": 8, "M": 8, "L": 8, "XL": 8 }
+    }
+  },
+  "lastUpdated": "2025-11-17T02:00:00.000Z",
+  "note": "This inventory structure can be updated via WordPress WooCommerce or custom REST API endpoint"
+}
