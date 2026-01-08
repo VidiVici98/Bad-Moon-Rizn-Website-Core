@@ -1,0 +1,77 @@
+version: 2
+
+updates:
+  # -------------------------------
+  # Node / Frontend Build Tooling
+  # -------------------------------
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    versioning-strategy: "increase"
+    labels:
+      - "dependencies"
+      - "frontend"
+    commit-message:
+      prefix: "deps"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # -------------------------------
+  # GitHub Actions (Build / Deploy)
+  # -------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:00"
+      timezone: "America/New_York"
+    labels:
+      - "ci"
+      - "automation"
+    commit-message:
+      prefix: "ci"
+
+  # -------------------------------
+  # PHP / Composer (WordPress / WooCommerce)
+  # -------------------------------
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "wordpress"
+    commit-message:
+      prefix: "php"
+    ignore:
+      - dependency-name: "woocommerce/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "wordpress/*"
+        update-types: ["version-update:semver-major"]
+
+  # -------------------------------
+  # Docker (Optional: if used for build or local dev)
+  # -------------------------------
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "04:00"
+      timezone: "America/New_York"
+    labels:
+      - "docker"
+      - "infrastructure"
+    commit-message:
+      prefix: "docker"
