@@ -21,7 +21,7 @@ body {
   background: radial-gradient(
                     at top,
                     hsl(150, 15%, 60%) 0%,
-                    var(--bg-page) 60%);
+                    hsl(100, 25%, 75%) 60%);
   color: var(--text-main);
   font-family: Inter, system-ui, -apple-system, sans-serif;
   line-height: 1.6;
@@ -312,4 +312,62 @@ body {
   font-weight: 600;
   color: #6b4a1b;
   box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+.goats-index-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.goats-index-page h1 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.goats-index-page .subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+}
+
+.breed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.breed-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.breed-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.breed-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.breed-card .breed-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.breed-card .breed-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }

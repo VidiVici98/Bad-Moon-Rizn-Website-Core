@@ -1,0 +1,83 @@
+/* =====================
+   Base & Theme
+===================== */
+
+:root {
+  --bg-page: #f4f4f6;
+  --bg-card: #ffffff;
+  --text-main: #2c2c2c;
+  --text-muted: #777777;
+  --accent-primary: #7a5c3e;
+  --accent-secondary: #8aa28a;
+  --border-soft: #e1ddd6;
+}
+/* =====================
+   Main Page
+===================== */
+.breed-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+.breed-page h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-primary);
+}
+.breed-page .subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+/* =====================
+   Goat Grid
+===================== */
+.goat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.goat-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.goat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+.goat-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+.goat-card .name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-main);
+}
+.goat-card .subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 900px) {
+  .goat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .breed-page {
+    padding: 2rem 1rem;
+  }
+}
