@@ -8,43 +8,38 @@
   <link rel="stylesheet" href="assets/css/checkout.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header id="header-embed-container"></header>
+  <div class="site-header">
     <h1>BadMoonRizn Apparel — Checkout</h1>
     <a class="back-link" href="product.html">← Back to shop</a>
-  </header>
-
+  </div>
   <main class="checkout-page">
     <section class="checkout-left">
       <div class="cart-items" id="cartItems"></div>
     </section>
-
     <aside class="checkout-right">
       <div class="cart-summary">
         <h2>Order Summary</h2>
         <p>Subtotal <span id="checkoutSubtotal">$0.00</span></p>
         <p>Shipping <span id="checkoutShipping">$5.00</span></p>
         <p id="total">Total <strong id="checkoutTotal">$0.00</strong></p>
-
-        <hr />
-
+        <hr>
         <h3>Payment</h3>
         <div id="card-container">
           <p id="small-muted">Loading payment form...</p>
         </div>
         <div id="payment-errors" role="alert" style="color:crimson;margin-top:.5rem;"></div>
-
         <form id="checkoutForm" style="margin-top:1rem;">
           <button id="pay-button" type="submit" class="checkout-btn">Pay</button>
         </form>
-
         <p style="margin-top:0.5rem;font-size:0.9rem;color:#666;">Using Square sandbox for test payments.</p>
       </div>
     </aside>
   </main>
-
+  <footer id="footer-embed-container"></footer>
+  <script src="assets/js/main.js" defer></script>
   <!-- Square sandbox SDK (must be sandbox for testing) -->
   <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
-
   <script src="assets/js/checkout.js" defer></script>
 </body>
 </html>

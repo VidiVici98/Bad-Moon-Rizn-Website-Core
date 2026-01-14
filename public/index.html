@@ -3,109 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bad Moon Rizn - Goat-Themed Apparel</title>
+  <title>Bad Moon Rizn Farm</title>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/homepage.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 </head>
-<body>
-<header id="header-embedd-container"></header>
-  <main class="home-page">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <h1 class="hero-title">Welcome to Bad Moon Rizn</h1>
-        <p class="hero-subtitle">Premium Goat-Themed Apparel for Goat Lovers!</p>
-        <p class="hero-description">
-          Show off your passion for goats with our exclusive designs. 
-          From shirts to hoodies, we've got you covered with playful, 
-          high-quality apparel that celebrates the spirit of these amazing animals.
-        </p>
-        <a href="product.html" class="cta-button">Shop Now</a>
+<body class="layout-minimal">
+<header id="header-embed-container"></header>
+  <!-- Hero Section -->
+  <section class="minimal-hero">
+    <div class="hero-content-minimal">
+      <h1 class="minimal-hero-title">Bad Moon Rizn</h1>
+      <p class="minimal-hero-subtitle">Goat-Themed Apparel</p>
+      <p class="minimal-hero-text">Embrace your inner goat with our exclusive collection</p>
+      <a href="catalog.html" class="minimal-cta">Explore Collection</a>
+    </div>
+  </section>
+  <!-- Featured Product -->
+  <section class="minimal-featured">
+    <div class="featured-container">
+      <div class="featured-image-large">
+        <img src="assets/images/shirt-test.webp" alt="Featured Product">
       </div>
-      <div class="hero-image">
-        <img src="assets/images/shirt-test.webp" alt="Featured Goat Shirt" />
+      <div class="featured-details">
+        <h2 class="featured-title">It's A Togg Thing</h2>
+        <p class="featured-description">You wouldn't understand. Premium cotton tee with our signature goat design.</p>
+        <div class="featured-price">$14.99</div>
+        <a href="product.html" class="featured-shop-btn">Shop Now</a>
       </div>
-    </section>
-
-    <!-- Featured Products -->
-    <section class="featured-products">
-      <h2 class="section-title">Featured Designs</h2>
-      <div class="product-grid" id="featuredProductsGrid">
-        <!-- Products will be dynamically loaded here -->
-      </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section">
-      <h2 class="section-title">Why Choose Bad Moon Rizn?</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🐐</div>
-          <h3>Unique Designs</h3>
-          <p>Exclusive goat-themed graphics you won't find anywhere else</p>
+    </div>
+  </section>
+  <!-- Gallery -->
+  <section class="minimal-gallery">
+    <h2 class="gallery-title">Our Collection</h2>
+    <div class="gallery-grid-minimal">
+      <div class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="assets/images/overlay-test.webp" alt="Togg Thing Design">
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">👕</div>
-          <h3>Quality Materials</h3>
-          <p>Premium fabrics for comfort and durability</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>Custom Options</h3>
-          <p>Choose from multiple colors and design placements</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📦</div>
-          <h3>Fast Shipping</h3>
-          <p>Quick delivery to get your goat gear faster</p>
+        <div class="gallery-info">
+          <h3>It's A Togg Thing</h3>
+          <p>$14.99</p>
         </div>
       </div>
-    </section>
-
-    <!-- Newsletter Signup -->
-    <section class="newsletter-section">
-      <div class="newsletter-content">
-        <h2>Stay Updated!</h2>
-        <p>Subscribe to our newsletter for new designs and exclusive offers</p>
-        <form id="newsletterForm" class="newsletter-form">
-          <input type="email" placeholder="Enter your email" required>
-          <button type="submit">Subscribe</button>
-        </form>
+      <div class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="assets/images/overlay-test-2.webp" alt="Haunted Design">
+        </div>
+        <div class="gallery-info">
+          <h3>Haunted By Goats</h3>
+          <p>$14.99</p>
+        </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3>About Us</h3>
-        <p>Bad Moon Rizn is your destination for fun, high-quality goat-themed apparel.</p>
-      </div>
-      <div class="footer-section">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="product.html">Shop</a></li>
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Follow Us</h3>
-        <div class="social-links">
-          <a href="#" aria-label="Facebook">📘</a>
-          <a href="#" aria-label="Instagram">📷</a>
-          <a href="#" aria-label="Twitter">🐦</a>
+      <div class="gallery-item">
+        <div class="gallery-image-wrapper">
+          <img src="assets/images/resting-bitch-face.webp" alt="Resting Bitch Face">
+        </div>
+        <div class="gallery-info">
+          <h3>Resting Bitch Face</h3>
+          <p>$29.99</p>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2025 Bad Moon Rizn. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/home.js"></script>
+  </section>
+  <footer id="footer-embed-container"></footer>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </body>
 </html>

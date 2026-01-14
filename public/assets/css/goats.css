@@ -1,0 +1,315 @@
+/* =====================
+   Base & Theme
+===================== */
+
+:root {
+  --bg-page: hsl(100, 25%, 75%);
+  --bg-card: #ffffff;
+  --text-main: #2b2b2b;
+  --text-muted: #5f5f5f;
+  --accent-earth: #7a5c3e;
+  --accent-sage: #7c8b6f;
+  --border-soft: #e1ddd6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+                    at top,
+                    hsl(150, 15%, 60%) 0%,
+                    var(--bg-page) 60%);
+  color: var(--text-main);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+/* =====================
+   Page Container
+===================== */
+
+.goat-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* =====================
+   Header
+===================== */
+
+.goat-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.goat-header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.goat-header .subtitle {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* =====================
+   Hero
+===================== */
+
+.goat-hero {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 14px;
+  min-height: 150px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  position:relative;
+}
+
+.goat-hero img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* =====================
+   Pedigree
+===================== */
+
+.pedigree {
+  margin-top: 4rem;
+}
+
+.pedigree h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 0.5rem;
+}
+
+.pedigree-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.pedigree-parent {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.pedigree-parent > h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  margin-top: 0;
+  color: var(--accent-earth);
+}
+
+.pedigree-children {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.pedigree-parent {
+  border-top: 4px solid var(--accent-earth);
+}
+
+.pedigree-parent.dam {
+  border-top-color: var(--accent-sage);
+}
+/* Relationship label */
+.relation {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+/* Primary parent emphasis */
+.card.primary {
+  border: 2px solid var(--accent-earth);
+  background: linear-gradient(
+    to bottom,
+    #fffaf3,
+    #ffffff
+  );
+}
+
+/* Dam visual distinction */
+.pedigree-parent.dam .card.primary {
+  border-color: var(--accent-sage);
+}
+
+/* =====================
+   Individual Animal Card
+===================== */
+
+.card {
+  background: linear-gradient(
+    to bottom,
+    #faf9f7,
+    #ffffff
+  );
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.card .name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* =====================
+   Gallery
+===================== */
+
+.gallery {
+  margin-top: 4rem;
+}
+
+.gallery h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   Notes / Description
+===================== */
+
+.notes {
+  margin-top: 4rem;
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 14px;
+  border-left: 6px solid var(--accent-sage);
+}
+
+.notes h2 {
+  font-family: "Playfair Display", serif;
+  margin-top: 0;
+}
+
+/* =====================
+   Responsive
+===================== */
+
+@media (max-width: 900px) {
+  .pedigree-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pedigree-children {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================
+   Identity Badges
+===================== */
+
+.goat-identity {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--border-soft);
+  color: var(--text-main);
+}
+
+.badge.breed {
+  background: #efe9e2;
+}
+
+.badge.registry {
+  background: #e6ece6;
+  color: #3f5a3f;
+}
+
+.badge.status {
+  background: #f2e6d8;
+  color: var(--accent-earth);
+}
+
+.badge.status.champion {
+  background: linear-gradient(
+    135deg,
+    #f6e7c1,
+    #e6c98b
+  );
+  color: #5a3d12;
+}
+/* =====================
+   Awards
+===================== */
+
+.awards {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  position:absolute;
+  bottom: 0;
+}
+
+.award {
+  background: linear-gradient(
+    to bottom,
+    #fff8e6,
+    #f2e3be
+  );
+  border: 1px solid #e3cfa1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b4a1b;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
