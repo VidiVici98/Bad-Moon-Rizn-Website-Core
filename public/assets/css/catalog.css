@@ -3,8 +3,11 @@
    ===================================== */
 
 .catalog-page {
-  background: var(--gray-50);
   min-height: 100vh;
+    background: radial-gradient(
+                    at top,
+                    hsl(150, 15%, 60%) 0%,
+                    var(--bg-page) 60%);
 }
 
 /* Catalog Header */
@@ -61,8 +64,10 @@
 
 /* Sidebar */
 .catalog-sidebar {
-  background: white;
-  padding: var(--spacing-lg);
+  background: radial-gradient(
+                    at top,
+                    hsl(150, 15%, 60%) 0%,
+                    var(--bg-page) 60%);  padding: var(--spacing-lg);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   height: fit-content;
