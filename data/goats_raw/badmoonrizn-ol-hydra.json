@@ -1,0 +1,100 @@
+{
+  "slug": "badmoonrizn-ol-hydra",
+  "title": "BadMoonRizn OL Hydra",
+  "roles": {
+    "sire": {
+      "label": "Sire: Heatwave KM Outlaw",
+      "text": [
+        "Sire:",
+        "Heatwave KM Outlaw",
+        "Dam's Sire:",
+        "MilkMaster Mary\"s Dirk"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: KBarC Malachite",
+      "text": [
+        "Sire's Sire:",
+        "KBarC Malachite"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/Malachite.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/1a956-eff033_ccf5aa08676743d1a647f477bfbec439mv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: CH Blue Blanket Farms KBCF Dawn - LA FS91 - Placing 4th/3rd udder 2022 National Show",
+      "text": [
+        "Sire's Dam:",
+        "CH Blue Blanket Farms KBCF Dawn",
+        "- LA FS91",
+        "- Placing 4th/3rd udder 2022 National Show"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: MilkMaster Dirk Darla's Hanna",
+      "text": [
+        "Dam:",
+        "MilkMaster Dirk Darla's Hanna"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/f1576-eff033_1e397e1b02444879a307c0a7c9e647a4mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: MilkMaster BBC M-Way's Darla",
+      "text": [
+        "Dam's Dam:",
+        "MilkMaster BBC M-Way's Darla"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/10/HydraVSF-1024x768.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "BadMoonRizn OL Hydra",
+    "/wp:group",
+    "wp:image {\"width\":450,\"height\":600}",
+    "/wp:heading",
+    "wp:heading",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":828,\"height\":752}",
+    "/wp:image",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":3984,\"height\":2656}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "Pedigree"
+  ]
+}

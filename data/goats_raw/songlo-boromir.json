@@ -1,0 +1,91 @@
+{
+  "slug": "songlo-boromir",
+  "title": "Songlo Boromir",
+  "roles": {
+    "sire": {
+      "label": "Sire: SugarTree Aragon PC: Elise Anderson",
+      "text": [
+        "Sire:",
+        "SugarTree Aragon",
+        "PC: Elise Anderson",
+        "Dam's Sire:",
+        "Anins KerryGold"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/4b0bc-eff033_997e46b18fee4291a4b66a81f099380amv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Treasured Ebenezer",
+      "text": [
+        "Sire's Sire:",
+        "Treasured Ebenezer"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: BlueFlame Cora",
+      "text": [
+        "Sire's Dam:",
+        "BlueFlame Cora"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: Songlo Fallon PC: Songlo",
+      "text": [
+        "Dam:",
+        "Songlo Fallon",
+        "PC: Songlo"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/2d5b6-eff033_e81fa81bd5bd4e3ea1c8f8a536e8d30bmv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/6dcff-eff033_713ed0405a0245d2b3933325c69dba46mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Anins Skygirl",
+      "text": [
+        "Dam's Dam:",
+        "Anins Skygirl"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/01/1c72fc87-c54a-408e-9c1f-9037ddd6a761-1024x883.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1440,\"height\":810}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":1}",
+    "/wp:heading",
+    "wp:image {\"width\":1560,\"height\":1170}",
+    "/wp:image",
+    "wp:heading {\"level\":4}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1170,\"height\":1560}",
+    "/wp:image",
+    "wp:heading {\"level\":5}",
+    "/wp:heading"
+  ]
+}

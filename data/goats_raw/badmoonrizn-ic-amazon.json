@@ -1,0 +1,82 @@
+{
+  "slug": "badmoonrizn-ic-amazon",
+  "title": "BadMoonRizn IC Amazon",
+  "roles": {
+    "sire": {
+      "label": "Sire: Here Be Goats MAI Isaac *B",
+      "text": [
+        "Sire:",
+        "Here Be Goats MAI Isaac *B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/81ef4-eff033_5d73a9cef7b44d358e7d81237355a9efmv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: SGCH Kastdemur's Valegro +*B PC: Here Be Goats?",
+      "text": [
+        "Sire's Sire:",
+        "SGCH Kastdemur's Valegro +*B",
+        "PC: Here Be Goats?"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/81f28-eff033_fc17937ce8f0411d9e4431eee525faebmv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: GCH Here Be Goats Mav Miriam 5*M PC: Here Be Goats",
+      "text": [
+        "Sire's Dam:",
+        "GCH Here Be Goats Mav Miriam 5*M",
+        "PC: Here Be Goats"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/59b3d-eff033_f459a08ad716492796daae4b5a3884cdmv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: GCH BadMoonRizn Fern 1*M 2016 & 2021 Breed Leader #3 in 2018 #2 in 2019 2021 National Show \u2013 Lifetime Milk and Butterfat",
+      "text": [
+        "Dam:",
+        "GCH BadMoonRizn Fern 1*M"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/59610-eff033_b19eabdbb0af48eaae2c56a981833507mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/315d5-eff033_ebfae4f51e9e4f70b55912c2293d62afmv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/5b4ce-eff033_61020f1a7c5d4acb8dedd3af81eee5f6mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/43a99-eff033_1d003eb199de4157a57c7d384d36db7dmv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1620,\"height\":1215}",
+    "/wp:image",
+    "wp:image {\"width\":700,\"height\":520}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":540}",
+    "/wp:image",
+    "2016 & 2021 Breed Leader",
+    "#3 in 2018",
+    "#2 in 2019",
+    "2021 National Show \u2013 Lifetime Milk and Butterfat",
+    "Fern was an NOA so there is no Sire/Dam for her."
+  ]
+}

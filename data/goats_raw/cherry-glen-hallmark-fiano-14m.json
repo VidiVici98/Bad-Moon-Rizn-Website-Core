@@ -1,0 +1,102 @@
+{
+  "slug": "cherry-glen-hallmark-fiano-14m",
+  "title": "Cherry Glen Hallmark Fiano 14*M",
+  "roles": {
+    "sire": {
+      "label": "Sire: SGCH Cherry Glen Radical Hallmark ++*B AR2006, ST2011",
+      "text": [
+        "Sire:",
+        "SGCH Cherry Glen Radical Hallmark ++*B",
+        "AR2006, ST2011",
+        "Dam's Sire:",
+        "Cherry Glen Abraham Rolan +*B"
+      ],
+      "images": []
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: GCH Tempo Aquila Free Radical ++*B",
+      "text": [
+        "Sire's Sire:",
+        "GCH Tempo Aquila Free Radical ++*B"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: SGCH Cherry Glen T. Holly's Hope",
+      "text": [
+        "Sire's Dam:",
+        "SGCH Cherry Glen T. Holly's Hope"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: Cherry Glen Rolan Fave 13*M AR2013",
+      "text": [
+        "Dam:",
+        "Cherry Glen Rolan Fave 13*M AR2013"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Cherry Glen Morrie Fallow 12*M AR2011",
+      "text": [
+        "Dam's Dam:",
+        "Cherry Glen Morrie Fallow 12*M",
+        "AR2011"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/9fe97-eff033_5a5f77ff1ff741c88d7c41746710eb83mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/17942-eff033_01021bced4524d4fa00ed9cf69159479mv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "Cherry Glen Hallmark Fiano",
+    "/wp:paragraph",
+    "wp:image {\"width\":526,\"height\":526}",
+    "/wp:image",
+    "wp:paragraph",
+    "If you are going to have 1 Alpine in your herd...MAKE IT A GREAT ONE...and that I did :)",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "I call her my Perfect Storm :)",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "Storm nearly met her fate on the meat truck. \u00a0Not knowing who she was, i bought her and brought her home. \u00a0As this poor trembling alpine stood on my milkstand, I realized she was more than just a goat. \u00a0She was special. \u00a0So I checked her ears...and sure enough...there it was...as clear as day...a tattoo. \u00a0So I jumped on the internet and with the help of a few great friends, I found who the breeder was.",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "Now this breeder had made me cry before, so just the thought of writing him was terrifying. \u00a0I gathered my nerve, and wrote him and offered to buy her papers.....still not even knowing her name.",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "As luck would have it, he wrote me back and told me how much to buy her papers...and I said YES! \u00a0She was worth it. \u00a0I still didnt know her name when I sent off the money. \u00a0But when the papers came to me....I was speechless! \u00a0he not only sent off her papers, but he sent in her completed Doe Sheets earning her her Milk Star!",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "Storm is definitely MY goat. \u00a0I have taken her to a few shows this year and she always wants to be by my side and has been known to call for me when i leave the barn. \u00a0She is a KEEPER :)",
+    "/wp:paragraph",
+    "wp:image {\"width\":2048,\"height\":1350}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":4}",
+    "/wp:heading"
+  ]
+}

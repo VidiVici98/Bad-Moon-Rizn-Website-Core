@@ -1,0 +1,100 @@
+{
+  "slug": "badmoonrizn-masquerade-ball",
+  "title": "BadMoonRizn Masquerade Ball",
+  "roles": {
+    "sire": {
+      "label": "Sire:  KBarC Maverick *B",
+      "text": [
+        "Sire:  KBarC Maverick *B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/47483-eff033_784d822402c14986b7ba2b2307e9c7c3mv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire:  CH KBarC Limerick *B",
+      "text": [
+        "Sire's Sire:  CH KBarC Limerick *B"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam:  KBarC QCC Tristen's Fortuna 4*M 92EEEE PC to KBarC Toggenburgs",
+      "text": [
+        "Sire's Dam:",
+        "KBarC QCC Tristen's Fortuna 4*M 92EEEE",
+        "PC to KBarC Toggenburgs"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/15e0e-eff033_f4859ae5a70e4dd3a82a099ee7a61dd6mv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam:   SGCH Boconaa Farm BGC Fiesta 1*M",
+      "text": [
+        "Dam:"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Can-ter Vine IM Margarita",
+      "text": [
+        "Dam's Dam:",
+        "Can-ter Vine IM Margarita"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/d51fe-eff033_636123b142a44d94808e2b8da7b4c663mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/2143a-eff033_44d1d100a3694c2588597506a0b071b4mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/f5f1e-eff033_d63b1b7880794c1caa1b55b0d9b5908bmv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/604d1-eff033_55c2ea57025f4039a6540f78cedfe8c8mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/fc2dc-eff033_1eab618d8816430eb63b9dd7e6911f8dmv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:image",
+    "/wp:group",
+    "wp:image {\"width\":2048,\"height\":2048}",
+    "Dry Yearling",
+    "/wp:image",
+    "wp:heading {\"level\":5}",
+    "3 year old, 2F",
+    "/wp:heading",
+    "wp:heading {\"level\":5}",
+    "/wp:heading",
+    "wp:image {\"width\":534,\"height\":712}",
+    "/wp:image",
+    "wp:image {\"width\":949,\"height\":712}",
+    "/wp:image",
+    "wp:heading",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1764,\"height\":1323}",
+    "/wp:image",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "Pedigree",
+    "SGCH Boconaa Farm BGC Fiesta 1*M",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "Dam's Sire:",
+    "Boconaa SNG Comanche"
+  ]
+}

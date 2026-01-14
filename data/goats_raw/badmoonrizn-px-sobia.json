@@ -1,0 +1,96 @@
+{
+  "slug": "badmoonrizn-px-sobia",
+  "title": "BadMoonRizn PX Sobia",
+  "roles": {
+    "sire": {
+      "label": "Sire: BadmoonRizn OL Pyroxenite",
+      "text": [
+        "Sire:",
+        "BadmoonRizn OL Pyroxenite",
+        "Dam's Sire:",
+        "Boconaa NA-RE Journey"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/439c5-eff033_a288f8b6bfd34ad8928587bb3ebf40dfmv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Heatwave KM Outlaw",
+      "text": [
+        "Sire's Sire:",
+        "Heatwave KM Outlaw"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: KBarC GF Morganite",
+      "text": [
+        "Sire's Dam:",
+        "KBarC GF Morganite"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdd59-eff033_6e5f81ed334c4c48bdf209b1b6cd43cfmv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: GCH BadMoonRizn Karakadey 2*M",
+      "text": [
+        "Dam:",
+        "GCH BadMoonRizn Karakadey 2*M"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/d6b43-eff033_48c1fdd146d84584a237eee55ef2e676mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Shady Pines Sakara 1*M",
+      "text": [
+        "Dam's Dam:",
+        "Shady Pines Sakara 1*M"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bbe05-eff033_5dbd019763cb45cba6053ae32b31fa67mv2.jpg"
+      ]
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/10/SobiaSFV-1024x768.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:group",
+    "wp:image {\"width\":2000,\"height\":1500}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:image {\"width\":2048,\"height\":1536}",
+    "/wp:image",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":974,\"height\":730}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1035,\"height\":1010}",
+    "/wp:image"
+  ]
+}

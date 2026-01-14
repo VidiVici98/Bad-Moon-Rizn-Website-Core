@@ -1,0 +1,77 @@
+{
+  "slug": "sgch-boconaa-bgc-fiesta",
+  "title": "SGCH Boconaa BGC Fiesta",
+  "roles": {
+    "sire": {
+      "label": "Sire: Boconaa SNG Comanche",
+      "text": [
+        "Sire:",
+        "Boconaa SNG Comanche",
+        "Dam's Sire:",
+        "Can-ter Vine LCSA IceMan"
+      ],
+      "images": []
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Skylines MPN Geronimo",
+      "text": [
+        "Sire's Sire:",
+        "Skylines MPN Geronimo"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: KBarC FP Zanzibar",
+      "text": [
+        "Sire's Dam:",
+        "KBarC FP Zanzibar"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: Can-ter Vine IM Margarita",
+      "text": [
+        "Dam:",
+        "Can-ter Vine IM Margarita"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: SG Tivio Farm WRH AS Is",
+      "text": [
+        "Dam's Dam:",
+        "SG Tivio Farm WRH AS Is"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/01/Fiesta-1024x868.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/fc2dc-eff033_1eab618d8816430eb63b9dd7e6911f8dmv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":960,\"height\":540}",
+    "/wp:group",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading"
+  ]
+}

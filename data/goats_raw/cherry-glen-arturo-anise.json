@@ -1,0 +1,82 @@
+{
+  "slug": "cherry-glen-arturo-anise",
+  "title": "Cherry Glen Arturo Anise",
+  "roles": {
+    "sire": {
+      "label": "Sire: Cherry Glen Brenton Arturo *B",
+      "text": [
+        "Sire:",
+        "Cherry Glen Brenton Arturo *B",
+        "Dam's Sire:",
+        "Cherry Glen Amillio Trademark *B"
+      ],
+      "images": []
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Chery Glen Avatar Brenton *B",
+      "text": [
+        "Sire's Sire:",
+        "Chery Glen Avatar Brenton *B"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: Cherry Glen Tilden Agnes 3*M",
+      "text": [
+        "Sire's Dam:",
+        "Cherry Glen Tilden Agnes 3*M"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: Cherry Glen Trademark Avalynn 6*M",
+      "text": [
+        "Dam:",
+        "Cherry Glen Trademark Avalynn 6*M"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Cherry Glen Aiken Admire 5*M",
+      "text": [
+        "Dam's Dam:",
+        "Cherry Glen Aiken Admire 5*M"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/557dc-eff033_5896479804c241b89e29dd0de4528db7mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/865a3-eff033_4ab5dd02c4be4500894002b6d55ca3d1mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/04b84-eff033_23c28382328d49e38e8b48bca2008c8dmv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:group",
+    "wp:image {\"width\":2048,\"height\":2048}",
+    "/wp:image",
+    "wp:image {\"width\":534,\"height\":712}",
+    "/wp:image",
+    "wp:image {\"width\":949,\"height\":712}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading"
+  ]
+}

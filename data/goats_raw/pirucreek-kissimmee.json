@@ -1,0 +1,95 @@
+{
+  "slug": "pirucreek-kissimmee",
+  "title": "PiruCreek Kissimmee",
+  "roles": {
+    "sire": {
+      "label": "Sire: Treasured GoldMine",
+      "text": [
+        "Sire:",
+        "Treasured GoldMine",
+        "Dam's Sire:",
+        "PiruCreek Sugarfoot"
+      ],
+      "images": []
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: HalfCreek MoeMoe",
+      "text": [
+        "Sire's Sire:",
+        "HalfCreek MoeMoe"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/7dafc-eff033_fed305049144418b961aefa3e064d741mv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: Treasured GoldDust PC: Treasured Sunrise Acres",
+      "text": [
+        "Sire's Dam:",
+        "Treasured GoldDust",
+        "PC: Treasured Sunrise Acres"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/c1267-eff033_e2dbdbdbcdfa41049acfd7adf3106584mv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/f4ec9-eff033_3e0d05ce2fbe4f34bb1142de964d4f77mv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: PiruCreek Faberge",
+      "text": [
+        "Dam:",
+        "PiruCreek Faberge"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: BlueFlame Dolce",
+      "text": [
+        "Dam's Dam:",
+        "BlueFlame Dolce"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/b03fa-eff033_d489ef177c3f4ebbb22a889888e79e4emv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/c3bc6-eff033_a3d5bcabccf24593b55f65e13fefa8f1mv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:image {\"width\":974,\"height\":730}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":503,\"height\":448}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":448,\"height\":334}",
+    "/wp:image",
+    "wp:image {\"width\":336,\"height\":430}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading"
+  ]
+}

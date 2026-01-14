@@ -1,0 +1,93 @@
+{
+  "slug": "ch-badmoonrizn-rene",
+  "title": "CH BadMoonRizn Rene",
+  "roles": {
+    "sire": {
+      "label": "Sire: SunnyKnoll Jasper",
+      "text": [
+        "Sire:",
+        "SunnyKnoll Jasper",
+        "Dam's Sire:",
+        "SunnyPatch Dragonfly"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/afa85-eff033_08f5b9275eb0417e8b9698afb89aa580mv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: SunnyKnoll DenaliGold (udder is Sire's Sire's Dam)",
+      "text": [
+        "Sire's Sire:",
+        "SunnyKnoll DenaliGold",
+        "(udder is Sire's Sire's Dam)"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/4aa54-eff033_6e59e1aec82a403d93e3c9e9b91a9dafmv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: SunnyKnoll Alice",
+      "text": [
+        "Sire's Dam:",
+        "SunnyKnoll Alice"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: SunnyPatch Ember",
+      "text": [
+        "Dam:",
+        "SunnyPatch Ember"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/cf825-eff033_986d4908ffda45ddb61c3945f92fea23mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Anins Bethina",
+      "text": [
+        "Dam's Dam:",
+        "Anins Bethina"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/09/Rene-Photoroom-e1758119755942.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/2a49a-eff033_6ea2ebd9f591493ca3a59d7392ac79femv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":548,\"height\":730}",
+    "/wp:image",
+    "wp:image {\"width\":548,\"height\":730}",
+    "/wp:image",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:heading {\"level\":3}",
+    "YAY!!!!!!!!!\u00a0 Rene is now a Perm Champion (Pending) !!!",
+    "/wp:heading",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":1080,\"height\":810}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading"
+  ]
+}

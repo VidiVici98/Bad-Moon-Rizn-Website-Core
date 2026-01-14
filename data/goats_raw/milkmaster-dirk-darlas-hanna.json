@@ -1,0 +1,73 @@
+{
+  "slug": "milkmaster-dirk-darlas-hanna",
+  "title": "MilkMaster Dirk Darla's Hanna",
+  "roles": {
+    "sire": {
+      "label": "Sire: MilkMaster Mary\"s Dirk",
+      "text": [
+        "Sire:",
+        "MilkMaster Mary\"s Dirk",
+        "Dam's Sire:",
+        "SG Bell Boy's Calypso"
+      ],
+      "images": []
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Sun-Kissed Max Diezel",
+      "text": [
+        "Sire's Sire:",
+        "Sun-Kissed Max Diezel"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: MilkMaster Laurie's Mary",
+      "text": [
+        "Sire's Dam:",
+        "MilkMaster Laurie's Mary"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: MilkMaster BBC M-Way's Darla",
+      "text": [
+        "Dam:",
+        "MilkMaster BBC M-Way's Darla"
+      ],
+      "images": []
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: MilkMaster Snicker Milkyway",
+      "text": [
+        "Dam's Dam:",
+        "MilkMaster Snicker Milkyway"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/f1576-eff033_1e397e1b02444879a307c0a7c9e647a4mv2.jpg"
+  ],
+  "unclassified_text": [
+    "Hanna absolutely hated being shown so she would ball up and look wonky every time",
+    "wp:paragraph",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading"
+  ]
+}

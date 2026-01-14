@@ -1,0 +1,89 @@
+{
+  "slug": "ashabi-farms-pv-starzinhereyes",
+  "title": "Ashabi Farms PV StarzInHerEyes",
+  "roles": {
+    "sire": {
+      "label": "Sire: Mountain Pines Poncho Villa",
+      "text": [
+        "Sire:",
+        "Mountain Pines Poncho Villa",
+        "Dam's Sire:",
+        "Rowe's Romano A Force *B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/89718-eff033_138fbf75fbed4b6fa9a363820e276cddmv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Hidden Meadows Quest",
+      "text": [
+        "Sire's Sire:",
+        "Hidden Meadows Quest"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: SGCH Rowe's Romano A Romona 10*M",
+      "text": [
+        "Sire's Dam:",
+        "SGCH Rowe's Romano A Romona 10*M"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/63b84-eff033_44c027b07eb24307b56e6cb3638e03b9mv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: Josie's Blossoms Shatele Shan",
+      "text": [
+        "Dam:",
+        "Josie's Blossoms Shatele Shan"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2025/01/Dam2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Josie's Blossoms WL Shaak Ti",
+      "text": [
+        "Dam's Dam:",
+        "Josie's Blossoms WL Shaak Ti"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/10/StarzyVSF-1024x768.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/940f8-eff033_9c444b1c742c4d6a93ab9780740ade82mv2.jpg"
+  ],
+  "unclassified_text": [
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":2000,\"height\":1545}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":635,\"height\":525}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":1024,\"height\":768}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "PC: Praire Dust Farm"
+  ]
+}

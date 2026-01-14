@@ -1,0 +1,102 @@
+{
+  "slug": "badmoonrizn-ps-aurora-borealis-2",
+  "title": "BadMoonRizn PS Aurora Borealis",
+  "roles": {
+    "sire": {
+      "label": "Sire: BadMoonRizn DJ Pistachio",
+      "text": [
+        "Sire:",
+        "BadMoonRizn DJ Pistachio",
+        "Sire:",
+        "PocketSized Don Juan",
+        "Dam's Sire:",
+        "SG NC PromisedLand Ram-Beau ++*B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/e360a-eff033_0e59120e16af4d2481bbe3788a445715mv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/a314c-eff033_684b3b6145374dafb7b1d3e7eeacfe84mv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/bfbc3-eff033_91f3b5322b8d4b068e2a00407962413emv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's dam: SG Timberwood Maple Nut 1*M 5*D Elite Doe x 7, VEEV89@ 9",
+      "text": [
+        "Sire's dam:",
+        "SG Timberwood Maple Nut 1*M 5*D",
+        "Elite Doe x 7, VEEV89@ 9"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: SGCH NC PromisedLand RB Solan 2*M VEEV90 @ 11 years old",
+      "text": [
+        "Dam:",
+        "SGCH NC PromisedLand RB Solan 2*M",
+        "VEEV90 @ 11 years old"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/047d1-eff033_f8cebe2a0e5e49d3a40965fcde6f8243mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: SGCH NC PromisedLand Good Day Sunshine 1*M",
+      "text": [
+        "Dam's Dam:",
+        "SGCH NC PromisedLand Good Day Sunshine 1*M"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/582b4-eff033_16973ddf77354c199ff13b9174079334mv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/5b40e-eff033_5fa7f889851b42168986a69b41c8c562mv2.jpg"
+      ]
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/9f3ff-eff033_190cf590d1ec4268b12c21536ca1374amv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/35abd-eff033_b3762d979525480ba217ae9a73b48d13mv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":960,\"height\":633}",
+    "/wp:image",
+    "wp:image {\"width\":960,\"height\":761}",
+    "/wp:image",
+    "wp:image {\"width\":2048,\"height\":1152}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":2048,\"height\":1152}",
+    "/wp:image",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":400,\"height\":329}",
+    "/wp:image",
+    "wp:image {\"width\":223,\"height\":293}",
+    "/wp:image"
+  ]
+}

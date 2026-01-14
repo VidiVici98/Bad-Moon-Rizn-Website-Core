@@ -1,0 +1,105 @@
+{
+  "slug": "badmoonrizn-ol-kryptonite",
+  "title": "BadMoonRizn OL Kryptonite",
+  "roles": {
+    "sire": {
+      "label": "Sire: Heatwave KM Outlaw",
+      "text": [
+        "Sire:",
+        "Heatwave KM Outlaw",
+        "Dam's Sire:",
+        "KBarC GE Golden Flame *B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: KBarC Malachite PC Heatwave Toggenburgs",
+      "text": [
+        "Sire's Sire:",
+        "KBarC Malachite",
+        "PC Heatwave Toggenburgs"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/Malachite.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: CH Blue Blanket Farms KBCF Dawn  - LA FS91  - 4th Place/3rd Udder at 2022 National Show PC to Heatwave Toggenburgs",
+      "text": [
+        "Sire's Dam:",
+        "CH Blue Blanket Farms KBCF Dawn",
+        "- LA FS91",
+        "- 4th Place/3rd Udder at 2022 National Show",
+        "PC to Heatwave Toggenburgs"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/1a956-eff033_ccf5aa08676743d1a647f477bfbec439mv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: KBarC GF Morganite",
+      "text": [
+        "Dam:",
+        "KBarC GF Morganite"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdd59-eff033_6e5f81ed334c4c48bdf209b1b6cd43cfmv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: KBarC LR Unique Jewelry",
+      "text": [
+        "Dam's Dam:",
+        "KBarC LR Unique Jewelry"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/384e5-eff033_4ca68f71384245f8884b7a679f277769mv2.jpg"
+      ]
+    }
+  },
+  "unclassified_images": [],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:group",
+    "wp:heading {\"level\":1}",
+    "Picture Coming Soon",
+    "/wp:heading",
+    "wp:heading",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":828,\"height\":752}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":408,\"height\":230}",
+    "/wp:image",
+    "Pedigree"
+  ]
+}

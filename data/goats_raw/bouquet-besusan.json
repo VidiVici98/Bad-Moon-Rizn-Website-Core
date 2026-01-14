@@ -1,0 +1,78 @@
+{
+  "slug": "bouquet-besusan",
+  "title": "Bouquet BeSusan",
+  "roles": {
+    "sire": {
+      "label": "Sire: WorthItFarms SeatleSlew",
+      "text": [
+        "Sire:",
+        "WorthItFarms SeatleSlew",
+        "Dam's Sire:",
+        "VioletVale Apollo"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2025/01/Seattleslew.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: WorthItFarms GalantFox",
+      "text": [
+        "Sire's Sire:",
+        "WorthItFarms GalantFox"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: BlueCollar GoldDust",
+      "text": [
+        "Sire's Dam:",
+        "BlueCollar GoldDust"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: WorthItFarms HoneySuckle",
+      "text": [
+        "Dam:",
+        "WorthItFarms HoneySuckle"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/099f7-eff033_0a7201dba147451ebc0a28eb2de78e91mv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: WorthItFarms Zenyatta",
+      "text": [
+        "Dam's Dam:",
+        "WorthItFarms Zenyatta"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2025/01/Susanpiz-1024x1024.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:heading",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading"
+  ]
+}

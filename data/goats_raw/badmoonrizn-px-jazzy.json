@@ -1,0 +1,91 @@
+{
+  "slug": "badmoonrizn-px-jazzy",
+  "title": "BadMoonRizn PX Jazzy",
+  "roles": {
+    "sire": {
+      "label": "Sire: BadMoonRizn OL Pyroxenite",
+      "text": [
+        "Sire:",
+        "BadMoonRizn OL Pyroxenite",
+        "Dam's Sire:",
+        "KBarC Maverick *B"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/439c5-eff033_a288f8b6bfd34ad8928587bb3ebf40dfmv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2024/12/47483-eff033_784d822402c14986b7ba2b2307e9c7c3mv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Heatwave KM Outlaw",
+      "text": [
+        "Sire's Sire:",
+        "Heatwave KM Outlaw"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+      ]
+    },
+    "sire_dam": {
+      "label": "Sire's Dam: KBarC GF Morganite",
+      "text": [
+        "Sire's Dam:",
+        "KBarC GF Morganite"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/bdd59-eff033_6e5f81ed334c4c48bdf209b1b6cd43cfmv2.jpg"
+      ]
+    },
+    "dam": {
+      "label": "Dam: BadMoonRizn MV Classic Rock",
+      "text": [
+        "Dam:",
+        "BadMoonRizn MV Classic Rock"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/7e93a-eff033_3bafc19341654a80b49a32e4363606e9mv2.jpg",
+        "http://localhost:8081/wp-content/uploads/2025/01/poprocksudder2.jpg"
+      ]
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/b28d8-eff033_97c15ef636904c24b34c64a9e8f4d4demv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "Jazzy is a",
+    "Togg x Lamancha",
+    "/wp:heading",
+    "/wp:group",
+    "wp:heading",
+    "Picture coming Soon",
+    "/wp:heading",
+    "wp:heading",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":720}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:image {\"width\":2048,\"height\":1536}",
+    "/wp:image",
+    "wp:heading {\"level\":3}",
+    "/wp:heading",
+    "wp:image {\"width\":889,\"height\":667}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":4320,\"height\":3240}",
+    "/wp:image",
+    "Pedigree",
+    "Double AP Classic Black"
+  ]
+}

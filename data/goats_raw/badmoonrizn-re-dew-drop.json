@@ -1,0 +1,92 @@
+{
+  "slug": "badmoonrizn-re-dew-drop",
+  "title": "BadMoonRizn RE Dew Drop",
+  "roles": {
+    "sire": {
+      "label": "Sire: Caprine Acres BA Renegade",
+      "text": [
+        "Sire:",
+        "Caprine Acres BA Renegade",
+        "Dam's Sire:",
+        "Dill's FH Gin Rummy"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/4dcee-eff033_8e14c23c791a45b5b748afda4335a95amv2.jpg"
+      ]
+    },
+    "sire_sire": {
+      "label": "Sire's Sire: Kaapio Acres SG Bandolero VVV 85",
+      "text": [
+        "Sire's Sire:",
+        "Kaapio Acres SG Bandolero",
+        "VVV 85"
+      ],
+      "images": []
+    },
+    "sire_dam": {
+      "label": "Sire's dam: CH Kaapio Acres HH Honey Dew 91 VEEE",
+      "text": [
+        "Sire's dam:",
+        "CH Kaapio Acres HH Honey Dew 91 VEEE"
+      ],
+      "images": []
+    },
+    "dam": {
+      "label": "Dam: SG Timberwood Maple Nut 1*M 5*D ELITE DOE x7, VEEV@9",
+      "text": [
+        "Dam:",
+        "SG Timberwood Maple Nut 1*M 5*D",
+        "ELITE DOE x7, VEEV@9"
+      ],
+      "images": [
+        "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+      ]
+    },
+    "dam_dam": {
+      "label": "Dam's Dam: Kush-Hara Hojin 4*D",
+      "text": [
+        "Dam's Dam:",
+        "Kush-Hara Hojin 4*D"
+      ],
+      "images": []
+    }
+  },
+  "unclassified_images": [
+    "http://localhost:8081/wp-content/uploads/2024/12/410b7-eff033_8822432f8c7f4b1d87aa54efed8e49b4mv2.jpg"
+  ],
+  "unclassified_text": [
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":974,\"height\":730}",
+    "/wp:image",
+    "wp:heading",
+    "Pedigree",
+    "/wp:heading",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:image {\"width\":960,\"height\":766}",
+    "/wp:image",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:paragraph",
+    "/wp:paragraph",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:image {\"width\":960,\"height\":761}",
+    "/wp:image",
+    "wp:heading {\"level\":6}",
+    "/wp:heading",
+    "wp:heading {\"level\":3}",
+    "/wp:heading"
+  ]
+}
