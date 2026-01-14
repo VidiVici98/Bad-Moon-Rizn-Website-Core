@@ -1,0 +1,36 @@
+{
+  "slug": "badmoonrizn-sorella",
+  "title": "CH BadMoonRizn Sorella",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/09/Sorellapiz-1024x768.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "SunnyKnoll Jasper",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/afa85-eff033_08f5b9275eb0417e8b9698afb89aa580mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "SunnyKnoll DenaliGold (Udder picture is Sire's Sire's Dam)",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4aa54-eff033_6e59e1aec82a403d93e3c9e9b91a9dafmv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SunnyKnoll Alice",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Stumphollo Fandango",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/72c18-eff033_113c90c956f247038000fc92f892bf65mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Stumphollo Cameo",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2025/09/SorellaEvinEvans-768x1024.jpg"
+  ],
+  "notes": ""
+}

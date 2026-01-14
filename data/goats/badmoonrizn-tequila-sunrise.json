@@ -1,0 +1,36 @@
+{
+  "slug": "badmoonrizn-tequila-sunrise",
+  "title": "BadMoonRizn Tequila Sunrise",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/adcf9-eff033_15f4b5003d9f494b99cd274b714d1e62mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "RPS Acres Thor *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/c32d0-eff033_5b478feb5aa84f08b2aedf470e5dc2d0mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH Quality-Crest Redbird Reginald LA 91 EEE",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "GCH RPS Acres Dusty 1*M PC: RPS Acres",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/e04a7-eff033_a8324debb91b468fa1cb71dcb60d0c37mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SGCH Boconaa BGC Fiesta 1*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/7553a-eff033_67281290075f4e428d25d9da80f242d5mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Canter-Vine IM Margarita",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/0a457-eff033_857e254c7e9c45b49f00b2f4f6faa352mv2.jpg"
+  ],
+  "notes": ""
+}

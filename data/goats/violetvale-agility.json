@@ -1,0 +1,36 @@
+{
+  "slug": "violetvale-agility",
+  "title": "VioletVale Agility",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/d65d8-eff033_16e9173454c24ccf8828741cce6070e4mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "MedlrMeadow Romano",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Swind Pepperjack",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Stumphollo Yetagain",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "VioletVale Apheleia",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/a3f23-eff033_5968b35ce0424084a0b50a6e556ff0f0mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "VioletVale Allue",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/e8a28-eff033_347f609c8a2942a0b9d94e8546abcc05mv2.jpg"
+  ],
+  "notes": ""
+}

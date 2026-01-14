@@ -1,0 +1,34 @@
+{
+  "slug": "woods-river-fr-benefactor",
+  "title": "Woods River FR Benefactor",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/ec210-eff033_5904454019a04e08a306786e6e22ee14mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "CH Nestor Acres CD Fudd Rucker LA 88 VEV PC: Brenda Lightner",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/f68bb-eff033_bca518d8420846b5906c3e0581b498cdmv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Nestor Acres RW Coup Deville",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Nestor Acres MTO Relentless PC: Wood's River",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/9c027-eff033_cf64f7ac2db34e4d9fcb7321edfebd15mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "CH Nestor Acres MT Loofah #2 on Breed Leader List 2023 PC: Wood's River",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/f397f-eff033_83ff0084d97e41c4b5a336c89ed80641mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "CH Nestor Acres GGFC Sponge Cake PC: Nestor Acres",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/095a7-eff033_c0b026aac77c49a68eda21a686041359mv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

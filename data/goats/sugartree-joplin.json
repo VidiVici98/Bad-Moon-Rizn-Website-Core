@@ -1,0 +1,36 @@
+{
+  "slug": "sugartree-joplin",
+  "title": "SugarTree Joplin",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/4b1e9-eff033_5034e355df5e45a894bfedd8c3afa495mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Treasured Ebenezer",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/857d3-eff033_efc3772066a343c3a6abc378cb39a47fmv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Crimea Pembroke",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Treasured Goldnugget",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "BlueFlame Cora",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BlueCollar Acacia",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/77227-eff033_04832ceccef244c5b941a2f30a159347mv2.jpg"
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/7ad53-eff033_471e39f411db4ad49899c4cccc03fdf9mv2.jpg"
+  ],
+  "notes": ""
+}

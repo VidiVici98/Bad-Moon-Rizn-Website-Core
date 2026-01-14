@@ -1,0 +1,36 @@
+{
+  "slug": "ch-badmoonrizn-karakadey",
+  "title": "CH BadMoonRizn Karakadey",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/d6b43-eff033_48c1fdd146d84584a237eee55ef2e676mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Boconaa NA-RE Journey",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Nestor Acres RedHots Exclusive",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Seraiah Farms' RE-NY Finale",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Shady Pines Sakara 1*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bbe05-eff033_5dbd019763cb45cba6053ae32b31fa67mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Shady Pines Lillie's Cairo",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2025/01/Karakudder-768x1024.jpg"
+  ],
+  "notes": ""
+}

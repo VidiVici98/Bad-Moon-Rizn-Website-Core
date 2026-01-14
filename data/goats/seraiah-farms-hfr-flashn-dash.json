@@ -1,0 +1,34 @@
+{
+  "slug": "seraiah-farms-hfr-flashn-dash",
+  "title": "Seraiah Farms' HFR FlashN Dash",
+  "hero_image": null,
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Rowe's Raven Reuben *B",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "GCH Rowe's SnowBuck Raven +*B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SG Rowe's Romano Ribbon III 12*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Seraiah Farms' WBF Hot Flash",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "CH Seraiah Farm's RedHot Wreason 2*M",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

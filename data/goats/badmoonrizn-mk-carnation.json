@@ -1,0 +1,29 @@
+{
+  "slug": "badmoonrizn-mk-carnation",
+  "title": "BadMoonRizn MK Carnation",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/c08ad-eff033_9b80df5a7b874f1d8f4b97047c25268emv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "KBarC Maverick *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/47483-eff033_784d822402c14986b7ba2b2307e9c7c3mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH KBarC RR Limerick *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC QCC Tristen's Fortuna 4*M 92EEEE PC: KBarC Toggenburgs",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/15e0e-eff033_f4859ae5a70e4dd3a82a099ee7a61dd6mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "GCH BadMoonRizn Fern 1*M VEEE 90",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/a4e9d-eff033_76f06f6f16fe443291f4cdcfd9cf31edmv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

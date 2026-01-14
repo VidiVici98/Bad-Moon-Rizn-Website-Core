@@ -1,0 +1,37 @@
+{
+  "slug": "cherry-glen-arturo-anise",
+  "title": "Cherry Glen Arturo Anise",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/557dc-eff033_5896479804c241b89e29dd0de4528db7mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cherry Glen Brenton Arturo *B",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Chery Glen Avatar Brenton *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Cherry Glen Tilden Agnes 3*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cherry Glen Trademark Avalynn 6*M",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Aiken Admire 5*M",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/865a3-eff033_4ab5dd02c4be4500894002b6d55ca3d1mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/04b84-eff033_23c28382328d49e38e8b48bca2008c8dmv2.jpg"
+  ],
+  "notes": ""
+}

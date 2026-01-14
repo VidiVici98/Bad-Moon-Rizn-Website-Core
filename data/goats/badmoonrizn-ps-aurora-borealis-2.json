@@ -1,0 +1,31 @@
+{
+  "slug": "badmoonrizn-ps-aurora-borealis-2",
+  "title": "BadMoonRizn PS Aurora Borealis",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/9f3ff-eff033_190cf590d1ec4268b12c21536ca1374amv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "BadMoonRizn DJ Pistachio",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/e360a-eff033_0e59120e16af4d2481bbe3788a445715mv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's dam",
+      "name": "SG Timberwood Maple Nut 1*M 5*D Elite Doe x 7, VEEV89@ 9",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SGCH NC PromisedLand RB Solan 2*M VEEV90 @ 11 years old",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/047d1-eff033_f8cebe2a0e5e49d3a40965fcde6f8243mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SGCH NC PromisedLand Good Day Sunshine 1*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/582b4-eff033_16973ddf77354c199ff13b9174079334mv2.jpg"
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/35abd-eff033_b3762d979525480ba217ae9a73b48d13mv2.jpg"
+  ],
+  "notes": ""
+}

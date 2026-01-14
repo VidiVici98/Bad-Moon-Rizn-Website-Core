@@ -1,0 +1,37 @@
+{
+  "slug": "sheepcreek-jukebox",
+  "title": "SheepCreek Jukebox",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/01/Jukeboxpiznew-1024x1024.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Swind Vincente",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Swind Prestige",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Swind Vixen",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SheepCreek JungleJuice",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SheepCreek Creamsoda",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/e8064-eff033_da7daab96d2f45ae8bbffef813baadc9mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/6433a-eff033_2e05e67ed57741f692b9d04b280af695mv2.jpg"
+  ],
+  "notes": ""
+}

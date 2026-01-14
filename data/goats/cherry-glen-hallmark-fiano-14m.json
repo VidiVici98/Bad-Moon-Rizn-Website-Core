@@ -1,0 +1,36 @@
+{
+  "slug": "cherry-glen-hallmark-fiano-14m",
+  "title": "Cherry Glen Hallmark Fiano 14*M",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/9fe97-eff033_5a5f77ff1ff741c88d7c41746710eb83mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "SGCH Cherry Glen Radical Hallmark ++*B AR2006, ST2011",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "GCH Tempo Aquila Free Radical ++*B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH Cherry Glen T. Holly's Hope",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cherry Glen Rolan Fave 13*M AR2013",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Morrie Fallow 12*M AR2011",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/17942-eff033_01021bced4524d4fa00ed9cf69159479mv2.jpg"
+  ],
+  "notes": ""
+}

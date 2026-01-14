@@ -1,0 +1,36 @@
+{
+  "slug": "songlo-serafin",
+  "title": "Songlo Serafin",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/93c02-eff033_140f2ca998a94eeb8ea3a0d6bbac512bmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Treasured GoldPlunder PC: Treasured Acres",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/d8a81-eff033_cd8d6935d17549118f615c7c12780119mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Swind Plymouth",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/acdc9-eff033_0d7486629a2a4f9bbc96d18d2a886b36mv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Treasured GoldDigger PC: Treasured Acres",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/d008f-eff033_8f36edc171624a879acc4437f9aeebf8mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Songlo Cherith",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/6b241-eff033_86617c1a390b4df4afde732b57615493mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Anins SkyGirl",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/d6044-eff033_01183c083a0a4c69aa0663d120fcb35fmv2.jpg"
+  ],
+  "notes": ""
+}

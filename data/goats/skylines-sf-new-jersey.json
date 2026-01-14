@@ -1,0 +1,42 @@
+{
+  "slug": "skylines-sf-new-jersey",
+  "title": "SkyLines SF New Jersey",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/e8689-eff033_6b7d0eb0a60943afbe5914baf5129dddmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "CH SkyLines SWV Finnegan",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH SkyLines WFM Victorious",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH SkyLines WFF Bryce",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Skylines WFF Louisianna",
+      "image": null
+    },
+    "dam_sire": {
+      "relationship": "Dam's Sire\nWelbian-Farms FB Fox",
+      "name": "Dam's Sire\nWelbian-Farms FB Fox",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Skylines WFF Mississippi",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/c3f7e-eff033_40a12a13d45f44d79b306e1666edc5c4mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/5071b-eff033_6893cfb320c447a6ab18a8dc0ec2fcdfmv2.jpg"
+  ],
+  "notes": ""
+}

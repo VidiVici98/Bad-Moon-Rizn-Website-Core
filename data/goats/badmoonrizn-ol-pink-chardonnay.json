@@ -1,0 +1,38 @@
+{
+  "slug": "badmoonrizn-ol-pink-chardonnay",
+  "title": "BadMoonRizn OL Pink Chardonnay",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/6a6f1-eff033_321364631ecd4ba08a8e892d28bd41a1mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Heatwave KM Outlaw",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "KBarC KLE Malachite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/Malachite.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Blue Blanket Farms KBCF Dawn - LA FS91 - Placing 4th/3rd udder 2022 National Show",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cedar Swamp Farms Happy Hour",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/0ae9e-eff033_ec03c81e911f4f508ce0bf24141f6110mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Lesniak-Hill WH-CO Caipirinha",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/70368-eff033_c4511822697c4d608ebd7d2f5706b09fmv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/0eaec-eff033_6aa40b8edf18453780180073fa010567mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/1a956-eff033_ccf5aa08676743d1a647f477bfbec439mv2.jpg"
+  ],
+  "notes": ""
+}

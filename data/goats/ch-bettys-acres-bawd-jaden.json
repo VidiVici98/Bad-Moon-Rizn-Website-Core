@@ -1,0 +1,37 @@
+{
+  "slug": "ch-bettys-acres-bawd-jaden",
+  "title": "CH Betty's Acres BAWD Jaden",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/57eb7-eff033_473bdc30bc664de7a91941d4cb4f13aamv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Betty's Acres SKW Delineate",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "SGCH Sun-Kissed RazzDDW Winchezter ++*B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Betty's Acres RFR Destiny",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Betty's Acres BADO Jazz",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "CH Betty's Acres A Joker",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/c1e66-eff033_2e32b259504140c083f7123d67026e80mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/5ef7b-eff033_5d276bd601564788b98b85bce8180f64mv2.png"
+  ],
+  "notes": ""
+}

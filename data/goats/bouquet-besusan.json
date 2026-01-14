@@ -1,0 +1,34 @@
+{
+  "slug": "bouquet-besusan",
+  "title": "Bouquet BeSusan",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/01/Susanpiz-1024x1024.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "WorthItFarms SeatleSlew",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Seattleslew.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "WorthItFarms GalantFox",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "BlueCollar GoldDust",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "WorthItFarms HoneySuckle",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/099f7-eff033_0a7201dba147451ebc0a28eb2de78e91mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "WorthItFarms Zenyatta",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

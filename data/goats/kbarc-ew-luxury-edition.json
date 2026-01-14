@@ -1,0 +1,37 @@
+{
+  "slug": "kbarc-ew-luxury-edition",
+  "title": "CH KBarC EW Luxury Edition",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/09/e1ceb0be-7983-4989-ab68-23b0542aa449-1024x768.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "KBarC ZB Electric Wizard",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH KBarC KRX Zero Bar EX91 EEE @ 3-03",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "GCH KBarC Yale Zympona 1*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SGCH KBarC LRR Miss Modern Design 1*M",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "KBarC Zim's Cameo",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/11888-eff033_693318abcc6a409da999fc4895b74ac2mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/bb6a4-eff033_454353ad0bbf4b949f5b0f214bf51dd2mv2.jpg"
+  ],
+  "notes": ""
+}

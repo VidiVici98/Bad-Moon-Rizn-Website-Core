@@ -1,0 +1,36 @@
+{
+  "slug": "sheepcreek-viniviva",
+  "title": "SheepCreek ViniViva",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/af184-eff033_de9e863276374384953b74eed1f82196mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Swind Vincente",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Swind Prestige",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Swind Vixen",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Sunrisefield Phoebe",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BlueCollar Creampuff",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/9c806-eff033_4e556bfdde3c4461b606578b370c3180mv2.jpg"
+  ],
+  "notes": ""
+}

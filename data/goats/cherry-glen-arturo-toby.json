@@ -1,0 +1,36 @@
+{
+  "slug": "cherry-glen-arturo-toby",
+  "title": "Cherry Glen Arturo Toby",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/120b3-eff033_8cb3c4e1546b471c80380aeb029b378bmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cherry Glen Brenton Arturo *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/cb16d-eff033_e430f3e0ec974ee48c3737c9649376b7mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "+*B Cherry Glen Avatar Brenton",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam CHERRY GLEN TILDEN AGNES 3*M PC",
+      "name": "Cherry Glen",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/b448c-eff033_354827266df9450d98d377bac4b29c2cmv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "GCH Cherry Glen Dante Telluride \u00a03*M \u00a02014 ADGA National 3rd place 2 Year Old PC: Cherry Glen",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Andrew Tess 2*M EX90 2014 National Show High Lifetime Milk & Fat 2014 National Show 4th Place Aged Doe PC: Cherry Glen",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/16a92-eff033_b0ff73d623b346a097ff04af558ca060mv2.jpg"
+  ],
+  "notes": ""
+}

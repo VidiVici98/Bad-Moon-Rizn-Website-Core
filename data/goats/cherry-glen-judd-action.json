@@ -1,0 +1,39 @@
+{
+  "slug": "cherry-glen-judd-action",
+  "title": "Cherry Glen Judd Action",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/2303c-eff033_5d77ed628d1d40b1af51c872a1e19d54mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cherry Glen Amillio Judd",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Judd-1024x768.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Cherry Glen Whintin Amillio",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Cherry Glen Tilden Juana 2*M PC: Cherry Glen",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/379f5-eff033_ed17786825ec4c379f2a6cefe1c45cfemv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cherry Glen Arturo Abella",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/60e86-eff033_e0120b0929d54ded95d590dce266a6e1mv2.jpg"
+    },
+    "dam_sire": {
+      "relationship": "Dam's Sire Cherry Glen Brenton Arturo *B",
+      "name": "Dam's Sire Cherry Glen Brenton Arturo *B",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Judd Ampersand",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

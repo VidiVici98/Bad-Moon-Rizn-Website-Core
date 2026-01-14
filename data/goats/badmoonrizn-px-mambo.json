@@ -1,0 +1,38 @@
+{
+  "slug": "badmoonrizn-px-mambo",
+  "title": "BadMoonRizn PX Mambo",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/10/MamboSFV-1024x768.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "BadMoonRizn OL Pyroxenite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/439c5-eff033_a288f8b6bfd34ad8928587bb3ebf40dfmv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Heatwave KM Outlaw",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC GF Morganite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdd59-eff033_6e5f81ed334c4c48bdf209b1b6cd43cfmv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "BadMoonRizn Funky Cold Medina",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/e1787-eff033_15d4bc2bdf2c4ff0a3440abf6ba4735fmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BadMoonRizn Tequila Sunrise",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/adcf9-eff033_15f4b5003d9f494b99cd274b714d1e62mv2.jpg"
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/09c3f-eff033_b8ae7c9b1bbd409c97ebfa795193b0b1mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/a277d-eff033_b646969eebab4224a0cf96b80e3e9ebbmv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/a4d1c-eff033_9b8d31005ef64256bf0f91f4e92b8621mv2.jpg"
+  ],
+  "notes": ""
+}

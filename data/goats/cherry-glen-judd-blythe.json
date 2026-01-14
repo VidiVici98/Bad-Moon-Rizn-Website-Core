@@ -1,0 +1,34 @@
+{
+  "slug": "cherry-glen-judd-blythe",
+  "title": "Cherry Glen Judd Blythe",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/0384b-eff033_7ed7aab0c79f4fde89a80e5c76059031mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cherry Glen Amillio Judd",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Judd-1024x768.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Cherry Glen Whintin Amillio",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Cherry Glen Tilden Juana 2*M PC: Cherry Glen",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/379f5-eff033_ed17786825ec4c379f2a6cefe1c45cfemv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cherry Glen Wilbur Button",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Anderson Bitsie",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

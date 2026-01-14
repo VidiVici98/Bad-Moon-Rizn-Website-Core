@@ -1,0 +1,39 @@
+{
+  "slug": "badmoonrizn-masquerade-ball",
+  "title": "BadMoonRizn Masquerade Ball",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/d51fe-eff033_636123b142a44d94808e2b8da7b4c663mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "KBarC Maverick *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/47483-eff033_784d822402c14986b7ba2b2307e9c7c3mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH KBarC Limerick *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC QCC Tristen's Fortuna 4*M 92EEEE PC to KBarC Toggenburgs",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/15e0e-eff033_f4859ae5a70e4dd3a82a099ee7a61dd6mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SGCH Boconaa Farm BGC Fiesta 1*M",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Can-ter Vine IM Margarita",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/2143a-eff033_44d1d100a3694c2588597506a0b071b4mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/f5f1e-eff033_d63b1b7880794c1caa1b55b0d9b5908bmv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/604d1-eff033_55c2ea57025f4039a6540f78cedfe8c8mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/fc2dc-eff033_1eab618d8816430eb63b9dd7e6911f8dmv2.jpg"
+  ],
+  "notes": ""
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "pirucreek-kissimmee",
+  "title": "PiruCreek Kissimmee",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/b03fa-eff033_d489ef177c3f4ebbb22a889888e79e4emv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Treasured GoldMine",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "HalfCreek MoeMoe",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/7dafc-eff033_fed305049144418b961aefa3e064d741mv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Treasured GoldDust PC: Treasured Sunrise Acres",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/c1267-eff033_e2dbdbdbcdfa41049acfd7adf3106584mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "PiruCreek Faberge",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BlueFlame Dolce",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/c3bc6-eff033_a3d5bcabccf24593b55f65e13fefa8f1mv2.jpg"
+  ],
+  "notes": ""
+}

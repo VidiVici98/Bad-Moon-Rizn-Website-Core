@@ -1,0 +1,38 @@
+{
+  "slug": "ch-bouquet-daffodil-2",
+  "title": "CH Bouquet Daffodil",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/f9993-eff033_7a38582c58a84be4b5be6e40d4051463mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "WorthItFarms SeatleSlew",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Seattleslew.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "WorhItFarms GalantFox",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "BlueColar GoldDust",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SugarTree Joplin",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4b1e9-eff033_5034e355df5e45a894bfedd8c3afa495mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BlueFlame Cora",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/b1310-eff033_44f20f26493f4eb0ac9b11ad3d9b46f3mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/87110-eff033_d5b887c067b84e0088c9b23ca2710ca1mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/663b0-eff033_8edbeeab53ed44469b651a2cc664857cmv2.jpg"
+  ],
+  "notes": ""
+}

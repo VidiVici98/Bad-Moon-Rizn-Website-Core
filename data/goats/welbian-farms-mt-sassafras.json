@@ -1,0 +1,34 @@
+{
+  "slug": "welbian-farms-mt-sassafras",
+  "title": "Welbian-Farm's MT Sassafras",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/0d388-eff033_9a02700adce549e0b06daea34477c0dcmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Lesniak-Hill BR-TI Time Warp",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Lesnik-Hill BB-TA Bruce",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Welbian-Farm's RT Timeless",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Welbian-Farm's FM Bit of Magic",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/db26b-eff033_2beb37fc0aae4916b8ec6a11da7aba4amv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Welbian-Farm's MR Magic Touch LA 91 EEVE PC: Welbian-Farms",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4ea8d-eff033_a8ed7e6330c8457486ced94f06826986mv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

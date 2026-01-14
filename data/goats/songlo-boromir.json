@@ -1,0 +1,34 @@
+{
+  "slug": "songlo-boromir",
+  "title": "Songlo Boromir",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/01/1c72fc87-c54a-408e-9c1f-9037ddd6a761-1024x883.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "SugarTree Aragon PC: Elise Anderson",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4b0bc-eff033_997e46b18fee4291a4b66a81f099380amv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Treasured Ebenezer",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "BlueFlame Cora",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Songlo Fallon PC: Songlo",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/2d5b6-eff033_e81fa81bd5bd4e3ea1c8f8a536e8d30bmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Anins Skygirl",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

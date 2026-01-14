@@ -1,0 +1,34 @@
+{
+  "slug": "badmoonrizn-ol-khufu",
+  "title": "BadMoonRizn OL Khufu",
+  "hero_image": null,
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Heatwave KM Outlaw",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "KBarC Malachite PC:  Heatwave Toggs",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/a2233-eff033_4a57f393d1ec423e8fe0f00fcf325675mv2-e1735312073123.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Blue Blanket Farms KBCF Dawn PC:  Heatwave Toggs",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/1a956-eff033_ccf5aa08676743d1a647f477bfbec439mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "BadMoonRizn MV Sphynx",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/5335d-eff033_a728f3688c624502ae4827607dcc4cf6mv2.png"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Shady Pines Sakara",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bbe05-eff033_5dbd019763cb45cba6053ae32b31fa67mv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

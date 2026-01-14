@@ -1,0 +1,37 @@
+{
+  "slug": "synergy-farms-ldf-martini",
+  "title": "Synergy Farms LF Trigger",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/09/515504816_1152595660234205_4002361879887793465_n-1024x928.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Rowe's Rendezvous Frazer *B",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Rowe's Falcon Rendezvous *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH Rowe's Wapiti A Fern 10*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Synergy Farms LW Lemon Drop",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SGCH Nestor Acres AHJ Lemon Lime",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/7ca9d-eff033_1960f46af6704a0cb50759e2b180f829mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/a8d06-eff033_82f33e72e1f843738fd2985e3cf4ee7cmv2.jpg"
+  ],
+  "notes": ""
+}

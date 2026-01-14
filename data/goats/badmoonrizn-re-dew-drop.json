@@ -1,0 +1,34 @@
+{
+  "slug": "badmoonrizn-re-dew-drop",
+  "title": "BadMoonRizn RE Dew Drop",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/410b7-eff033_8822432f8c7f4b1d87aa54efed8e49b4mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Caprine Acres BA Renegade",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4dcee-eff033_8e14c23c791a45b5b748afda4335a95amv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Kaapio Acres SG Bandolero VVV 85",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's dam",
+      "name": "CH Kaapio Acres HH Honey Dew 91 VEEE",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SG Timberwood Maple Nut 1*M 5*D ELITE DOE x7, VEEV@9",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Kush-Hara Hojin 4*D",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

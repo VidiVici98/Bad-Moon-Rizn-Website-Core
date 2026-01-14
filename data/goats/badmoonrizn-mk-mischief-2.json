@@ -1,0 +1,36 @@
+{
+  "slug": "badmoonrizn-mk-mischief-2",
+  "title": "BadMoonRizn MK Mischief",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/10/MischiefVSF-1024x768.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "KBarC Maverick *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/47483-eff033_784d822402c14986b7ba2b2307e9c7c3mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH KBarC RR Limerick *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC QCC Tristen's Fortuna 4*M 92EEEE",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/15e0e-eff033_f4859ae5a70e4dd3a82a099ee7a61dd6mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cumberland Hills RAA Banshee 1*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/59b21-eff033_c9cad3ad87b24a0a830ba78de202be0cmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cumberlnd Hills RNS Bethany",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/32828-eff033_9456e3fbed38455f8eee6018fe00c91fmv2.jpg"
+  ],
+  "notes": ""
+}

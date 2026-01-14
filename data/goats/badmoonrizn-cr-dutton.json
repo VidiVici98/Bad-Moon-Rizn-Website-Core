@@ -1,0 +1,36 @@
+{
+  "slug": "badmoonrizn-cr-dutton",
+  "title": "BadMoonRizn CR Dutton",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/b9bbd-eff033_c8f31c459a3b4273b91ba94dde13c0bbmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cumberland Hills CHO Crimson",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Royal Cedars Cocoa Chocolatier",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Cumberland Hills KCA Chime",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Skylines SF New Jersey",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/e8689-eff033_6b7d0eb0a60943afbe5914baf5129dddmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Skylines WFF Lousianna",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/84736-eff033_0aef9d9b08cd4664b6d0ccc266f9d777mv2.jpg"
+  ],
+  "notes": ""
+}

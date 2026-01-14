@@ -1,0 +1,36 @@
+{
+  "slug": "sgch-boconaa-bgc-fiesta",
+  "title": "SGCH Boconaa BGC Fiesta",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/01/Fiesta-1024x868.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Boconaa SNG Comanche",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Skylines MPN Geronimo",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC FP Zanzibar",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Can-ter Vine IM Margarita",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SG Tivio Farm WRH AS Is",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/fc2dc-eff033_1eab618d8816430eb63b9dd7e6911f8dmv2.jpg"
+  ],
+  "notes": ""
+}

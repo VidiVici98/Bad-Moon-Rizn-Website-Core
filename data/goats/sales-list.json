@@ -1,0 +1,14 @@
+{
+  "slug": "sales-list",
+  "title": "Sales List",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/8b629-eff033_8b824f0ddfff46989635c21e0ff17c83mv2.jpg",
+  "pedigree": {},
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/14de9-eff033_544408cfb5ed4f599a53393f3d3f393amv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/7fcfe-eff033_ebadccc5127d4d7a9a7d507c4d585508mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/07d5f-eff033_fd059c1539fb4939a164455c3d1a6269mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/7e156-eff033_ca79a43d4b9842a9966845d4e3362783mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/a6b24-eff033_ad65eb8ddead479c9645bc4176167c73mv2.jpg"
+  ],
+  "notes": ""
+}

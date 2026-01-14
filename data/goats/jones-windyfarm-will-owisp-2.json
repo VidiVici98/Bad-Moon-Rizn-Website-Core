@@ -1,0 +1,34 @@
+{
+  "slug": "jones-windyfarm-will-owisp-2",
+  "title": "Jones WindyFarm Will O'Wisp",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/aaf1a-eff033_a075336349cd44d98eee331ebf437123mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Rosebay Ridge PT Matsutake *B",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/a314c-eff033_684b3b6145374dafb7b1d3e7eeacfe84mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "sire's sire Farm OldeSouth Paradis Trouve' *B",
+      "name": "sire's sire Farm OldeSouth Paradis Trouve' *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH Double Durango Shiitake 4*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SG BadMoonRizn DJ Weeping Willow 2*M ELITE DOE x2",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/cf066-eff033_221cbc1846ef42c6bc42b5bd0cd63666mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SG Timberwood Maple Nut 1*M 5*D Elite Doe x 7, VEEV89 @9",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

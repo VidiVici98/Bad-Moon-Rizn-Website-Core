@@ -1,0 +1,37 @@
+{
+  "slug": "badmoonrizn-dj-persimmon",
+  "title": "BadMoonRizn DJ Persimmon",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/85573-eff033_fd692ad57d1d417ab90c5e14f359723fmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Pocket Sized Don Juan",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/a314c-eff033_684b3b6145374dafb7b1d3e7eeacfe84mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Noah's Acre's Little JW",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SG Pocket Sized ML Black Holes 1*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/9342c-eff033_6342303e57304c63853a4d861e660a74mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SG Timberwood Maple Nut 1*M 5*D ELITE DOE x 7, VEEV89 @ 9",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Kush-Hara Hojin 4*D",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/1fc21-eff033_82136f6a81a2408bb58308c1b43271c8mv2.jpg",
+    "http://localhost:8081/wp-content/uploads/2024/12/1c8e4-eff033_85529b86796c49fb925268cbfd31b6a2mv2.jpg"
+  ],
+  "notes": ""
+}

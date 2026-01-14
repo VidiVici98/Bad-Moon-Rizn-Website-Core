@@ -1,0 +1,34 @@
+{
+  "slug": "welbian-farms-fm-meghan",
+  "title": "Welbian-Farm's FM Meghan",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/627ae-eff033_699b0282a12649908021bd9a1323419emv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Rowe's Rendezvous Frazer *B",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Rowe's Falcon Rendezvous *B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH Rowe's Wapiti A Fern 10*M",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Welbian-Farm's MF Madora",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Welbian-Farm's MR Madiera",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

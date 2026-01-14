@@ -1,0 +1,36 @@
+{
+  "slug": "violetvale-apheleia",
+  "title": "VioletVale Apheleia",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/a3f23-eff033_5968b35ce0424084a0b50a6e556ff0f0mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "GreyBird FlameThrower",
+      "image": null
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Treasured Ebenezer",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "BlueFlame Cora",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "VioletVale Allure",
+      "image": null
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "VioletVale Aphrodite",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/de689-eff033_acaedb6e30584f10be85060e65871942mv2.jpg"
+  ],
+  "notes": ""
+}

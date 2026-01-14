@@ -1,0 +1,36 @@
+{
+  "slug": "ashabi-farms-pv-starzinhereyes",
+  "title": "Ashabi Farms PV StarzInHerEyes",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2025/10/StarzyVSF-1024x768.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Mountain Pines Poncho Villa",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/89718-eff033_138fbf75fbed4b6fa9a363820e276cddmv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Hidden Meadows Quest",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH Rowe's Romano A Romona 10*M",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/63b84-eff033_44c027b07eb24307b56e6cb3638e03b9mv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Josie's Blossoms Shatele Shan",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Dam2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Josie's Blossoms WL Shaak Ti",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/940f8-eff033_9c444b1c742c4d6a93ab9780740ade82mv2.jpg"
+  ],
+  "notes": ""
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "bouquet-buttercup",
+  "title": "Bouquet Buttercup",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/ca598-eff033_25be0221409c419cba88e34583c8069amv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "WorthItFarms SeatleSlew",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Seattleslew.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "WorthItFarms GalantFox",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "BlueCollar GoldDust",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SugarTree Joplin",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4b1e9-eff033_5034e355df5e45a894bfedd8c3afa495mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "BlueFlame Cora",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/1b8e2-eff033_fdfbff58770446c6b797c219323dc9femv2.jpg"
+  ],
+  "notes": ""
+}

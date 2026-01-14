@@ -1,0 +1,36 @@
+{
+  "slug": "cherry-glen-judd-alora",
+  "title": "Cherry Glen Judd Alora",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/7fc3f-eff033_3b6ee9d0234f48a6b973f4e0022eef1emv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Cherry Glen Amillio Judd *B",
+      "image": "http://localhost:8081/wp-content/uploads/2025/01/Judd-1024x768.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "CH Cherry Glen Whintin Amillio +*B",
+      "image": null
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "Cherry Glen Tilden Juana 2*M PC: Cherry Glen",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/379f5-eff033_ed17786825ec4c379f2a6cefe1c45cfemv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "Cherry Glen Arturo Anise",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/557dc-eff033_5896479804c241b89e29dd0de4528db7mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "Cherry Glen Trademark Avalynn 6*M",
+      "image": null
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/49b33-eff033_a082a7d1a3fc4c618d96910f50bddf38mv2.jpg"
+  ],
+  "notes": ""
+}

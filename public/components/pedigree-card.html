@@ -1,10 +1,7 @@
 <div class="card {{card_modifier}}">
-  <span class="relation">{{relationship_label}}</span>
+  <span class="relation">{{relationship}}</span>
   {{#if image}}
-  <img src="{{image}}" alt="{{name}}">
+    <img src="{{image}}" alt="{{name}}">
   {{/if}}
   <div class="name">{{name}}</div>
-  {{#if titles}}
-  <div class="titles">{{titles}}</div>
-  {{/if}}
 </div>

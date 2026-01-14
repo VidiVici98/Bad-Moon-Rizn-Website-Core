@@ -1,0 +1,29 @@
+{
+  "slug": "badmoonrizn-px-jazzy",
+  "title": "BadMoonRizn PX Jazzy",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/b28d8-eff033_97c15ef636904c24b34c64a9e8f4d4demv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "BadMoonRizn OL Pyroxenite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/439c5-eff033_a288f8b6bfd34ad8928587bb3ebf40dfmv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Heatwave KM Outlaw",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "KBarC GF Morganite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdd59-eff033_6e5f81ed334c4c48bdf209b1b6cd43cfmv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "BadMoonRizn MV Classic Rock",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/7e93a-eff033_3bafc19341654a80b49a32e4363606e9mv2.jpg"
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}

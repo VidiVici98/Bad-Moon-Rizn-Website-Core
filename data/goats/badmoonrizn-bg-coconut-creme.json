@@ -1,0 +1,36 @@
+{
+  "slug": "badmoonrizn-bg-coconut-creme",
+  "title": "BadMoonRizn BG Coconut Creme",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/a4eb1-eff033_7a5a68639bba41afa7616156ff658bccmv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Sugar Moon RB Beau Geste *B ELITE BUCK PC: Rosebay Ridge",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/37545-eff033_17a869efb06e4695aef0dea813a8567emv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "SGCH NC PromisedLand Ram-Beau ++*B Elite Buck - LA VEE90",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bfbc3-eff033_91f3b5322b8d4b068e2a00407962413emv2.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "SGCH NC PromisedLand Beau-Nita 2*M PC: Sugar Moon",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/aeb39-eff033_cec3f8c29cf3495fac1a40859cfd09admv2.jpg"
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "SG BadMoonRizn DJ Persimmon 2*M Elite Doe X2",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/268e0-eff033_85529b86796c49fb925268cbfd31b6a2mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "SG Timberwood Maple Nut 1*M 5*D Elite Doe x7, VEEV 89 @ 9",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/4d2f8-eff033_59fefa738be24f568e0934bfd72c4c9bmv2.jpg"
+    }
+  },
+  "gallery": [
+    "http://localhost:8081/wp-content/uploads/2024/12/ea788-eff033_4d329045abd247fb8949d9a2d0b29f82mv2.jpg"
+  ],
+  "notes": ""
+}

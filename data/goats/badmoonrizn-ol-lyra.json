@@ -1,0 +1,34 @@
+{
+  "slug": "badmoonrizn-ol-lyra",
+  "title": "BadMoonRizn OL Lyra",
+  "hero_image": "http://localhost:8081/wp-content/uploads/2024/12/1a956-eff033_ccf5aa08676743d1a647f477bfbec439mv2.jpg",
+  "pedigree": {
+    "sire": {
+      "relationship": "Sire",
+      "name": "Heatwave KM Outlaw",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/bdabf-eff033_0e863817972c471b96b1803858362633mv2.jpg"
+    },
+    "sire_sire": {
+      "relationship": "Sire's Sire",
+      "name": "Heatwave KLE Malachite",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/Malachite.jpg"
+    },
+    "sire_dam": {
+      "relationship": "Sire's Dam",
+      "name": "CH Blue Blanket Farms KBCF Dawn - LA FS91 - Placing 4th/3rd udder 2022 National Show",
+      "image": null
+    },
+    "dam": {
+      "relationship": "Dam",
+      "name": "MilkMaster Dirk Darla's Hanna",
+      "image": "http://localhost:8081/wp-content/uploads/2024/12/f1576-eff033_1e397e1b02444879a307c0a7c9e647a4mv2.jpg"
+    },
+    "dam_dam": {
+      "relationship": "Dam's Dam",
+      "name": "MilkMaster BBC M-Way's Darla",
+      "image": null
+    }
+  },
+  "gallery": [],
+  "notes": ""
+}
