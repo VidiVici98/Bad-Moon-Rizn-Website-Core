@@ -3,7 +3,8 @@
    ===================================== */
 .catalog-page {
   min-height: 100vh;
- background: radial-gradient(
+  overflow-x: hidden;
+  background: radial-gradient(
                     at top,
                     hsl(150, 15%, 70%) 0%,
                     hsl(185, 5%, 75%) 60%);  
@@ -120,7 +121,6 @@
 .product-image-container {
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
   background: transparent;
   overflow: visible;
 }
@@ -136,18 +136,16 @@
   object-fit: cover;
 }
 .product-image,
-.shirt,
-.shirt::after,
 .hoodie,
 .hoodie::after {
   width: 100%;
   height: 100%;
   transition: var(--transition-slow);
 }
-.shirt,
-.shirt::after {
+.shirt {
   width: 105%;
   height: 105%;
+  transition: var(--transition-slow);
 }
  .design-shirt {
   object-fit: cover;
@@ -261,6 +259,7 @@
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--primary-color);
+  text-shadow: 1px 1px 2px #111;
 }
 .add-to-cart-btn {
   padding: var(--spacing-sm) var(--spacing-lg);

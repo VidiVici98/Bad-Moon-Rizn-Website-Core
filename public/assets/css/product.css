@@ -1,11 +1,16 @@
 /* Layout */
 .product-page {
-  max-width: 1100px;
+  width:100%;
+  padding: 2rem;
   margin: 0 auto;
   display: flex;
   gap: 2rem;
   align-items: flex-start;
   flex-wrap: wrap;
+  background: radial-gradient(
+                    at top,
+                    hsl(150, 15%, 60%) 0%,
+                    hsl(100, 25%, 75%) 60%);  
 }
 /* Gallery */
 .product-page .product-gallery { 
@@ -74,7 +79,10 @@
 /* Product Details */
 .product-page .product-details {
   flex: 1 1 360px;
-  background: white;
+  background: linear-gradient(
+                    35deg,
+                    hsl(190, 15%, 60%),
+                    hsl(140, 10%, 65%));;
   border-radius: 10px;
   border: 1px groove #ddd;
   padding: 1.6rem;
