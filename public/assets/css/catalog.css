@@ -104,10 +104,19 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 3.5rem;
 }
-.red { --shirt-color:#7D2935;}
+.garnet { --shirt-color:#7D2935;}
 .navy { --shirt-color: hsla(220, 40%, 28%, .75); }
 .olive{ --shirt-color: hsla(85, 30%, 34%, .75); }
-.black { --shirt-color: hsla(10, 15%, 15%, .75); }
+.black { --shirt-color: hsla(10, 15%, 5%, .75); }
+.white { --shirt-color: hsla(50, 5%, 85%, 0.75); }
+.grey { --shirt-color: hsla(10, 15%, 15%, 0.75); }
+.charcoal { --shirt-color: hsla(10, 10%, 10%, 0.75); }
+.lightGrey { --shirt-color: hsla(10, 35%, 35%, 0.75); }
+.lightBlue { --shirt-color: hsla(210, 50%, 50%, 0.75); }
+.green { --shirt-color: hsla(120, 50%, 25%, 0.75); }
+.odGreen { --shirt-color: hsla(80, 40%, 25%, 0.75); }
+.blue { --shirt-color: hsla(225, 65%, 30%, 0.75); }
+
 .product-card {
   background: transparent;
   overflow: visible;

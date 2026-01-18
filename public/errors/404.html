@@ -11,13 +11,7 @@
       --surface: #161a22;
       --text-primary: #f5f7fa;
       --text-secondary: #b7c0cc;
-      --accent: #c89b3c; /* warm farm / apparel gold */
-      --accent-muted: #8f6f2a;
-      --danger: #d97706;
-      --border: #242a36;
-      --radius: 14px;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
+      --danger: #d97706;    }
 /* =================================
    Global Styles Reset
    ================================= */
@@ -46,14 +40,14 @@ footer, header, hgroup, menu, nav, section {
   display: block;
 }
 body {
-  line-height: var(--line-height-normal);
+  line-height: 1;
   background: radial-gradient(
                     at top,
                     hsl(150, 15%, 60%) 0%,
                     hsl(100, 25%, 75%) 60%);
   font-family: Georgia, 'Times New Roman', Times, serif;
   font-size: 1rem;
-  color: var(--gray-900);
+  color: hsl(223, 48%, 23%);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -69,8 +63,8 @@ body {
         hsl(40, 25%, 45%),
         hsl(50, 10%, 45%));
       border: 1px groove #333333;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
       padding: clamp(28px, 4vw, 48px);
       margin: 48px auto;}
     .badge {
@@ -93,7 +87,7 @@ body {
       letter-spacing: -0.02em;
     }
     h1 span {
-      color: var(--accent);
+      color: #c89b3c;
     }
     p {
       margin: 0 0 24px 0;
@@ -108,7 +102,7 @@ body {
       background: linear-gradient(
         to right,
         transparent,
-        var(--border),
+        hsl(223, 48%, 23%),
         transparent
       );
       margin: 32px 0;
@@ -122,9 +116,10 @@ body {
     }
     .btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background-color: #1a1f2b;
-      color: var(--text-primary);
+      border: 1px groove #252525;
+      background: linear-gradient(180deg, hsl(222, 25%, 14%), hsl(222, 20%, 3%));
+      color: #dddddd;
+      text-shadow: 1px 1px 1px #666;
       padding: 14px 20px;
       border-radius: 10px;
       font-size: 0.95rem;
@@ -141,18 +136,18 @@ body {
     .btn:hover,
     .btn:focus-visible {
       transform: translateY(-1px);
-      border-color: var(--accent-muted);
+      border-color: #666;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       outline: none;
     }
     .btn-primary {
       background: linear-gradient(
         180deg,
-        var(--accent),
-        var(--accent-muted)
+        hsl(41, 56%, 51%),
+        hsl(41, 54%, 40%)
       );
       color: #0c0d10;
-      border-color: transparent;
+      border-color: #666;
     }
     .btn-primary:hover,
     .btn-primary:focus-visible {

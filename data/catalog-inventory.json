@@ -1,0 +1,80 @@
+{
+  "colors": ["black", 
+             "navy", 
+             "olive", 
+             "white", 
+             "grey", 
+             "charcoal", 
+             "lightGrey",
+             "lightBlue", 
+             "garnet", 
+             "green", 
+             "odGreen", 
+             "blue"],
+  "apparel": {
+    "shirt": {
+      "baseImage": "assets/images/shirt-test.webp",
+      "price": 14.99
+    },
+    "hoodie": {
+      "baseImage": "assets/images/hoodie-test.webp",
+      "price": 29.99
+    }
+  },
+  "designs": [
+    {
+      "id": "resting-bitch-face",
+      "name": "Resting Bitch Face",
+      "artwork": "assets/images/resting-bitch-face.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    },
+    {
+      "id": "haunted-by-goats",
+      "name": "Haunted By Goats",
+      "artwork": "assets/images/overlay-test-2.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    },
+    {
+      "id": "herd-bitch",
+      "name": "Herd Bitch",
+      "artwork": "assets/images/herd-bitch.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    },
+    {
+      "id": "are-you-still-talking",
+      "name": "Are You Still Talking",
+      "artwork": "assets/images/are-you-still-talking.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    },
+    {
+      "id": "sob-donut-edition",
+      "name": "SOB Donut Edition",
+      "artwork": "assets/images/overlay-test-3.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    },
+    {
+      "id": "its-a-togg-thing",
+      "name": "Its A Togg Thing",
+      "artwork": "assets/images/overlay-test.webp",
+      "inventory": {
+        "shirt": 10,
+        "hoodie": 10
+      }
+    }
+  ]
+}
