@@ -1,7 +1,22 @@
 # Bad Moon Rizn - Goat-Themed Apparel Store
 
+[![CI](https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core/workflows/CI/badge.svg)](https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core/actions)
+[![CodeQL](https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core/workflows/CodeQL/badge.svg)](https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core/security/code-scanning)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org)
+
 ## Overview
 Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-themed apparel (shirts, hoodies) with a fun, playful design and WordPress integration capability.
+
+## 📚 Documentation
+
+- **[Quick Start Guide](docs/QUICK_START.md)** - Get up and running in 5 minutes
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment instructions
+- **[Next Steps & Roadmap](docs/NEXT_STEPS.md)** - Future enhancements and priorities
+- **[Contributing Guidelines](CONTRIBUTING.md)** - How to contribute to the project
+- **[Adding New Designs](docs/ADDING_NEW_DESIGNS.md)** - Guide for adding products
+- **[WordPress Integration](docs/WORDPRESS_INTEGRATION.md)** - WordPress setup guide
+- **[API Documentation](docs/API_DOCUMENTATION.md)** - Complete API reference
 
 ## Features
 
@@ -231,10 +246,16 @@ Attributes:
 
 ### Adding New Products
 
-1. **Add design image** to `/assets/images/` (preferably .webp with transparent background)
-2. **Update designs.json** with new entry
-3. **(Optional)** Add related designs for recommendations
-4. No code changes required!
+The catalog system is fully data-driven for easy updates. For detailed instructions, see [docs/ADDING_NEW_DESIGNS.md](docs/ADDING_NEW_DESIGNS.md)
+
+**Quick steps:**
+1. **Add design image** to `public/assets/images/` (preferably .webp with transparent background)
+2. **Update catalog-inventory.json** with new design entry including inventory levels
+3. **Update designs.json** with new entry (optional, for related products)
+4. **Validate changes**: Run `npm run validate-data`
+5. No code changes required!
+
+The catalog automatically generates multiple product cards per design, showing a good mix of shirt/hoodie variants with diverse colors.
 
 ## WordPress Integration
 
@@ -298,23 +319,36 @@ npm start
 - **square**: Payment processing SDK
 
 ## To Do
+
+See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the complete roadmap and priorities.
+
+**Immediate priorities:**
 - [ ] Fix hoodie component color glitch
+- [ ] Clean up console statements for production
+- [ ] Add unit test suite
 - [ ] Import additional designs
-- [ ] Dynamic product descriptions from WordPress
 - [ ] Enhanced Square payment handling
+
+**Completed:**
 - [x] Related products recommendations
-- [x] Homepage with featured products
-- [x] WordPress integration documentation
-- [x] JSON data structure
+- [x] Dynamic catalog cards with color variety
+- [x] Data-driven design/color system
+- [x] CI/CD workflows
+- [x] Comprehensive documentation
 
 ## Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+**Quick Start for Contributors:**
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test thoroughly
+4. Run tests: `npm test`
 5. Submit a pull request
 
 ## License
+
 © 2025 Bad Moon Rizn. All rights reserved.
 
 ## Support

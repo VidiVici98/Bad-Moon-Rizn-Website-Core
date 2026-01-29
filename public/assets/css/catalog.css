@@ -259,6 +259,13 @@
               2px 3px 3px #33333370;
   background: radial-gradient(circle at 30%, #333, #454545, #353535);
 }
+.product-variant {
+  font-size: var(--font-size-sm);
+  color: #999;
+  text-align: center;
+  margin: var(--spacing-xs) 0;
+  text-transform: capitalize;
+}
 .product-footer {
   display: flex;
   justify-content: space-between;

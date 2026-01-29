@@ -38,15 +38,63 @@ async function loadProductData() {
     
     console.log('Loaded colors:', colorsData.length);
     console.log('Loaded designs:', designsData.length);
+    
+    // Populate UI with loaded data
+    populateDesignDropdown();
+    populateColorButtons();
   } catch (error) {
     console.error('Error loading product data:', error);
   }
 }
 
+// Populate design dropdown from designs.json
+function populateDesignDropdown() {
+  const designSelect = document.getElementById('designSelect');
+  if (!designSelect || designsData.length === 0) return;
+  
+  // Clear existing options
+  designSelect.innerHTML = '';
+  
+  // Add options from designsData
+  designsData.forEach(design => {
+    const option = document.createElement('option');
+    option.value = design.image;
+    option.textContent = design.title;
+    designSelect.appendChild(option);
+  });
+  
+  console.log('Populated design dropdown with', designsData.length, 'designs');
+}
+
+// Populate color buttons from colors.json
+function populateColorButtons() {
+  const colorSelector = document.querySelector('.color-selector');
+  if (!colorSelector || colorsData.length === 0) return;
+  
+  // Clear existing buttons
+  colorSelector.innerHTML = '';
+  
+  // Add buttons from colorsData
+  colorsData.forEach(color => {
+    const button = document.createElement('button');
+    button.className = 'color-btn';
+    button.setAttribute('data-color', color['data-color']);
+    button.setAttribute('data-name', color['data-name']);
+    button.setAttribute('title', color.title);
+    button.setAttribute('aria-label', color.title);
+    button.style.backgroundColor = color['data-color'];
+    colorSelector.appendChild(button);
+  });
+  
+  console.log('Populated color buttons with', colorsData.length, 'colors');
+  
+  // Re-initialize color button listeners after population
+  initializeColorButtons();
+}
+
 const colorLayer = document.getElementById('colorLayer');
 const shirtImage = document.getElementById('shirtImage');
 const shirtContainer = document.getElementById('shirtContainer');
-const colorButtons = Array.from(document.querySelectorAll('.color-btn'));
 const productButtons = Array.from(document.querySelectorAll('.product-btn'));
 const sideButtons = Array.from(document.querySelectorAll('.side-btn'));
 const sizeButtons = Array.from(document.querySelectorAll('.size-btn'));
@@ -187,7 +235,8 @@ function updateProductPrice() {
 
 // --- Color Buttons ---
 function setActiveButton(btn) {
-  colorButtons.forEach(b => b.classList.remove('active'));
+  const allColorButtons = document.querySelectorAll('.color-btn');
+  allColorButtons.forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
 }
 
@@ -211,7 +260,8 @@ function applyColor(name, initial = false) {
 
 // Update out-of-stock based on product/color/size
 function updateOutOfStock() {
-  colorButtons.forEach(btn => {
+  const allColorButtons = document.querySelectorAll('.color-btn');
+  allColorButtons.forEach(btn => {
     const color = btn.dataset.name;
     const stock = inventory[currentProduct]?.[color]?.[currentSize] || 0;
     btn.classList.toggle('out-of-stock', stock <= 0);
@@ -224,22 +274,27 @@ function updateOutOfStock() {
   });
 }
 
-// Color button events
-colorButtons.forEach(btn => {
-  const name = btn.dataset.name;
-  const hex = btn.dataset.color;
-  if (hex) btn.style.backgroundColor = hex;
-  btn.addEventListener('click', () => {
-    if (btn.classList.contains('out-of-stock')) return;
-    setActiveButton(btn);
-    applyColor(name);
-    updateSizeButtons();
+// Initialize color buttons - called after dynamic population
+function initializeColorButtons() {
+  const allColorButtons = document.querySelectorAll('.color-btn');
+  
+  // Add event listeners
+  allColorButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('out-of-stock')) return;
+      setActiveButton(btn);
+      applyColor(btn.dataset.name);
+      updateSizeButtons();
+    });
   });
-});
-
-const initialBtn = document.querySelector(`.color-btn[data-name="${activeName}"]`);
-if (initialBtn) setActiveButton(initialBtn);
-applyColor(activeName, true);
+  
+  // Set initial active button
+  const initialBtn = document.querySelector(`.color-btn[data-name="${activeName}"]`);
+  if (initialBtn) {
+    setActiveButton(initialBtn);
+    applyColor(activeName, true);
+  }
+}
 
 // --- Size Buttons ---
 function setActiveSize(btn) {
