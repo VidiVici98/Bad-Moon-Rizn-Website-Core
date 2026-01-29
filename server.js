@@ -13,7 +13,6 @@ app.use(express.json());
 // Serve only specific directories to prevent exposing sensitive files
 app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
 app.use('/data', express.static(path.join(__dirname, 'data')));
-app.use('/public', express.static(path.join(__dirname, 'public')));
 
 // Serve HTML files explicitly from public directory
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/index.html')));
@@ -24,6 +23,9 @@ app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'public
 app.get('/goats.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats.html')));
 app.get('/goats-index.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats-index.html')));
 app.get('/breeds.html', (req, res) => res.sendFile(path.join(__dirname, 'public/breeds.html')));
+
+// Serve components directory for dynamic loading
+app.use('/public/components', express.static(path.join(__dirname, 'public/components')));
 
 const port = process.env.PORT || 3030;
 

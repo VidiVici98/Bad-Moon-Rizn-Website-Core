@@ -69,15 +69,21 @@ async function initGoatPage() {
     // Populate gallery
     if (goat.gallery && goat.gallery.length > 0) {
       document.getElementById('gallery-images').innerHTML = goat.gallery
-        .map(src => `<img src="${src}" alt="Gallery image">`)
+        .map((src, index) => `<img src="${src}" alt="${goat.title} - Gallery image ${index + 1}">`)
         .join("");
     }
 
-    // Populate notes
+    // Populate notes - use textContent for security to prevent XSS
+    const notesElement = document.getElementById('goat-notes');
     if (goat.notes) {
-      document.getElementById('goat-notes').innerHTML = goat.notes;
+      // Create a paragraph element and set text content safely
+      const notesParagraph = document.createElement('p');
+      notesParagraph.textContent = goat.notes;
+      notesElement.appendChild(notesParagraph);
     } else {
-      document.getElementById('goat-notes').innerHTML = '<p>No notes available.</p>';
+      const notesParagraph = document.createElement('p');
+      notesParagraph.textContent = 'No notes available.';
+      notesElement.appendChild(notesParagraph);
     }
 
   } catch (err) {
