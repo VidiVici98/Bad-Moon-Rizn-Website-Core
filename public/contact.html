@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Bad Moon Rizn</title>
+  <meta name="description" content="Get in touch with Bad Moon Rizn. We'd love to hear from you!">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicons/favicon-16x16.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/homepage.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+<body class="layout-minimal">
+  <header id="header-embed-container"></header>
+  <nav id="breadcrumbs"></nav>
+  
+  <main id="contact-main" tabindex="-1">
+    <section class="minimal-section" style="padding: 4rem 2rem;">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">Contact Us</h1>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem; color: #666;">
+          Have a question, comment, or just want to say hi? We'd love to hear from you!
+        </p>
+
+        <form id="contact-form" style="background: #f9f9f9; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+          <div style="margin-bottom: 1.5rem;">
+            <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Name *</label>
+            <input type="text" id="name" name="name" required 
+              style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email *</label>
+            <input type="email" id="email" name="email" required 
+              style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label for="subject" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Subject *</label>
+            <input type="text" id="subject" name="subject" required 
+              style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Message *</label>
+            <textarea id="message" name="message" required rows="6" 
+              style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; resize: vertical;"></textarea>
+          </div>
+
+          <div id="form-message" style="margin-bottom: 1rem; padding: 1rem; border-radius: 6px; display: none;"></div>
+
+          <button type="submit" class="minimal-cta" style="width: 100%; cursor: pointer;">
+            Send Message
+          </button>
+        </form>
+
+        <div style="margin-top: 3rem; padding: 2rem; background: #f0f8ff; border-radius: 12px;">
+          <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Other Ways to Reach Us</h2>
+          <p style="margin-bottom: 0.75rem;"><strong>Email:</strong> info@badmoonrizn.com</p>
+          <p style="margin-bottom: 0.75rem;"><strong>Phone:</strong> Available upon request</p>
+          <p style="margin-bottom: 0.75rem;"><strong>Business Hours:</strong> Monday - Friday, 9am - 5pm EST</p>
+          <p style="margin-top: 1rem;">
+            <strong>Follow Us:</strong><br>
+            <a href="https://instagram.com" target="_blank" style="color: var(--primary-color); text-decoration: underline;">Instagram</a> | 
+            <a href="https://tiktok.com" target="_blank" style="color: var(--primary-color); text-decoration: underline;">TikTok</a>
+          </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <p style="color: #666;">
+            Looking for order support? Check our <a href="faq.html" style="color: var(--primary-color); text-decoration: underline;">FAQ</a> 
+            or <a href="shipping.html" style="color: var(--primary-color); text-decoration: underline;">Shipping Info</a> pages.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-embed-container"></footer>
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    // Contact form submission
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+      
+      const messageDiv = document.getElementById('form-message');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        
+        if (response.ok) {
+          messageDiv.style.display = 'block';
+          messageDiv.style.background = '#d4edda';
+          messageDiv.style.color = '#155724';
+          messageDiv.textContent = 'Thank you! Your message has been sent successfully. We\'ll get back to you soon.';
+          e.target.reset();
+        } else {
+          throw new Error('Failed to send message');
+        }
+      } catch (error) {
+        messageDiv.style.display = 'block';
+        messageDiv.style.background = '#f8d7da';
+        messageDiv.style.color = '#721c24';
+        messageDiv.textContent = 'Sorry, there was an error sending your message. Please try again or email us directly at info@badmoonrizn.com';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+  </script>
+</body>
+</html>

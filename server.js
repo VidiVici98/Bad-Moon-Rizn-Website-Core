@@ -23,6 +23,12 @@ app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'public
 app.get('/goats.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats.html')));
 app.get('/goats-index.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats-index.html')));
 app.get('/breeds.html', (req, res) => res.sendFile(path.join(__dirname, 'public/breeds.html')));
+app.get('/about.html', (req, res) => res.sendFile(path.join(__dirname, 'public/about.html')));
+app.get('/contact.html', (req, res) => res.sendFile(path.join(__dirname, 'public/contact.html')));
+app.get('/faq.html', (req, res) => res.sendFile(path.join(__dirname, 'public/faq.html')));
+app.get('/shipping.html', (req, res) => res.sendFile(path.join(__dirname, 'public/shipping.html')));
+app.get('/privacy.html', (req, res) => res.sendFile(path.join(__dirname, 'public/privacy.html')));
+app.get('/terms.html', (req, res) => res.sendFile(path.join(__dirname, 'public/terms.html')));
 
 // Serve components directory for dynamic loading
 app.use('/public/components', express.static(path.join(__dirname, 'public/components')));
@@ -63,6 +69,46 @@ function rateLimitPayment(req, res, next) {
   paymentAttempts.set(ip, attempts);
   next();
 }
+
+// Contact form endpoint
+app.post('/api/contact', async (req, res) => {
+  try {
+    const { name, email, subject, message } = req.body;
+
+    if (!name || !email || !subject || !message) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: 'Invalid email address' });
+    }
+
+    // Log the contact form submission (in production, send email via service like SendGrid)
+    console.log('Contact form submission:', {
+      name,
+      email,
+      subject,
+      message,
+      timestamp: new Date().toISOString()
+    });
+
+    // In production, you would send an email here using a service like:
+    // - SendGrid
+    // - Nodemailer
+    // - AWS SES
+    // For now, we'll just acknowledge receipt
+
+    return res.json({ 
+      success: true, 
+      message: 'Thank you for contacting us. We will get back to you soon!' 
+    });
+  } catch (err) {
+    console.error('Contact form error:', err);
+    return res.status(500).json({ error: 'Failed to process contact form' });
+  }
+});
 
 app.post('/process-payment', rateLimitPayment, async (req, res) => {
   try {
