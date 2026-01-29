@@ -2,62 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>{{title}}</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicons/favicon-32x32.png">
+  <title id="page-title">Goat Details</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicons/favicon-16x16.png">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/goats.css">
 </head>
 <body>
   <!-- Header and Breadcrumbs -->
-<header id="header-embed-container"></header>
-<nav id="breadcrumbs"></nav>
-  <main id="goat-page">
+  <header id="header-embed-container"></header>
+  <nav id="breadcrumbs"></nav>
+  <main class="goat-page">
     <div class="goat-header">
-      <h1>{{title}}</h1>
-        <div class="goat-identity">
-            <span class="badge breed"></span>
-            <span class="badge registry"></span>
-            <span class="badge status champion"></span>
-        </div>
+      <h1 id="goat-title">Loading...</h1>
+      <div class="goat-identity" id="goat-identity">
+      </div>
     </div>
     <section class="goat-hero">
-      <img src="{{hero_image}}" alt="{{title}}">
-        <div class="awards">
-            <span class="award"></span>
-            <span class="award"></span>
-        </div>
+      <img id="goat-hero-image" src="" alt="" style="display: none;">
+      <div class="awards" id="goat-awards">
+      </div>
     </section>
     <section class="pedigree">
       <h2>Pedigree</h2>
       <div class="pedigree-grid">
         <div class="pedigree-parent sire">
           <h3>Sire</h3>
-          {{sire_card}}
+          <div id="sire-card"></div>
           <div class="pedigree-children">
-            {{sire_sire_card}}
-            {{sire_dam_card}}
+            <div id="sire-sire-card"></div>
+            <div id="sire-dam-card"></div>
           </div>
         </div>
         <div class="pedigree-parent dam">
           <h3>Dam</h3>
-          {{dam_card}}
+          <div id="dam-card"></div>
           <div class="pedigree-children">
-            {{dam_sire_card}}
-            {{dam_dam_card}}
+            <div id="dam-sire-card"></div>
+            <div id="dam-dam-card"></div>
           </div>
         </div>
       </div>
     </section>
     <section class="gallery">
       <h2>Gallery</h2>
-      <div class="gallery-grid">
-        {{gallery_images}}
+      <div class="gallery-grid" id="gallery-images">
       </div>
     </section>
     <section class="notes">
       <h2>Notes</h2>
-      {{notes}}
+      <div id="goat-notes"></div>
     </section>
   </main>
   <footer id="footer-embed-container"></footer>

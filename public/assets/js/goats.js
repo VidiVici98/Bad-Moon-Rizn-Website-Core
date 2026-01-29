@@ -3,16 +3,8 @@ async function loadTemplate(path) {
   return res.text();
 }
 
-function render(template, data) {
-  return template.replace(/{{(.*?)}}/g, (_, key) => {
-    return data[key.trim()] ?? "";
-  });
-}
-function safeCard(obj) {
-  return obj ?? { relationship: "", name: "", image: null };
-}
 function renderCard(template, obj, modifier = "") {
-  if (!obj) return "";
+  if (!obj || !obj.name) return "";
 
   let html = template;
 
@@ -30,36 +22,68 @@ function renderCard(template, obj, modifier = "") {
 
   return html;
 }
+
+function safeCard(obj) {
+  return obj && obj.name ? obj : null;
+}
+
 async function initGoatPage() {
   const slug = new URLSearchParams(window.location.search).get("goat");
-  if (!slug) return;
+  if (!slug) {
+    document.getElementById('goat-title').textContent = 'No goat specified';
+    return;
+  }
 
-  const goat = await fetch(`/data/goats/${slug}.json`).then(r => r.json());
-  const pageTemplate = await loadTemplate("/public/goats.html");
-  const cardTemplate = await loadTemplate("/public/components/pedigree-card.html");
+  try {
+    const goat = await fetch(`/data/goats/${slug}.json`).then(r => r.json());
+    const cardTemplate = await loadTemplate("/public/components/pedigree-card.html");
 
-  const html = pageTemplate
-    .replace(/{{\s*title\s*}}/g, goat.title)
-    .replace(/{{\s*hero_image\s*}}/g, goat.hero_image || "")
-    .replace(/{{\s*sire_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.sire)))
-    .replace(/{{\s*sire_sire_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.sire_sire)))
-    .replace(/{{\s*sire_dam_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.sire_dam)))
-    .replace(/{{\s*dam_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.dam), "dam"))
-    .replace(/{{\s*dam_sire_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.dam_sire)))
-    .replace(/{{\s*dam_dam_card\s*}}/g,
-      renderCard(cardTemplate, safeCard(goat.pedigree.dam_dam)))
-    .replace(/{{\s*gallery_images\s*}}/g,
-      (goat.gallery || [])
-        .map(src => `<img src="${src}">`)
-        .join(""))
-    .replace(/{{\s*notes\s*}}/g, goat.notes || "");
+    // Set title
+    document.getElementById('page-title').textContent = goat.title;
+    document.getElementById('goat-title').textContent = goat.title;
 
-document.getElementById("goat-page").innerHTML = html;
+    // Set hero image
+    if (goat.hero_image) {
+      const heroImg = document.getElementById('goat-hero-image');
+      heroImg.src = goat.hero_image;
+      heroImg.alt = goat.title;
+      heroImg.style.display = 'block';
+    }
+
+    // Populate pedigree cards
+    const sireCard = safeCard(goat.pedigree?.sire);
+    const damCard = safeCard(goat.pedigree?.dam);
+    
+    if (sireCard) {
+      document.getElementById('sire-card').innerHTML = renderCard(cardTemplate, sireCard, "primary");
+      document.getElementById('sire-sire-card').innerHTML = renderCard(cardTemplate, safeCard(goat.pedigree?.sire_sire));
+      document.getElementById('sire-dam-card').innerHTML = renderCard(cardTemplate, safeCard(goat.pedigree?.sire_dam));
+    }
+
+    if (damCard) {
+      document.getElementById('dam-card').innerHTML = renderCard(cardTemplate, damCard, "primary dam");
+      document.getElementById('dam-sire-card').innerHTML = renderCard(cardTemplate, safeCard(goat.pedigree?.dam_sire));
+      document.getElementById('dam-dam-card').innerHTML = renderCard(cardTemplate, safeCard(goat.pedigree?.dam_dam));
+    }
+
+    // Populate gallery
+    if (goat.gallery && goat.gallery.length > 0) {
+      document.getElementById('gallery-images').innerHTML = goat.gallery
+        .map(src => `<img src="${src}" alt="Gallery image">`)
+        .join("");
+    }
+
+    // Populate notes
+    if (goat.notes) {
+      document.getElementById('goat-notes').innerHTML = goat.notes;
+    } else {
+      document.getElementById('goat-notes').innerHTML = '<p>No notes available.</p>';
+    }
+
+  } catch (err) {
+    console.error('Error loading goat data:', err);
+    document.getElementById('goat-title').textContent = 'Error loading goat data';
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initGoatPage);
