@@ -70,8 +70,31 @@ function rateLimitPayment(req, res, next) {
   next();
 }
 
-// Contact form endpoint
-app.post('/api/contact', async (req, res) => {
+// Contact form endpoint with rate limiting
+const contactAttempts = new Map();
+const CONTACT_RATE_LIMIT_WINDOW = 300000; // 5 minutes
+const MAX_CONTACT_ATTEMPTS = 3; // Max 3 contact submissions per 5 minutes per IP
+
+function rateLimitContact(req, res, next) {
+  const ip = req.ip || req.connection.remoteAddress;
+  const now = Date.now();
+  
+  if (!contactAttempts.has(ip)) {
+    contactAttempts.set(ip, []);
+  }
+  
+  const attempts = contactAttempts.get(ip).filter(time => now - time < CONTACT_RATE_LIMIT_WINDOW);
+  
+  if (attempts.length >= MAX_CONTACT_ATTEMPTS) {
+    return res.status(429).json({ error: 'Too many contact form submissions. Please try again later.' });
+  }
+  
+  attempts.push(now);
+  contactAttempts.set(ip, attempts);
+  next();
+}
+
+app.post('/api/contact', rateLimitContact, async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
@@ -79,18 +102,29 @@ app.post('/api/contact', async (req, res) => {
       return res.status(400).json({ error: 'All fields are required' });
     }
 
+    // Input length validation
+    if (name.length > 100) {
+      return res.status(400).json({ error: 'Name must be 100 characters or less' });
+    }
+    if (subject.length > 200) {
+      return res.status(400).json({ error: 'Subject must be 200 characters or less' });
+    }
+    if (message.length > 2000) {
+      return res.status(400).json({ error: 'Message must be 2000 characters or less' });
+    }
+
     // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({ error: 'Invalid email address' });
     }
 
     // Log the contact form submission (in production, send email via service like SendGrid)
     console.log('Contact form submission:', {
-      name,
-      email,
-      subject,
-      message,
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
       timestamp: new Date().toISOString()
     });
 

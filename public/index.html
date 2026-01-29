@@ -153,7 +153,8 @@
       <h2 class="newsletter-title">Join the Herd</h2>
       <p class="newsletter-text">Subscribe for exclusive designs, goat stories, and special offers!</p>
       <form class="newsletter-form" id="newsletter-form">
-        <input type="email" placeholder="Enter your email" required class="newsletter-input">
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input type="email" id="newsletter-email" placeholder="Enter your email" required class="newsletter-input" maxlength="254">
         <button type="submit" class="newsletter-btn">Subscribe</button>
       </form>
       <p class="newsletter-privacy">We respect your privacy. Unsubscribe anytime.</p>
@@ -264,8 +265,12 @@
         e.preventDefault();
         const email = form.querySelector('input[type="email"]').value;
         // In production, send to email service
-        alert('Thanks for subscribing! Check your email for a welcome message.');
-        form.reset();
+        const messageDiv = document.createElement('p');
+        messageDiv.style.cssText = 'margin-top: 1rem; padding: 1rem; background: #d4edda; color: #155724; border-radius: 8px;';
+        messageDiv.textContent = 'Thanks for subscribing! Check your email for a welcome message.';
+        form.appendChild(messageDiv);
+        form.querySelector('button').disabled = true;
+        setTimeout(() => form.reset(), 2000);
       });
     }
   });

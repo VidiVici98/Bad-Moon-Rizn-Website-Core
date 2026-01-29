@@ -523,6 +523,19 @@
   font-size: 0.875rem;
 }
 
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ===== Trust Section ===== */
 .trust-section {
   padding: 4rem 2rem;
