@@ -6,6 +6,7 @@
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org)
 
 ## Overview
+
 Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-themed apparel (shirts, hoodies) with a fun, playful design and WordPress integration capability.
 
 ## 📚 Documentation
@@ -21,13 +22,13 @@ Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-theme
 ## Features
 
 ### Core Functionality
+
 - **Product Customization**
   - Multiple product types (shirts, hoodies)
   - Color selection with live preview
   - Size selection with inventory tracking
   - Design overlay selection
   - Front/back design placement
-  
 - **Interactive UI**
   - Real-time color overlays with alpha mask support
   - Dynamic pricing display
@@ -48,6 +49,7 @@ Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-theme
   - Easy content management without coding
 
 ### Pages
+
 1. **Homepage (index.html)** - Hero section, featured products, newsletter signup
 2. **Product Page (product.html)** - Main shopping interface with customization
 3. **Cart (cart.html)** - Review and manage cart items
@@ -70,6 +72,7 @@ chmod +x install.sh
 ```
 
 The installer will:
+
 - ✅ Check system requirements (Node.js, npm)
 - ✅ Install dependencies automatically
 - ✅ Configure environment variables interactively
@@ -83,17 +86,21 @@ The installer will:
 If you prefer to install manually:
 
 ### 1. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 2. Configure Environment
+
 Copy `.env.example` to `.env` and update with your Square credentials:
+
 ```bash
 cp .env.example .env
 ```
 
 Edit `.env`:
+
 ```
 SQUARE_ACCESS_TOKEN=your_square_sandbox_token
 SQUARE_LOCATION_ID=your_square_location_id
@@ -101,6 +108,7 @@ PORT=3030
 ```
 
 ### 3. Start the Server
+
 ```bash
 npm start
 # or for development with auto-reload
@@ -108,6 +116,7 @@ npm run dev
 ```
 
 ### 4. Access the Site
+
 Open `http://localhost:3030` in your browser
 
 ## Customization
@@ -123,6 +132,7 @@ chmod +x customize-theme.sh
 ```
 
 Choose from preset themes:
+
 - **Ocean** - Blue/Cyan theme
 - **Forest** - Green nature theme
 - **Sunset** - Orange/Pink warm theme
@@ -134,10 +144,10 @@ Or edit CSS variables directly in `assets/css/styles.css`:
 ```css
 :root {
   /* Primary Colors */
-  --primary-color: #3b82f6;      /* Main brand color */
-  --secondary-color: #10b981;    /* Accent color */
-  --accent-purple: #8b5cf6;      /* Highlight color */
-  
+  --primary-color: #3b82f6; /* Main brand color */
+  --secondary-color: #10b981; /* Accent color */
+  --accent-purple: #8b5cf6; /* Highlight color */
+
   /* Customize any variable to match your brand */
 }
 ```
@@ -150,30 +160,33 @@ Change once, updates everywhere automatically.
 Two ways to configure Square payments:
 
 **Option 1: Using the installer**
+
 ```bash
 ./install.sh
 # Follow prompts to enter Square credentials
 ```
 
 **Option 2: Using the payment module directly**
+
 ```javascript
 // In your checkout page
 const paymentHandler = await setupSquarePayment({
   applicationId: 'YOUR_APP_ID',
   locationId: 'YOUR_LOCATION_ID',
   environment: 'sandbox', // or 'production'
-  onPaymentSuccess: (result) => {
+  onPaymentSuccess: result => {
     // Handle successful payment
   },
-  onPaymentError: (error) => {
+  onPaymentError: error => {
     // Handle payment error
-  }
+  },
 });
 ```
 
 See `assets/js/square-payment.js` for full documentation.
 
 ## Project Structure
+
 ```
 Bad-Moon-Rizn-Website-Core/
 ├── index.html              # Homepage
@@ -207,6 +220,7 @@ Bad-Moon-Rizn-Website-Core/
 Navigate to `/data` folder and edit JSON files:
 
 #### Colors (`colors.json`)
+
 ```json
 {
   "colors": [
@@ -220,11 +234,13 @@ Navigate to `/data` folder and edit JSON files:
 ```
 
 Attributes:
+
 - **data-name**: Unique identifier (no spaces, use hyphens)
 - **data-color**: Hex color code
 - **title**: Display name (can include spaces)
 
 #### Designs (`designs.json`)
+
 ```json
 {
   "designs": [
@@ -239,6 +255,7 @@ Attributes:
 ```
 
 Attributes:
+
 - **data-name**: Unique identifier
 - **image**: Filename in `/assets/images/`
 - **title**: Display name
@@ -249,6 +266,7 @@ Attributes:
 The catalog system is fully data-driven for easy updates. For detailed instructions, see [docs/ADDING_NEW_DESIGNS.md](docs/ADDING_NEW_DESIGNS.md)
 
 **Quick steps:**
+
 1. **Add design image** to `public/assets/images/` (preferably .webp with transparent background)
 2. **Update catalog-inventory.json** with new design entry including inventory levels
 3. **Update designs.json** with new entry (optional, for related products)
@@ -262,13 +280,16 @@ The catalog automatically generates multiple product cards per design, showing a
 For dynamic content management via WordPress, see [WORDPRESS_INTEGRATION.md](WORDPRESS_INTEGRATION.md)
 
 Quick setup:
+
 1. Enable WordPress mode in `assets/js/home.js` and `assets/js/product.js`:
+
 ```javascript
 const CONFIG = {
   useWordPress: true,
-  wordPressURL: 'https://your-site.com/wp-json/bmr/v1'
+  wordPressURL: 'https://your-site.com/wp-json/bmr/v1',
 };
 ```
+
 2. Follow WordPress setup instructions in integration guide
 
 ## Development
@@ -285,6 +306,7 @@ The codebase is modular and designed for easy extension:
 ### Inventory Management
 
 Current implementation uses in-memory inventory (resets on page reload). For production:
+
 - Sync with WordPress/WooCommerce (see integration guide)
 - Implement server-side inventory API
 - Add database for persistent storage
@@ -292,13 +314,17 @@ Current implementation uses in-memory inventory (resets on page reload). For pro
 ## Deployment
 
 ### Static Hosting (Frontend Only)
+
 Deploy to Netlify, Vercel, or GitHub Pages:
+
 ```bash
 # Build files are already static, just deploy the repository
 ```
 
 ### Full Stack (with Payment Processing)
+
 Deploy to Heroku, DigitalOcean, or AWS:
+
 ```bash
 # Set environment variables
 # Deploy with Node.js server
@@ -306,12 +332,14 @@ npm start
 ```
 
 ## Browser Support
+
 - Chrome/Edge (latest)
 - Firefox (latest)
 - Safari (latest)
 - Mobile browsers (iOS Safari, Chrome Mobile)
 
 ## Dependencies
+
 - **express**: Web server
 - **cors**: Cross-origin resource sharing
 - **dotenv**: Environment configuration
@@ -323,6 +351,7 @@ npm start
 See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the complete roadmap and priorities.
 
 **Immediate priorities:**
+
 - [ ] Fix hoodie component color glitch
 - [ ] Clean up console statements for production
 - [ ] Add unit test suite
@@ -330,6 +359,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the complete roadmap and priori
 - [ ] Enhanced Square payment handling
 
 **Completed:**
+
 - [x] Related products recommendations
 - [x] Dynamic catalog cards with color variety
 - [x] Data-driven design/color system
@@ -341,6 +371,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the complete roadmap and priori
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 **Quick Start for Contributors:**
+
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
@@ -352,4 +383,5 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 © 2025 Bad Moon Rizn. All rights reserved.
 
 ## Support
+
 For questions or issues, please open an issue on GitHub.

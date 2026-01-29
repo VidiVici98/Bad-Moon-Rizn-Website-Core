@@ -31,27 +31,32 @@ Thank you for your interest in contributing to Bad Moon Rizn! This document prov
 ### Setup Development Environment
 
 1. **Fork the repository**
+
    ```bash
    # Click the "Fork" button on GitHub
    ```
 
 2. **Clone your fork**
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/Bad-Moon-Rizn-Website-Core.git
    cd Bad-Moon-Rizn-Website-Core
    ```
 
 3. **Add upstream remote**
+
    ```bash
    git remote add upstream https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core.git
    ```
 
 4. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 5. **Create .env file**
+
    ```bash
    cp .env.example .env
    # Edit .env with your Square credentials for testing
@@ -104,6 +109,7 @@ footer (optional)
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -113,6 +119,7 @@ footer (optional)
 - `chore`: Maintenance tasks
 
 **Examples:**
+
 ```
 feat(catalog): add dynamic color rotation for product cards
 fix(cart): resolve quantity increment bug
@@ -172,6 +179,7 @@ npm test
 ```
 
 This validates:
+
 - colors.json structure
 - designs.json structure
 - inventory.json structure
@@ -209,6 +217,7 @@ Before submitting a PR, test:
 ### Adding Tests
 
 When adding new features:
+
 1. Update `scripts/validate-data.js` if adding new data files
 2. Document test cases in your PR description
 3. Include screenshots for UI changes
@@ -227,6 +236,7 @@ When adding new features:
 ### Pull Request Process
 
 1. **Update your branch**
+
    ```bash
    git checkout develop
    git pull upstream develop
@@ -235,6 +245,7 @@ When adding new features:
    ```
 
 2. **Push to your fork**
+
    ```bash
    git push origin your-branch
    ```
@@ -281,6 +292,7 @@ Use the [Feature Request template](.github/ISSUE_TEMPLATE/feature_request.md) an
 See [docs/ADDING_NEW_DESIGNS.md](docs/ADDING_NEW_DESIGNS.md) for detailed instructions.
 
 Quick steps:
+
 1. Add image to `public/assets/images/`
 2. Update `data/catalog-inventory.json`
 3. Update `data/designs.json`
@@ -309,6 +321,7 @@ Quick steps:
 ## Recognition
 
 Contributors will be:
+
 - Listed in the project's contributors page
 - Credited in release notes
 - Recognized for significant contributions

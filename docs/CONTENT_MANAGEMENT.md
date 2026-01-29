@@ -19,11 +19,13 @@ Simply add a new color object to the array:
 ```
 
 **Fields:**
+
 - `data-name`: Internal identifier (lowercase, no spaces)
 - `data-color`: Hex color code (e.g., #ff0000 for red)
 - `title`: Display name shown to customers
 
 **Example - Adding Purple:**
+
 ```json
 {
   "colors": [
@@ -55,6 +57,7 @@ Add a new design with its image and related products:
 ```
 
 **Fields:**
+
 - `data-name`: Internal identifier (lowercase, dashes instead of spaces)
 - `image`: Filename of the design image (must be in `assets/images/`)
 - `title`: Display name
@@ -62,6 +65,7 @@ Add a new design with its image and related products:
 - `related`: Array of related design data-names (for recommendations)
 
 **Steps:**
+
 1. Save your design image as a .webp or .png file
 2. Upload it to `assets/images/` folder
 3. Add the JSON entry
@@ -121,6 +125,7 @@ When a size shows 0, it automatically displays as "Out of Stock" on the website.
 ## Supplier Inventory Sync
 
 ### Option 1: Manual Update (Easy)
+
 1. Receive inventory update from supplier
 2. Open `data/inventory.json`
 3. Update the numbers
@@ -128,7 +133,9 @@ When a size shows 0, it automatically displays as "Out of Stock" on the website.
 5. Changes appear immediately!
 
 ### Option 2: CSV Import (Advanced)
+
 Create a CSV file with:
+
 ```
 product,color,size,quantity
 shirt,white,S,10
@@ -137,12 +144,15 @@ shirt,black,L,8
 ```
 
 Use the import tool:
+
 ```bash
 npm run import-inventory inventory.csv
 ```
 
 ### Option 3: WordPress Integration
+
 Enable WordPress mode and manage inventory through WooCommerce:
+
 1. Products sync automatically
 2. Update stock in WooCommerce admin
 3. Website reflects changes in real-time
@@ -150,6 +160,7 @@ Enable WordPress mode and manage inventory through WooCommerce:
 ## Adding Product Images
 
 ### For Designs:
+
 1. **Create your design** (transparent PNG recommended)
 2. **Optimize for web:**
    - Use WebP format for smaller file size
@@ -160,6 +171,7 @@ Enable WordPress mode and manage inventory through WooCommerce:
 5. **Reference in data/designs.json**
 
 ### For Product Templates:
+
 1. **Product mockup images** go in `assets/images/`
 2. **Naming convention:**
    - `shirt-test-front.webp` (front view)
@@ -170,24 +182,28 @@ Enable WordPress mode and manage inventory through WooCommerce:
 ## Quick Reference Commands
 
 ### Test your changes locally:
+
 ```bash
 npm start
 # Visit http://localhost:3030
 ```
 
 ### Validate JSON files:
+
 ```bash
 npm run validate-data
 ```
 
 ### Add multiple colors at once:
+
 Edit `data/colors.json` and add all colors in one go:
+
 ```json
 {
   "colors": [
-    {"data-name": "red", "data-color": "#ef4444", "title": "Red"},
-    {"data-name": "orange", "data-color": "#f97316", "title": "Orange"},
-    {"data-name": "yellow", "data-color": "#eab308", "title": "Yellow"}
+    { "data-name": "red", "data-color": "#ef4444", "title": "Red" },
+    { "data-name": "orange", "data-color": "#f97316", "title": "Orange" },
+    { "data-name": "yellow", "data-color": "#eab308", "title": "Yellow" }
   ]
 }
 ```
@@ -195,9 +211,11 @@ Edit `data/colors.json` and add all colors in one go:
 ## Common Tasks
 
 ### Task: Add a new design from supplier
+
 1. Save design image to `assets/images/new-design.webp`
 2. Open `data/designs.json`
 3. Add:
+
 ```json
 {
   "data-name": "new-design",
@@ -206,22 +224,28 @@ Edit `data/colors.json` and add all colors in one go:
   "related": []
 }
 ```
+
 4. Done! Appears on site immediately.
 
 ### Task: Update inventory after receiving shipment
+
 1. Open `data/inventory.json`
 2. Update quantities:
+
 ```json
 "white": { "S": 25, "M": 30, "L": 20, "XL": 15 }
 ```
+
 3. Save. Stock levels update instantly.
 
 ### Task: Add new color option
+
 1. Open `data/colors.json`
 2. Add color entry
 3. No other changes needed - it appears automatically!
 
 ### Task: Discontinue a design
+
 1. Open `data/designs.json`
 2. Remove the design entry
 3. Or set inventory to 0 to show "out of stock"
@@ -231,16 +255,18 @@ Edit `data/colors.json` and add all colors in one go:
 For large inventory changes, use the bulk update script:
 
 Create `inventory-update.json`:
+
 ```json
 {
   "updates": [
-    {"product": "shirt", "color": "white", "size": "M", "quantity": 50},
-    {"product": "shirt", "color": "black", "size": "L", "quantity": 30}
+    { "product": "shirt", "color": "white", "size": "M", "quantity": 50 },
+    { "product": "shirt", "color": "black", "size": "L", "quantity": 30 }
   ]
 }
 ```
 
 Run:
+
 ```bash
 npm run bulk-update inventory-update.json
 ```
@@ -252,21 +278,24 @@ npm run bulk-update inventory-update.json
 ✅ **Use the validator** to check JSON syntax  
 ✅ **Keep image files small** (< 500KB each)  
 ✅ **Use consistent naming** (lowercase, dashes)  
-✅ **Update related products** for better recommendations  
+✅ **Update related products** for better recommendations
 
 ## Troubleshooting
 
 **Color not appearing?**
+
 - Check JSON syntax (commas, quotes)
 - Ensure hex code starts with #
 - Run `npm run validate-data`
 
 **Design not showing?**
+
 - Verify image file exists in `assets/images/`
 - Check filename matches exactly (case-sensitive)
 - Image format should be webp or png
 
 **Inventory not updating?**
+
 - Clear browser cache
 - Check JSON format
 - Verify product/color names match exactly
@@ -274,6 +303,7 @@ npm run bulk-update inventory-update.json
 ## Support
 
 For questions or issues:
+
 1. Check `QUICK_START.md`
 2. Review `API_DOCUMENTATION.md`
 3. Test with `npm run validate-data`

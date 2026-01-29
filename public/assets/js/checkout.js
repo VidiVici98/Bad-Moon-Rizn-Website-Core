@@ -13,30 +13,37 @@ const paymentErrors = document.getElementById('payment-errors');
 const payButton = document.getElementById('pay-button');
 
 // helper to format
-function formatPrice(n) { return `$${n.toFixed(2)}`; }
+function formatPrice(n) {
+  return `$${n.toFixed(2)}`;
+}
 
 // --- NEW: Flat-rate shipping logic ---
 function calculateFlatRateShipping(cartItems) {
   if (!cartItems || cartItems.length === 0) return 0;
-  const hasHoodie = cartItems.some(item =>
-    (item.type && item.type.toLowerCase().includes('hoodie')) ||
-    (item.name && item.name.toLowerCase().includes('hoodie'))
+  const hasHoodie = cartItems.some(
+    item =>
+      (item.type && item.type.toLowerCase().includes('hoodie')) ||
+      (item.name && item.name.toLowerCase().includes('hoodie'))
   );
-  return hasHoodie ? 8.00 : 5.00;
+  return hasHoodie ? 8.0 : 5.0;
 }
 
 // design filename -> friendly name mapping (extend as needed)
 const designNameMap = {
   'overlay-test.webp': "It's A Togg Thing",
-  'overlay-test-2.webp': "Haunted By Goats",
-  'overlay-test-3.webp': "Son Of A Buck Doe-Nut"
+  'overlay-test-2.webp': 'Haunted By Goats',
+  'overlay-test-3.webp': 'Son Of A Buck Doe-Nut',
 };
 
 // Load cart from localStorage and render
 function loadCart() {
   const raw = localStorage.getItem('cart');
   let cart = [];
-  try { cart = raw ? JSON.parse(raw) : []; } catch (e) { cart = []; }
+  try {
+    cart = raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    cart = [];
+  }
   return cart;
 }
 
@@ -45,7 +52,8 @@ function renderCart() {
   cartItemsEl.innerHTML = '';
 
   if (!cart || cart.length === 0) {
-    cartItemsEl.innerHTML = `<p class="empty-cart">Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>`;
+    cartItemsEl.innerHTML =
+      '<p class="empty-cart">Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>';
     subtotalEl.textContent = formatPrice(0);
     shippingEl.textContent = formatPrice(0);
     totalEl.textContent = formatPrice(0);
@@ -62,14 +70,24 @@ function renderCart() {
     const div = document.createElement('div');
     div.className = 'cart-item';
 
-    const baseImage = item.image || `/assets/images/${item.type || 'shirt'}-test-${item.side || 'front'}.webp`;
+    const baseImage =
+      item.image || `/assets/images/${item.type || 'shirt'}-test-${item.side || 'front'}.webp`;
     const designFile = item.design || '';
-    const designLabel = designNameMap[designFile] || (designFile ? designFile.replace(/\.[^/.]+$/, '') : 'Design');
+    const designLabel =
+      designNameMap[designFile] || (designFile ? designFile.replace(/\.[^/.]+$/, '') : 'Design');
 
-    const colorHex = (function(name){
+    const colorHex = (function (name) {
       const cmap = {
-        white: '#ffffff', black:'#111111', grey:'#505050', charcoal:'#252525', lightGrey:'#757575',
-        blue:'#3c83f6', lightBlue:'#8cb7f2', garnet:'#7D2935', green:'#205C40', odGreen:'#4B5320'
+        white: '#ffffff',
+        black: '#111111',
+        grey: '#505050',
+        charcoal: '#252525',
+        lightGrey: '#757575',
+        blue: '#3c83f6',
+        lightBlue: '#8cb7f2',
+        garnet: '#7D2935',
+        green: '#205C40',
+        odGreen: '#4B5320',
       };
       return cmap[name] || '#ffffff';
     })(item.color);
@@ -86,8 +104,8 @@ function renderCart() {
           -webkit-mask-position:center; mask-position:center;">
         </div>
         ${designFile ? `<img class="preview-design" src="/assets/images/${designFile}" alt="${designLabel}">` : ''}
-        ${item.type === 'hoodie' && (item.side === 'back' || item.side === 'backward') ? `<img class="preview-hood" src="/assets/images/hoodie-test-back-hood.webp" alt="hood overlay">` : ''}
-        ${item.type === 'hoodie' && (item.side === 'front') ? `<img class="preview-strings" src="/assets/images/hoodie-test-strings.webp" alt="strings overlay">` : ''}
+        ${item.type === 'hoodie' && (item.side === 'back' || item.side === 'backward') ? '<img class="preview-hood" src="/assets/images/hoodie-test-back-hood.webp" alt="hood overlay">' : ''}
+        ${item.type === 'hoodie' && item.side === 'front' ? '<img class="preview-strings" src="/assets/images/hoodie-test-strings.webp" alt="strings overlay">' : ''}
       </div>
 
       <div class="cart-item-info">
@@ -127,19 +145,29 @@ function attachCartButtons() {
   document.querySelectorAll('.increase').forEach(btn => {
     btn.onclick = () => {
       const i = +btn.dataset.index;
-      if (cart[i]) { cart[i].quantity = (cart[i].quantity || 1) + 1; saveCart(cart); renderCart(); }
+      if (cart[i]) {
+        cart[i].quantity = (cart[i].quantity || 1) + 1;
+        saveCart(cart);
+        renderCart();
+      }
     };
   });
   document.querySelectorAll('.decrease').forEach(btn => {
     btn.onclick = () => {
       const i = +btn.dataset.index;
-      if (cart[i] && (cart[i].quantity || 1) > 1) { cart[i].quantity--; saveCart(cart); renderCart(); }
+      if (cart[i] && (cart[i].quantity || 1) > 1) {
+        cart[i].quantity--;
+        saveCart(cart);
+        renderCart();
+      }
     };
   });
   document.querySelectorAll('.remove').forEach(btn => {
     btn.onclick = () => {
       const i = +btn.dataset.index;
-      cart.splice(i,1); saveCart(cart); renderCart();
+      cart.splice(i, 1);
+      saveCart(cart);
+      renderCart();
     };
   });
 }
@@ -148,7 +176,12 @@ function saveCart(cart) {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
-function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function escapeHtml(s) {
+  return String(s || '').replace(
+    /[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
+}
 
 // --- Square Payments Initialization ---
 
@@ -174,14 +207,17 @@ async function initializeSquare() {
   }
 }
 
-checkoutForm.addEventListener('submit', async (evt) => {
+checkoutForm.addEventListener('submit', async evt => {
   evt.preventDefault();
   paymentErrors.textContent = '';
 
   const cart = loadCart();
-  if (!cart || cart.length === 0) { paymentErrors.textContent = 'Your cart is empty.'; return; }
+  if (!cart || cart.length === 0) {
+    paymentErrors.textContent = 'Your cart is empty.';
+    return;
+  }
 
-  let subtotal = cart.reduce((s,it) => s + ((parseFloat(it.price)||0) * (it.quantity||1)), 0);
+  const subtotal = cart.reduce((s, it) => s + (parseFloat(it.price) || 0) * (it.quantity || 1), 0);
   const shippingCost = calculateFlatRateShipping(cart);
   const total = subtotal + shippingCost;
   const amountCents = Math.round(total * 100);
@@ -197,7 +233,9 @@ checkoutForm.addEventListener('submit', async (evt) => {
   try {
     const result = await card.tokenize();
     if (result.status !== 'OK') {
-      const messages = result.errors ? result.errors.map(e => e.message).join(', ') : 'Tokenization failed';
+      const messages = result.errors
+        ? result.errors.map(e => e.message).join(', ')
+        : 'Tokenization failed';
       paymentErrors.textContent = messages;
       payButton.disabled = false;
       payButton.textContent = 'Pay';
@@ -207,13 +245,13 @@ checkoutForm.addEventListener('submit', async (evt) => {
     const body = {
       sourceId: result.token,
       amountCents,
-      order: { cart, subtotal, shipping: shippingCost, total }
+      order: { cart, subtotal, shipping: shippingCost, total },
     };
 
     const resp = await fetch('process-payment', {
       method: 'POST',
-      headers: { 'Content-Type':'application/json' },
-      body: JSON.stringify(body)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
     });
 
     const data = await resp.json();
@@ -225,10 +263,11 @@ checkoutForm.addEventListener('submit', async (evt) => {
       return;
     }
 
-    alert('Payment successful (sandbox). Order id: ' + (data.payment ? data.payment.id : 'unknown'));
+    alert(
+      'Payment successful (sandbox). Order id: ' + (data.payment ? data.payment.id : 'unknown')
+    );
     localStorage.removeItem('cart');
     renderCart();
-
   } catch (err) {
     console.error(err);
     paymentErrors.textContent = 'Payment error — check console.';

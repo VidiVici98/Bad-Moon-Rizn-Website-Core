@@ -5,6 +5,7 @@ This guide explains how to add new designs to the Bad Moon Rizn website. The cat
 ## Overview
 
 The website uses three main data files to manage the product catalog:
+
 - `data/designs.json` - Design information and related products
 - `data/catalog-inventory.json` - Main catalog data with inventory levels
 - `data/colors.json` - Available color options
@@ -35,6 +36,7 @@ Add your design to the `designs` array in `data/catalog-inventory.json`:
 ```
 
 **Fields explanation:**
+
 - `id`: Unique identifier (use lowercase with hyphens, no spaces)
 - `name`: Display name shown to customers
 - `artwork`: Path to your design image (relative to the site root)
@@ -64,6 +66,7 @@ npm run validate-data
 ```
 
 You should see:
+
 ```
 ✓ catalog-inventory.json is valid (X designs)
 ✓ designs.json is valid (X designs)
@@ -73,6 +76,7 @@ You should see:
 ### Step 5: Test Your Changes
 
 1. Start the development server:
+
    ```bash
    npm start
    ```
@@ -88,6 +92,7 @@ The catalog automatically generates product cards based on your data:
 ### How Many Cards Are Generated?
 
 For each design:
+
 - If both shirt and hoodie inventory > 0: **2 cards** (one shirt, one hoodie)
 - If only one type available: **1 card** (available type only)
 - If both types out of stock: **0 cards** (design is hidden)
@@ -95,11 +100,13 @@ For each design:
 ### Color Selection
 
 The catalog uses a systematic color rotation to ensure variety:
+
 - Pre-selected diverse colors: black, white, grey, charcoal, blue, lightBlue, garnet, green
 - Colors rotate across designs for visual variety
 - Each design shows different colors on the catalog page
 
 **Example:** If you have 6 designs:
+
 - Design 1: shirt (black), hoodie (white)
 - Design 2: shirt (grey), hoodie (charcoal)
 - Design 3: shirt (blue), hoodie (lightBlue)
@@ -161,6 +168,7 @@ To add new color options to the product page:
 ### My design doesn't appear in the catalog
 
 **Check:**
+
 1. Is the inventory > 0 for at least one product type?
 2. Is the artwork path correct in catalog-inventory.json?
 3. Does the image file exist in `public/assets/images/`?
@@ -170,6 +178,7 @@ To add new color options to the product page:
 ### The image doesn't load
 
 **Check:**
+
 1. Image path in JSON should be relative to site root: `assets/images/filename.webp`
 2. Image file is in the correct directory: `public/assets/images/`
 3. File name matches exactly (case-sensitive)
@@ -178,6 +187,7 @@ To add new color options to the product page:
 ### JSON validation fails
 
 **Common issues:**
+
 1. Missing comma between array items
 2. Trailing comma after last item (not allowed in JSON)
 3. Unescaped quotes in strings
@@ -207,9 +217,16 @@ If you want to change which colors are used in rotation, edit the `selectedColor
 
 ```javascript
 const selectedColors = [
-  'black', 'white', 'grey', 'charcoal', 
-  'blue', 'lightBlue', 'garnet', 'green',
-  'navy', 'olive'  // Add more colors here
+  'black',
+  'white',
+  'grey',
+  'charcoal',
+  'blue',
+  'lightBlue',
+  'garnet',
+  'green',
+  'navy',
+  'olive', // Add more colors here
 ].filter(c => colors.includes(c));
 ```
 
@@ -218,6 +235,7 @@ const selectedColors = [
 ## Summary
 
 The catalog system is designed to be:
+
 - ✅ **Easy to update** - Just edit JSON files
 - ✅ **Future-proof** - Add unlimited designs without code changes
 - ✅ **Automatic** - Display logic handles variants and colors

@@ -5,11 +5,13 @@ This package contains all the favicon files and configuration needed for complet
 ## 📁 Files Included
 
 ### Standard Favicons
+
 - `favicon.ico` - Traditional favicon (16x16, 32x32, 48x48)
 - `favicon-16x16.png` - Small favicon for browsers
 - `favicon-32x32.png` - Standard favicon for browsers
 
 ### Apple Touch Icons
+
 - `apple-touch-icon-180x180.png` - iPhone 6 Plus, iPhone 6s Plus, iPhone 7 Plus, iPhone 8 Plus, iPhone X, iPhone XS, iPhone XS Max, iPhone 11 Pro Max
 - `apple-touch-icon-152x152.png` - iPad, iPad mini
 - `apple-touch-icon-120x120.png` - iPhone 6, iPhone 6s, iPhone 7, iPhone 8, iPhone SE
@@ -17,19 +19,20 @@ This package contains all the favicon files and configuration needed for complet
 - `apple-touch-icon-60x60.png` - iPhone (iOS 7+)
 
 ### Android & PWA Icons
+
 - `android-chrome-192x192.png` - Android homescreen icon
 - `android-chrome-512x512.png` - Android splash screen icon
 - `site.webmanifest` - PWA manifest file
 
 ### Microsoft Tiles
+
 - `mstile-150x150.png` - Windows 8+ tiles
 - `browserconfig.xml` - Microsoft browser configuration
 
 ### Additional Files
+
 - `favicon-meta-tags.html` - Complete HTML meta tags
 - `README.md` - This file
-
-
 
 ## 🚀 Installation
 
@@ -47,13 +50,17 @@ This package contains all the favicon files and configuration needed for complet
 ## 🔧 Advanced Configuration
 
 ### PWA (Progressive Web App)
+
 Your `site.webmanifest` file enables PWA features:
+
 - Add to homescreen functionality
 - Splash screen customization
 - App-like experience on mobile
 
 ### Microsoft Integration
+
 The `browserconfig.xml` file configures:
+
 - Windows 8+ tile colors
 - Tile icon selection
 - Browser-specific settings

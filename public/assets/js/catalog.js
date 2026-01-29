@@ -1,21 +1,27 @@
-document.addEventListener("DOMContentLoaded", async () => {
-  const grid = document.querySelector(".products-grid");
-  const countEl = document.querySelector(".catalog-count");
+document.addEventListener('DOMContentLoaded', async () => {
+  const grid = document.querySelector('.products-grid');
+  const countEl = document.querySelector('.catalog-count');
 
   try {
-    const res = await fetch("/data/catalog-inventory.json");
+    const res = await fetch('/data/catalog-inventory.json');
     if (!res.ok) throw new Error('Failed to load catalog data');
-    
+
     const inventory = await res.json();
     const { designs, apparel, colors } = inventory;
 
-    grid.innerHTML = "";
+    grid.innerHTML = '';
 
     // Create a systematic color selection for variety
     // Select a diverse set of colors for the catalog display
     const selectedColors = [
-      'black', 'white', 'grey', 'charcoal', 
-      'blue', 'lightBlue', 'garnet', 'green'
+      'black',
+      'white',
+      'grey',
+      'charcoal',
+      'blue',
+      'lightBlue',
+      'garnet',
+      'green',
     ].filter(c => colors.includes(c));
 
     // Fallback to all available colors if none of the selected colors exist
@@ -33,7 +39,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       // For each design, create up to 2 cards based on what's available
       const cardsPerDesign = Math.min(2, availableApparel.length);
-      
+
       for (let i = 0; i < cardsPerDesign; i++) {
         // Alternate between shirt and hoodie
         let type;
@@ -53,11 +59,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     rendered.forEach(({ design, type, color }) => {
-      const card = document.createElement("div");
-      card.className = "product-card";
+      const card = document.createElement('div');
+      card.className = 'product-card';
 
       // Format color name for display (handle camelCase)
-      const colorDisplay = color.replace(/([A-Z])/g, ' $1').trim()
+      const colorDisplay = color
+        .replace(/([A-Z])/g, ' $1')
+        .trim()
         .split(' ')
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
@@ -98,13 +106,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     countEl.textContent = `Showing ${rendered.length} products`;
-    
+
     // Attach event listeners after catalog is rendered
     attachCatalogEventListeners();
-    
   } catch (error) {
     console.error('Error loading catalog:', error);
-    grid.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">Unable to load catalog. Please try again later.</p>';
+    grid.innerHTML =
+      '<p style="text-align: center; padding: 2rem; color: #666;">Unable to load catalog. Please try again later.</p>';
     countEl.textContent = 'Error loading products';
   }
 });
@@ -113,11 +121,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 function attachCatalogEventListeners() {
   // Update cart badge
   updateCartBadge();
-  
+
   // Add to cart buttons
   const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
   addToCartButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', e => {
       e.stopPropagation();
       // Add visual feedback
       btn.textContent = 'Added!';
@@ -129,17 +137,17 @@ function attachCatalogEventListeners() {
       updateCartBadge();
     });
   });
-  
+
   // Quick view buttons
   const quickViewButtons = document.querySelectorAll('.quick-view-btn');
   quickViewButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', e => {
       e.stopPropagation();
       // Navigate to product page
       window.location.href = 'product.html';
     });
   });
-  
+
   // Product cards click
   const productCards = document.querySelectorAll('.product-card');
   productCards.forEach(card => {

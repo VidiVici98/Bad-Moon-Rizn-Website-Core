@@ -22,21 +22,19 @@
     "arrow-spacing": "error",
     "object-curly-spacing": ["error", "always"],
     "array-bracket-spacing": ["error", "never"],
-    "space-before-function-paren": ["error", {
-      "anonymous": "always",
-      "named": "never",
-      "asyncArrow": "always"
-    }],
+    "space-before-function-paren": [
+      "error",
+      {
+        "anonymous": "always",
+        "named": "never",
+        "asyncArrow": "always"
+      }
+    ],
     "keyword-spacing": "error",
     "space-infix-ops": "error",
     "no-multiple-empty-lines": ["error", { "max": 1 }],
     "no-var": "error",
     "prefer-arrow-callback": "error"
   },
-  "ignorePatterns": [
-    "node_modules/",
-    "dist/",
-    "build/",
-    ".venv/"
-  ]
+  "ignorePatterns": ["node_modules/", "dist/", "build/", ".venv/"]
 }

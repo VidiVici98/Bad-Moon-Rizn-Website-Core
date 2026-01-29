@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', async () => {
           console.error('Toggle button or nav not found in loaded header.');
         }
       }
-
     } catch (err) {
       console.error(err);
     }

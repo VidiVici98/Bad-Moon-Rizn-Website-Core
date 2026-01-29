@@ -15,9 +15,9 @@ class SquarePaymentHandler {
       environment: config.environment || 'sandbox', // 'sandbox' or 'production'
       currency: config.currency || 'USD',
       country: config.country || 'US',
-      ...config
+      ...config,
     };
-    
+
     this.paymentForm = null;
     this.card = null;
     this.isInitialized = false;
@@ -28,21 +28,19 @@ class SquarePaymentHandler {
    */
   async initialize() {
     if (this.isInitialized) {
-      console.warn('Square Payment Handler already initialized');
       return;
     }
 
     try {
       // Wait for Square.js to load
+      // eslint-disable-next-line no-undef
       if (typeof Square === 'undefined') {
         throw new Error('Square.js not loaded. Include the Square SDK script.');
       }
 
       // Initialize payments
-      const payments = Square.payments(
-        this.config.applicationId,
-        this.config.locationId
-      );
+      // eslint-disable-next-line no-undef
+      const payments = Square.payments(this.config.applicationId, this.config.locationId);
 
       // Create card payment method
       this.card = await payments.card();
@@ -51,7 +49,6 @@ class SquarePaymentHandler {
       this.paymentForm = payments;
       this.isInitialized = true;
 
-      console.log('Square Payment Handler initialized successfully');
       return true;
     } catch (error) {
       console.error('Failed to initialize Square Payment Handler:', error);
@@ -104,7 +101,7 @@ class SquarePaymentHandler {
         sourceId: token,
         amountCents: amount,
         currency: this.config.currency,
-        ...options
+        ...options,
       }),
     });
 
@@ -159,7 +156,7 @@ class SquarePaymentHandler {
     return {
       initialized: this.isInitialized,
       environment: this.config.environment,
-      currency: this.config.currency
+      currency: this.config.currency,
     };
   }
 }
@@ -169,7 +166,7 @@ class SquarePaymentHandler {
  */
 class CartCalculator {
   constructor(config = {}) {
-    this.shippingRate = config.shippingRate || 5.00;
+    this.shippingRate = config.shippingRate || 5.0;
     this.taxRate = config.taxRate || 0; // Set your tax rate
     this.currency = config.currency || 'USD';
   }
@@ -180,7 +177,7 @@ class CartCalculator {
    */
   calculate(cartItems) {
     const subtotal = cartItems.reduce((sum, item) => {
-      return sum + (item.price * item.quantity);
+      return sum + item.price * item.quantity;
     }, 0);
 
     const tax = subtotal * this.taxRate;
@@ -193,7 +190,7 @@ class CartCalculator {
       shipping: this.formatMoney(shipping),
       total: this.formatMoney(total),
       totalCents: Math.round(total * 100),
-      itemCount: cartItems.reduce((sum, item) => sum + item.quantity, 0)
+      itemCount: cartItems.reduce((sum, item) => sum + item.quantity, 0),
     };
   }
 
@@ -204,7 +201,7 @@ class CartCalculator {
   formatMoney(amount) {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: this.currency
+      currency: this.currency,
     }).format(amount);
   }
 }
@@ -218,13 +215,17 @@ async function setupSquarePayment(options = {}) {
     applicationId: options.applicationId,
     locationId: options.locationId,
     environment: options.environment || 'sandbox',
-    onPaymentSuccess: options.onPaymentSuccess || ((result) => {
-      alert('Payment successful! Order ID: ' + result.payment.id);
-      window.location.href = '/order-confirmation.html';
-    }),
-    onPaymentError: options.onPaymentError || ((error) => {
-      alert('Payment failed: ' + error.message);
-    })
+    onPaymentSuccess:
+      options.onPaymentSuccess ||
+      (result => {
+        alert('Payment successful! Order ID: ' + result.payment.id);
+        window.location.href = '/order-confirmation.html';
+      }),
+    onPaymentError:
+      options.onPaymentError ||
+      (error => {
+        alert('Payment failed: ' + error.message);
+      }),
   };
 
   // Initialize payment handler
@@ -239,7 +240,7 @@ async function setupSquarePayment(options = {}) {
   // Setup form submit handler
   const form = document.getElementById('checkoutForm');
   if (form) {
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       paymentHandler.clearError();
 
@@ -264,7 +265,7 @@ async function setupSquarePayment(options = {}) {
         // Process payment
         const result = await paymentHandler.processPayment(totals.totalCents, {
           cart: cart,
-          totals: totals
+          totals: totals,
         });
 
         // Clear cart on success
@@ -293,7 +294,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     SquarePaymentHandler,
     CartCalculator,
-    setupSquarePayment
+    setupSquarePayment,
   };
 }
 

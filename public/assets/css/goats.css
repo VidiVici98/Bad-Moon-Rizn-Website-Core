@@ -18,12 +18,13 @@
 
 body {
   margin: 0;
-  background: radial-gradient(
-                    at top,
-                    hsl(150, 15%, 60%) 0%,
-                    hsl(100, 25%, 75%) 60%);
+  background: radial-gradient(at top, hsl(150, 15%, 60%) 0%, hsl(100, 25%, 75%) 60%);
   color: var(--text-main);
-  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
   line-height: 1.6;
 }
 
@@ -47,7 +48,7 @@ body {
 }
 
 .goat-header h1 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 3rem;
   letter-spacing: 0.02em;
   margin: 0;
@@ -68,8 +69,8 @@ body {
   padding: 1rem;
   border-radius: 14px;
   min-height: 150px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-  position:relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  position: relative;
 }
 
 .goat-hero img {
@@ -88,7 +89,7 @@ body {
 }
 
 .pedigree h2 {
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
   font-size: 2rem;
   margin-bottom: 2rem;
   border-bottom: 2px solid var(--border-soft);
@@ -105,11 +106,11 @@ body {
   background: var(--bg-card);
   border-radius: 14px;
   padding: 1.75rem;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
 .pedigree-parent > h3 {
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
   margin-top: 0;
   color: var(--accent-earth);
@@ -141,11 +142,7 @@ body {
 /* Primary parent emphasis */
 .card.primary {
   border: 2px solid var(--accent-earth);
-  background: linear-gradient(
-    to bottom,
-    #fffaf3,
-    #ffffff
-  );
+  background: linear-gradient(to bottom, #fffaf3, #ffffff);
 }
 
 /* Dam visual distinction */
@@ -158,11 +155,7 @@ body {
 ===================== */
 
 .card {
-  background: linear-gradient(
-    to bottom,
-    #faf9f7,
-    #ffffff
-  );
+  background: linear-gradient(to bottom, #faf9f7, #ffffff);
   border: 1px solid var(--border-soft);
   border-radius: 10px;
   padding: 0.75rem;
@@ -191,7 +184,7 @@ body {
 }
 
 .gallery h2 {
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
   font-size: 2rem;
   margin-bottom: 1.5rem;
 }
@@ -207,7 +200,7 @@ body {
   height: 200px;
   object-fit: cover;
   border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 /* =====================
@@ -223,7 +216,7 @@ body {
 }
 
 .notes h2 {
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
   margin-top: 0;
 }
 
@@ -278,11 +271,7 @@ body {
 }
 
 .badge.status.champion {
-  background: linear-gradient(
-    135deg,
-    #f6e7c1,
-    #e6c98b
-  );
+  background: linear-gradient(135deg, #f6e7c1, #e6c98b);
   color: #5a3d12;
 }
 /* =====================
@@ -295,23 +284,19 @@ body {
   gap: 1rem;
   margin-top: 1.5rem;
   flex-wrap: wrap;
-  position:absolute;
+  position: absolute;
   bottom: 0;
 }
 
 .award {
-  background: linear-gradient(
-    to bottom,
-    #fff8e6,
-    #f2e3be
-  );
+  background: linear-gradient(to bottom, #fff8e6, #f2e3be);
   border: 1px solid #e3cfa1;
   border-radius: 8px;
   padding: 0.5rem 0.75rem;
   font-size: 0.8rem;
   font-weight: 600;
   color: #6b4a1b;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 .goats-index-page {
   max-width: 1200px;
@@ -321,7 +306,7 @@ body {
 
 .goats-index-page h1 {
   text-align: center;
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
   font-size: 3rem;
   margin-bottom: 0.5rem;
 }
@@ -343,14 +328,16 @@ body {
   border-radius: 14px;
   padding: 1rem;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .breed-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
 .breed-card img {
