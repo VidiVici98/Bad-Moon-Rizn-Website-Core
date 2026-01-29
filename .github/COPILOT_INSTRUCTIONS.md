@@ -9,7 +9,7 @@ Bad Moon Rizn is a modern, interactive e-commerce website for selling goat-theme
 ### Technology Stack
 
 - **Backend**: Node.js with Express.js
-- **Frontend**: Vanilla JavaScript (ES2021+), HTML5, CSS3
+- **Frontend**: Vanilla JavaScript (modern ES6+), HTML5, CSS3
 - **Payment Processing**: Square SDK
 - **Package Manager**: npm
 - **Development Tools**: ESLint, Prettier, nodemon
@@ -79,7 +79,7 @@ npm test  # or npm run validate-data
   - Variables/functions: `camelCase`
   - Constants: `UPPER_CASE` or `camelCase` for objects
   - Classes: `PascalCase`
-- **Console statements**: Remove `console.log` before committing (use `console.error` for actual errors)
+- **Console statements**: Remove debug `console.log` statements before committing (use `console.error` for actual errors, `console.warn` for warnings)
 - **Async patterns**: Prefer `async/await` over `.then()` chains
 - **Error handling**: Always handle errors gracefully
 
@@ -131,23 +131,37 @@ Bad-Moon-Rizn-Website-Core/
 │   ├── assets/
 │   │   ├── css/               # Stylesheets
 │   │   │   ├── styles.css     # Global styles with CSS variables
-│   │   │   ├── home.css       # Homepage-specific styles
+│   │   │   ├── homepage.css   # Homepage-specific styles
+│   │   │   ├── catalog.css    # Catalog page styles
 │   │   │   ├── product.css    # Product page styles
 │   │   │   ├── cart.css       # Cart page styles
-│   │   │   └── checkout.css   # Checkout page styles
+│   │   │   ├── checkout.css   # Checkout page styles
+│   │   │   ├── goats.css      # Goat pages styles
+│   │   │   └── breeds.css     # Breed information styles
 │   │   ├── js/                # JavaScript modules
 │   │   │   ├── main.js        # Shared utilities
 │   │   │   ├── home.js        # Homepage functionality
+│   │   │   ├── catalog.js     # Product catalog functionality
 │   │   │   ├── product.js     # Product customization logic
 │   │   │   ├── cart.js        # Cart management
 │   │   │   ├── checkout.js    # Checkout process
 │   │   │   ├── square-payment.js  # Square payment integration
-│   │   │   └── goats.js       # Goat animations
+│   │   │   └── goats.js       # Goat animations and pages
 │   │   └── images/            # Product images and design overlays
 │   ├── index.html             # Homepage
+│   ├── catalog.html           # Product catalog page
 │   ├── product.html           # Product customization page
 │   ├── cart.html              # Shopping cart page
-│   └── checkout.html          # Checkout page
+│   ├── checkout.html          # Checkout page
+│   ├── about.html             # About page
+│   ├── contact.html           # Contact page
+│   ├── faq.html               # FAQ page
+│   ├── goats.html             # Goat information pages
+│   ├── goats-index.html       # Goat index/listing
+│   ├── breeds.html            # Breed information
+│   ├── privacy.html           # Privacy policy
+│   ├── shipping.html          # Shipping information
+│   └── terms.html             # Terms of service
 ├── data/                      # JSON data files (product catalog)
 │   ├── colors.json            # Available product colors
 │   ├── designs.json           # Design overlay definitions
@@ -172,7 +186,7 @@ Bad-Moon-Rizn-Website-Core/
 The catalog system is fully data-driven:
 
 - Product data stored in JSON files under `data/`
-- No hardcoded product information in HTML/JS
+- No hard-coded product information in HTML/JS
 - Easy to add new products by updating JSON files
 - Validation script ensures data integrity
 
@@ -238,9 +252,9 @@ See `docs/ADDING_NEW_DESIGNS.md` for detailed instructions.
 
 ### What NOT to Do
 
-- ❌ Don't hardcode colors in CSS - use CSS variables
-- ❌ Don't hardcode product data in HTML/JS - use JSON files
-- ❌ Don't leave `console.log` statements in code
+- ❌ Don't hard-code colors in CSS - use CSS variables
+- ❌ Don't hard-code product data in HTML/JS - use JSON files
+- ❌ Don't leave debug `console.log` statements in code
 - ❌ Don't commit `.env` file
 - ❌ Don't modify data files without running validation
 - ❌ Don't break existing functionality for unrelated changes
