@@ -9,21 +9,42 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   grid.innerHTML = "";
 
-  const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+  // Create a systematic color selection for variety
+  // Select a diverse set of colors for the catalog display
+  const selectedColors = [
+    'black', 'white', 'grey', 'charcoal', 
+    'blue', 'lightBlue', 'garnet', 'green'
+  ].filter(c => colors.includes(c));
 
   const rendered = [];
 
-  designs.forEach(design => {
+  // For each design, show multiple variants (mix of shirts and hoodies with different colors)
+  designs.forEach((design, designIndex) => {
     const availableApparel = Object.entries(design.inventory)
       .filter(([, qty]) => qty > 0)
       .map(([type]) => type);
 
     if (!availableApparel.length) return;
 
-    const type = rand(availableApparel);
-    const color = rand(colors);
+    // For each design, create 2 cards: one shirt and one hoodie (if both available)
+    // or just show what's available
+    const cardsPerDesign = Math.min(2, availableApparel.length);
+    
+    for (let i = 0; i < cardsPerDesign; i++) {
+      // Alternate between shirt and hoodie
+      let type;
+      if (availableApparel.includes('shirt') && availableApparel.includes('hoodie')) {
+        type = i === 0 ? 'shirt' : 'hoodie';
+      } else {
+        type = availableApparel[0];
+      }
 
-    rendered.push({ design, type, color });
+      // Use different colors for variety - cycle through selected colors
+      const colorIndex = (designIndex * cardsPerDesign + i) % selectedColors.length;
+      const color = selectedColors[colorIndex];
+
+      rendered.push({ design, type, color });
+    }
   });
 
   rendered.forEach(({ design, type, color }) => {
@@ -47,13 +68,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       </div>
 
       <h3 class="product-name">${design.name}</h3>
+      <p class="product-variant">${type.charAt(0).toUpperCase() + type.slice(1)} - ${color.charAt(0).toUpperCase() + color.slice(1)}</p>
 
       <div class="product-info">
         <div class="product-footer">
           <span class="product-price">$${apparel[type].price.toFixed(2)}</span>
           <button class="add-to-cart-btn"
                   data-design="${design.id}"
-                  data-type="${type}">
+                  data-type="${type}"
+                  data-color="${color}">
             Add to Cart
           </button>
         </div>
