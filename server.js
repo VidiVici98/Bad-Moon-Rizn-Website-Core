@@ -23,6 +23,12 @@ app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'public
 app.get('/goats.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats.html')));
 app.get('/goats-index.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats-index.html')));
 app.get('/breeds.html', (req, res) => res.sendFile(path.join(__dirname, 'public/breeds.html')));
+app.get('/about.html', (req, res) => res.sendFile(path.join(__dirname, 'public/about.html')));
+app.get('/contact.html', (req, res) => res.sendFile(path.join(__dirname, 'public/contact.html')));
+app.get('/faq.html', (req, res) => res.sendFile(path.join(__dirname, 'public/faq.html')));
+app.get('/shipping.html', (req, res) => res.sendFile(path.join(__dirname, 'public/shipping.html')));
+app.get('/privacy.html', (req, res) => res.sendFile(path.join(__dirname, 'public/privacy.html')));
+app.get('/terms.html', (req, res) => res.sendFile(path.join(__dirname, 'public/terms.html')));
 
 // Serve components directory for dynamic loading
 app.use('/public/components', express.static(path.join(__dirname, 'public/components')));
@@ -63,6 +69,80 @@ function rateLimitPayment(req, res, next) {
   paymentAttempts.set(ip, attempts);
   next();
 }
+
+// Contact form endpoint with rate limiting
+const contactAttempts = new Map();
+const CONTACT_RATE_LIMIT_WINDOW = 300000; // 5 minutes
+const MAX_CONTACT_ATTEMPTS = 3; // Max 3 contact submissions per 5 minutes per IP
+
+function rateLimitContact(req, res, next) {
+  const ip = req.ip || req.connection.remoteAddress;
+  const now = Date.now();
+  
+  if (!contactAttempts.has(ip)) {
+    contactAttempts.set(ip, []);
+  }
+  
+  const attempts = contactAttempts.get(ip).filter(time => now - time < CONTACT_RATE_LIMIT_WINDOW);
+  
+  if (attempts.length >= MAX_CONTACT_ATTEMPTS) {
+    return res.status(429).json({ error: 'Too many contact form submissions. Please try again later.' });
+  }
+  
+  attempts.push(now);
+  contactAttempts.set(ip, attempts);
+  next();
+}
+
+app.post('/api/contact', rateLimitContact, async (req, res) => {
+  try {
+    const { name, email, subject, message } = req.body;
+
+    if (!name || !email || !subject || !message) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Input length validation
+    if (name.length > 100) {
+      return res.status(400).json({ error: 'Name must be 100 characters or less' });
+    }
+    if (subject.length > 200) {
+      return res.status(400).json({ error: 'Subject must be 200 characters or less' });
+    }
+    if (message.length > 2000) {
+      return res.status(400).json({ error: 'Message must be 2000 characters or less' });
+    }
+
+    // Basic email validation
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: 'Invalid email address' });
+    }
+
+    // Log the contact form submission (in production, send email via service like SendGrid)
+    console.log('Contact form submission:', {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+      timestamp: new Date().toISOString()
+    });
+
+    // In production, you would send an email here using a service like:
+    // - SendGrid
+    // - Nodemailer
+    // - AWS SES
+    // For now, we'll just acknowledge receipt
+
+    return res.json({ 
+      success: true, 
+      message: 'Thank you for contacting us. We will get back to you soon!' 
+    });
+  } catch (err) {
+    console.error('Contact form error:', err);
+    return res.status(500).json({ error: 'Failed to process contact form' });
+  }
+});
 
 app.post('/process-payment', rateLimitPayment, async (req, res) => {
   try {
