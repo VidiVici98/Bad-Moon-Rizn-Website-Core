@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const container = document.getElementById(containerId);
     if (!container) return console.error(`No container with ID "${containerId}"`);
 
-    const path = `components/${fileName}`;
+    const path = `/public/components/${fileName}`;
 
     try {
       const res = await fetch(path);

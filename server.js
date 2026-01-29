@@ -11,17 +11,21 @@ app.use(cors());
 app.use(express.json());
 
 // Serve only specific directories to prevent exposing sensitive files
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
+app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
 app.use('/data', express.static(path.join(__dirname, 'data')));
 
-// Serve HTML files explicitly
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get('/product.html', (req, res) => res.sendFile(path.join(__dirname, 'product.html')));
-app.get('/cart.html', (req, res) => res.sendFile(path.join(__dirname, 'cart.html')));
-app.get('/checkout.html', (req, res) => res.sendFile(path.join(__dirname, 'checkout.html')));
-app.get('/index-minimal.html', (req, res) => res.sendFile(path.join(__dirname, 'index-minimal.html')));
-app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'catalog.html')));
-app.get('/components-library.html', (req, res) => res.sendFile(path.join(__dirname, 'components-library.html')));
+// Serve HTML files explicitly from public directory
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/index.html')));
+app.get('/product.html', (req, res) => res.sendFile(path.join(__dirname, 'public/product.html')));
+app.get('/cart.html', (req, res) => res.sendFile(path.join(__dirname, 'public/cart.html')));
+app.get('/checkout.html', (req, res) => res.sendFile(path.join(__dirname, 'public/checkout.html')));
+app.get('/catalog.html', (req, res) => res.sendFile(path.join(__dirname, 'public/catalog.html')));
+app.get('/goats.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats.html')));
+app.get('/goats-index.html', (req, res) => res.sendFile(path.join(__dirname, 'public/goats-index.html')));
+app.get('/breeds.html', (req, res) => res.sendFile(path.join(__dirname, 'public/breeds.html')));
+
+// Serve components directory for dynamic loading
+app.use('/public/components', express.static(path.join(__dirname, 'public/components')));
 
 const port = process.env.PORT || 3030;
 
