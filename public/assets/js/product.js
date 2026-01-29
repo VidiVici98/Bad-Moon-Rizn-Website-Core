@@ -278,18 +278,8 @@ function updateOutOfStock() {
 function initializeColorButtons() {
   const allColorButtons = document.querySelectorAll('.color-btn');
   
+  // Add event listeners
   allColorButtons.forEach(btn => {
-    const name = btn.dataset.name;
-    const hex = btn.dataset.color;
-    if (hex) btn.style.backgroundColor = hex;
-    
-    // Remove existing listeners by cloning (to avoid duplicates)
-    const newBtn = btn.cloneNode(true);
-    btn.parentNode.replaceChild(newBtn, btn);
-  });
-  
-  // Add fresh event listeners
-  document.querySelectorAll('.color-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (btn.classList.contains('out-of-stock')) return;
       setActiveButton(btn);

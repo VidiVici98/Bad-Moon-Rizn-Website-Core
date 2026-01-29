@@ -231,10 +231,16 @@ Attributes:
 
 ### Adding New Products
 
-1. **Add design image** to `/assets/images/` (preferably .webp with transparent background)
-2. **Update designs.json** with new entry
-3. **(Optional)** Add related designs for recommendations
-4. No code changes required!
+The catalog system is fully data-driven for easy updates. For detailed instructions, see [docs/ADDING_NEW_DESIGNS.md](docs/ADDING_NEW_DESIGNS.md)
+
+**Quick steps:**
+1. **Add design image** to `public/assets/images/` (preferably .webp with transparent background)
+2. **Update catalog-inventory.json** with new design entry including inventory levels
+3. **Update designs.json** with new entry (optional, for related products)
+4. **Validate changes**: Run `npm run validate-data`
+5. No code changes required!
+
+The catalog automatically generates multiple product cards per design, showing a good mix of shirt/hoodie variants with diverse colors.
 
 ## WordPress Integration
 

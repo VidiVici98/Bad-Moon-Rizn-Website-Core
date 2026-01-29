@@ -43,44 +43,57 @@ async function renderGallery() {
   const grid = document.querySelector('.gallery-grid-minimal');
   if (!grid) return;
 
-  const data = await loadLocalData();
-  const { designs, apparel } = data;
+  try {
+    const data = await loadLocalData();
+    const { designs, apparel } = data;
 
-  if (!designs || designs.length === 0) {
-    console.warn('No designs available to display');
-    return;
-  }
+    if (!designs || designs.length === 0) {
+      console.warn('No designs available to display');
+      return;
+    }
 
-  grid.innerHTML = '';
+    if (!apparel || !apparel.shirt || !apparel.hoodie) {
+      console.error('Invalid apparel data structure');
+      return;
+    }
 
-  // Show first 3 designs for homepage preview
-  const displayDesigns = designs.slice(0, 3);
+    grid.innerHTML = '';
 
-  displayDesigns.forEach((design, index) => {
-    // Alternate between shirt and hoodie for variety
-    const type = index % 2 === 0 ? 'shirt' : 'hoodie';
-    const price = apparel[type]?.price || 14.99;
+    // Show first 3 designs for homepage preview
+    const displayDesigns = designs.slice(0, 3);
 
-    const item = document.createElement('div');
-    item.className = 'gallery-item';
-    
-    item.innerHTML = `
-      <div class="gallery-image-wrapper">
-        <img src="${design.artwork}" alt="${design.name}">
-      </div>
-      <div class="gallery-info">
-        <h3>${design.name}</h3>
-        <p>$${price.toFixed(2)}</p>
-      </div>
-    `;
-    
-    // Add click handler to navigate to catalog
-    item.addEventListener('click', () => {
-      window.location.href = 'catalog.html';
+    displayDesigns.forEach((design, index) => {
+      // Alternate between shirt and hoodie for variety
+      const type = index % 2 === 0 ? 'shirt' : 'hoodie';
+      const price = apparel[type]?.price || 14.99;
+
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      
+      item.innerHTML = `
+        <div class="gallery-image-wrapper">
+          <img src="${design.artwork}" alt="${design.name}">
+        </div>
+        <div class="gallery-info">
+          <h3>${design.name}</h3>
+          <p>$${price.toFixed(2)}</p>
+        </div>
+      `;
+      
+      // Add click handler to navigate to catalog
+      item.addEventListener('click', () => {
+        window.location.href = 'catalog.html';
+      });
+      
+      grid.appendChild(item);
     });
-    
-    grid.appendChild(item);
-  });
+  } catch (error) {
+    console.error('Error rendering gallery:', error);
+    // Optionally display an error message to the user
+    if (grid) {
+      grid.innerHTML = '<p style="text-align: center; color: #666;">Unable to load products.</p>';
+    }
+  }
 }
 
 // Navigate to product page with specific design

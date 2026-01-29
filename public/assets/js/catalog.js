@@ -2,95 +2,115 @@ document.addEventListener("DOMContentLoaded", async () => {
   const grid = document.querySelector(".products-grid");
   const countEl = document.querySelector(".catalog-count");
 
-  const res = await fetch("/data/catalog-inventory.json");
-  const inventory = await res.json();
-
-  const { designs, apparel, colors } = inventory;
-
-  grid.innerHTML = "";
-
-  // Create a systematic color selection for variety
-  // Select a diverse set of colors for the catalog display
-  const selectedColors = [
-    'black', 'white', 'grey', 'charcoal', 
-    'blue', 'lightBlue', 'garnet', 'green'
-  ].filter(c => colors.includes(c));
-
-  const rendered = [];
-
-  // For each design, show multiple variants (mix of shirts and hoodies with different colors)
-  designs.forEach((design, designIndex) => {
-    const availableApparel = Object.entries(design.inventory)
-      .filter(([, qty]) => qty > 0)
-      .map(([type]) => type);
-
-    if (!availableApparel.length) return;
-
-    // For each design, create 2 cards: one shirt and one hoodie (if both available)
-    // or just show what's available
-    const cardsPerDesign = Math.min(2, availableApparel.length);
+  try {
+    const res = await fetch("/data/catalog-inventory.json");
+    if (!res.ok) throw new Error('Failed to load catalog data');
     
-    for (let i = 0; i < cardsPerDesign; i++) {
-      // Alternate between shirt and hoodie
-      let type;
-      if (availableApparel.includes('shirt') && availableApparel.includes('hoodie')) {
-        type = i === 0 ? 'shirt' : 'hoodie';
-      } else {
-        type = availableApparel[0];
+    const inventory = await res.json();
+    const { designs, apparel, colors } = inventory;
+
+    grid.innerHTML = "";
+
+    // Create a systematic color selection for variety
+    // Select a diverse set of colors for the catalog display
+    const selectedColors = [
+      'black', 'white', 'grey', 'charcoal', 
+      'blue', 'lightBlue', 'garnet', 'green'
+    ].filter(c => colors.includes(c));
+
+    // Fallback to all available colors if none of the selected colors exist
+    const displayColors = selectedColors.length > 0 ? selectedColors : colors;
+
+    const rendered = [];
+
+    // For each design, show multiple variants (mix of shirts and hoodies with different colors)
+    designs.forEach((design, designIndex) => {
+      const availableApparel = Object.entries(design.inventory)
+        .filter(([, qty]) => qty > 0)
+        .map(([type]) => type);
+
+      if (!availableApparel.length) return;
+
+      // For each design, create up to 2 cards based on what's available
+      const cardsPerDesign = Math.min(2, availableApparel.length);
+      
+      for (let i = 0; i < cardsPerDesign; i++) {
+        // Alternate between shirt and hoodie
+        let type;
+        if (availableApparel.includes('shirt') && availableApparel.includes('hoodie')) {
+          type = i === 0 ? 'shirt' : 'hoodie';
+        } else {
+          // Only one type available, use it for both cards if needed
+          type = availableApparel[0];
+        }
+
+        // Use different colors for variety - cycle through display colors
+        const colorIndex = (designIndex * cardsPerDesign + i) % displayColors.length;
+        const color = displayColors[colorIndex];
+
+        rendered.push({ design, type, color });
       }
+    });
 
-      // Use different colors for variety - cycle through selected colors
-      const colorIndex = (designIndex * cardsPerDesign + i) % selectedColors.length;
-      const color = selectedColors[colorIndex];
+    rendered.forEach(({ design, type, color }) => {
+      const card = document.createElement("div");
+      card.className = "product-card";
 
-      rendered.push({ design, type, color });
-    }
-  });
+      // Format color name for display (handle camelCase)
+      const colorDisplay = color.replace(/([A-Z])/g, ' $1').trim()
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
 
-  rendered.forEach(({ design, type, color }) => {
-    const card = document.createElement("div");
-    card.className = "product-card";
+      card.innerHTML = `
+        <div class="product-image-container ${type}-container">
+          <img class="design-${type}"
+               src="${design.artwork}"
+               alt="${design.name}"
+               aria-hidden="true">
 
-    card.innerHTML = `
-      <div class="product-image-container ${type}-container">
-        <img class="design-${type}"
-             src="${design.artwork}"
-             alt="${design.name}"
-             aria-hidden="true">
+          <div class="${type} ${color}">
+            <img src="${apparel[type].baseImage}"
+                 class="product-image"
+                 alt="${design.name} ${type}">
+          </div>
 
-        <div class="${type} ${color}">
-          <img src="${apparel[type].baseImage}"
-               class="product-image"
-               alt="${design.name} ${type}">
+          <button class="quick-view-btn">Quick View</button>
         </div>
 
-        <button class="quick-view-btn">Quick View</button>
-      </div>
+        <h3 class="product-name">${design.name}</h3>
+        <p class="product-variant">${type.charAt(0).toUpperCase() + type.slice(1)} - ${colorDisplay}</p>
 
-      <h3 class="product-name">${design.name}</h3>
-      <p class="product-variant">${type.charAt(0).toUpperCase() + type.slice(1)} - ${color.charAt(0).toUpperCase() + color.slice(1)}</p>
-
-      <div class="product-info">
-        <div class="product-footer">
-          <span class="product-price">$${apparel[type].price.toFixed(2)}</span>
-          <button class="add-to-cart-btn"
-                  data-design="${design.id}"
-                  data-type="${type}"
-                  data-color="${color}">
-            Add to Cart
-          </button>
+        <div class="product-info">
+          <div class="product-footer">
+            <span class="product-price">$${apparel[type].price.toFixed(2)}</span>
+            <button class="add-to-cart-btn"
+                    data-design="${design.id}"
+                    data-type="${type}"
+                    data-color="${color}">
+              Add to Cart
+            </button>
+          </div>
         </div>
-      </div>
-    `;
+      `;
 
-    grid.appendChild(card);
-  });
+      grid.appendChild(card);
+    });
 
-  countEl.textContent = `Showing ${rendered.length} products`;
+    countEl.textContent = `Showing ${rendered.length} products`;
+    
+    // Attach event listeners after catalog is rendered
+    attachCatalogEventListeners();
+    
+  } catch (error) {
+    console.error('Error loading catalog:', error);
+    grid.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">Unable to load catalog. Please try again later.</p>';
+    countEl.textContent = 'Error loading products';
+  }
 });
 
-// Catalog page functionality
-document.addEventListener('DOMContentLoaded', () => {
+// Attach event listeners to catalog elements
+function attachCatalogEventListeners() {
   // Update cart badge
   updateCartBadge();
   
@@ -127,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = 'product.html';
     });
   });
-});
+}
 
 function updateCartBadge() {
   const cart = JSON.parse(localStorage.getItem('cart')) || [];
