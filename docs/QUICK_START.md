@@ -3,10 +3,13 @@
 ## Installation
 
 ### Automated (Recommended)
+
 ```bash
 ./install.sh
 ```
+
 Follow the interactive prompts. The script will:
+
 1. Check your system (Node.js, npm)
 2. Install all dependencies
 3. Configure Square payments (optional)
@@ -15,6 +18,7 @@ Follow the interactive prompts. The script will:
 6. Test all JSON data files
 
 ### Manual
+
 ```bash
 npm install
 cp .env.example .env
@@ -25,11 +29,13 @@ npm start
 ## Theme Customization
 
 ### Using the Theme Script
+
 ```bash
 ./customize-theme.sh
 ```
 
 Choose from:
+
 - **Ocean** (Blue/Cyan) - Professional, trustworthy
 - **Forest** (Green) - Natural, eco-friendly
 - **Sunset** (Orange/Pink) - Warm, energetic
@@ -43,18 +49,18 @@ Edit `assets/css/styles.css`:
 ```css
 :root {
   /* Primary Brand Colors */
-  --primary-color: #3b82f6;      /* Main buttons, links */
-  --secondary-color: #10b981;    /* Accents, highlights */
-  --accent-purple: #8b5cf6;      /* Special elements */
-  
+  --primary-color: #3b82f6; /* Main buttons, links */
+  --secondary-color: #10b981; /* Accents, highlights */
+  --accent-purple: #8b5cf6; /* Special elements */
+
   /* Typography */
-  --font-family-heading: "Luckiest Guy", cursive;
+  --font-family-heading: 'Luckiest Guy', cursive;
   --font-size-base: 1rem;
-  
+
   /* Spacing */
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;
-  
+
   /* Shadows */
   --shadow-lg: 3px 6px 12px rgba(12, 15, 20, 0.3);
 }
@@ -65,6 +71,7 @@ Edit `assets/css/styles.css`:
 ## Square Payment Setup
 
 ### Option 1: During Installation
+
 ```bash
 ./install.sh
 # When prompted:
@@ -74,34 +81,39 @@ Edit `assets/css/styles.css`:
 ```
 
 ### Option 2: Environment File
+
 Edit `.env`:
+
 ```
 SQUARE_ACCESS_TOKEN=sq0atp-your-token-here
 SQUARE_LOCATION_ID=your-location-id
 ```
 
 ### Option 3: Programmatically
+
 In your checkout page:
+
 ```javascript
 const paymentHandler = await setupSquarePayment({
   applicationId: 'YOUR_APP_ID',
   locationId: 'YOUR_LOCATION_ID',
   environment: 'sandbox', // or 'production'
   currency: 'USD',
-  onPaymentSuccess: (result) => {
+  onPaymentSuccess: result => {
     console.log('Payment successful!', result);
     window.location.href = '/thank-you.html';
   },
-  onPaymentError: (error) => {
+  onPaymentError: error => {
     console.error('Payment failed:', error);
     alert('Payment failed. Please try again.');
-  }
+  },
 });
 ```
 
 ## WordPress Integration
 
 ### Enable During Installation
+
 ```bash
 ./install.sh
 # When prompted:
@@ -110,11 +122,13 @@ const paymentHandler = await setupSquarePayment({
 ```
 
 ### Manual Configuration
+
 Edit `assets/js/home.js` and `assets/js/product.js`:
+
 ```javascript
 const CONFIG = {
   useWordPress: true,
-  wordPressURL: 'https://your-site.com/wp-json/bmr/v1'
+  wordPressURL: 'https://your-site.com/wp-json/bmr/v1',
 };
 ```
 
@@ -123,6 +137,7 @@ See `WORDPRESS_INTEGRATION.md` for complete setup.
 ## CSS Variables Reference
 
 ### Colors
+
 ```css
 --primary-color, --primary-dark, --primary-light
 --secondary-color, --secondary-dark, --secondary-light
@@ -133,6 +148,7 @@ See `WORDPRESS_INTEGRATION.md` for complete setup.
 ```
 
 ### Typography
+
 ```css
 --font-family-base, --font-family-heading
 --font-size-xs through --font-size-4xl
@@ -141,21 +157,25 @@ See `WORDPRESS_INTEGRATION.md` for complete setup.
 ```
 
 ### Spacing
+
 ```css
 --spacing-xs, --spacing-sm, --spacing-md, --spacing-lg, --spacing-xl, --spacing-2xl, --spacing-3xl
 ```
 
 ### Border Radius
+
 ```css
 --radius-sm, --radius-md, --radius-lg, --radius-xl, --radius-2xl, --radius-full
 ```
 
 ### Shadows
+
 ```css
 --shadow-sm, --shadow-md, --shadow-lg, --shadow-xl, --shadow-2xl
 ```
 
 ### Transitions
+
 ```css
 --transition-fast, --transition-base, --transition-slow, --transition-all
 ```
@@ -163,6 +183,7 @@ See `WORDPRESS_INTEGRATION.md` for complete setup.
 ## Common Customizations
 
 ### Change Brand Colors
+
 ```css
 :root {
   --primary-color: #your-color;
@@ -171,31 +192,35 @@ See `WORDPRESS_INTEGRATION.md` for complete setup.
 ```
 
 ### Adjust Spacing
+
 ```css
 :root {
-  --spacing-md: 1.5rem;  /* More spacious */
+  --spacing-md: 1.5rem; /* More spacious */
 }
 ```
 
 ### Modify Button Style
+
 ```css
 :root {
   --button-background: linear-gradient(135deg, #ff6b6b, #feca57);
-  --radius-md: 20px;  /* More rounded */
+  --radius-md: 20px; /* More rounded */
 }
 ```
 
 ### Change Typography
+
 ```css
 :root {
   --font-family-base: 'Your Font', sans-serif;
-  --font-size-base: 1.125rem;  /* Larger text */
+  --font-size-base: 1.125rem; /* Larger text */
 }
 ```
 
 ## Troubleshooting
 
 ### Installation fails
+
 ```bash
 # Check Node.js version
 node -v  # Should be 14+
@@ -209,6 +234,7 @@ npm install
 ```
 
 ### Theme changes don't appear
+
 ```bash
 # Clear browser cache
 # Restart server
@@ -216,11 +242,13 @@ npm start
 ```
 
 ### Square payments not working
+
 1. Check `.env` file has correct credentials
 2. Verify you're using sandbox tokens for testing
 3. Check browser console for errors
 
 ### WordPress integration not loading
+
 1. Verify WordPress URL in configuration
 2. Check WordPress CORS settings
 3. Ensure custom endpoints are registered
@@ -229,17 +257,21 @@ npm start
 ## Scripts Reference
 
 ### Installation
+
 - `./install.sh` - Full automated installation
 - `npm install` - Install dependencies only
 
 ### Development
+
 - `npm start` - Start production server
 - `npm run dev` - Start with auto-reload (requires nodemon)
 
 ### Theme
+
 - `./customize-theme.sh` - Change theme interactively
 
 ### Testing
+
 - `node -e "JSON.parse(require('fs').readFileSync('data/colors.json'))"` - Validate colors.json
 - `node -e "JSON.parse(require('fs').readFileSync('data/designs.json'))"` - Validate designs.json
 - `node -e "JSON.parse(require('fs').readFileSync('data/inventory.json'))"` - Validate inventory.json
@@ -263,6 +295,7 @@ npm start
 ## Next Steps
 
 After installation:
+
 1. Visit http://localhost:3030
 2. Customize your theme
 3. Add your products to `data/designs.json`

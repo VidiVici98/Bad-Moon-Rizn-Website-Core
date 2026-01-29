@@ -1,16 +1,18 @@
 {
-  "colors": ["black", 
-             "navy", 
-             "olive", 
-             "white", 
-             "grey", 
-             "charcoal", 
-             "lightGrey",
-             "lightBlue", 
-             "garnet", 
-             "green", 
-             "odGreen", 
-             "blue"],
+  "colors": [
+    "black",
+    "navy",
+    "olive",
+    "white",
+    "grey",
+    "charcoal",
+    "lightGrey",
+    "lightBlue",
+    "garnet",
+    "green",
+    "odGreen",
+    "blue"
+  ],
   "apparel": {
     "shirt": {
       "baseImage": "assets/images/shirt-test.webp",

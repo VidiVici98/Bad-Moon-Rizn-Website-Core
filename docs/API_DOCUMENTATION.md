@@ -7,9 +7,11 @@ The application uses JSON files for product data management.
 ### Endpoints (Local File System)
 
 #### 1. Colors
+
 **File:** `/data/colors.json`
 
 **Structure:**
+
 ```json
 {
   "colors": [
@@ -23,9 +25,11 @@ The application uses JSON files for product data management.
 ```
 
 #### 2. Designs
+
 **File:** `/data/designs.json`
 
 **Structure:**
+
 ```json
 {
   "designs": [
@@ -40,9 +44,11 @@ The application uses JSON files for product data management.
 ```
 
 #### 3. Inventory
+
 **File:** `/data/inventory.json`
 
 **Structure:**
+
 ```json
 {
   "inventory": {
@@ -64,9 +70,11 @@ When `useWordPress: true` in configuration:
 ### Custom Endpoints
 
 #### GET /wp-json/bmr/v1/colors
+
 Returns all available colors.
 
 **Response:**
+
 ```json
 {
   "colors": [
@@ -80,9 +88,11 @@ Returns all available colors.
 ```
 
 #### GET /wp-json/bmr/v1/designs
+
 Returns all available designs with related products.
 
 **Response:**
+
 ```json
 {
   "designs": [
@@ -97,9 +107,11 @@ Returns all available designs with related products.
 ```
 
 #### GET /wp-json/bmr/v1/inventory
+
 Returns current inventory levels.
 
 **Response:**
+
 ```json
 {
   "inventory": {
@@ -112,9 +124,11 @@ Returns current inventory levels.
 ```
 
 #### POST /wp-json/bmr/v1/newsletter/subscribe
+
 Subscribe to newsletter.
 
 **Request Body:**
+
 ```json
 {
   "email": "user@example.com"
@@ -122,6 +136,7 @@ Subscribe to newsletter.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -132,9 +147,11 @@ Subscribe to newsletter.
 ## Payment Processing API
 
 ### POST /process-payment
+
 Process Square payment.
 
 **Request Body:**
+
 ```json
 {
   "sourceId": "cnon:card-nonce-ok",
@@ -143,6 +160,7 @@ Process Square payment.
 ```
 
 **Response (Success):**
+
 ```json
 {
   "success": true,
@@ -154,6 +172,7 @@ Process Square payment.
 ```
 
 **Response (Error):**
+
 ```json
 {
   "error": "Payment failed message"
@@ -163,9 +182,11 @@ Process Square payment.
 ## LocalStorage Structure
 
 ### Cart
+
 **Key:** `cart`
 
 **Structure:**
+
 ```json
 [
   {
@@ -186,16 +207,18 @@ Process Square payment.
 ## Configuration
 
 ### Frontend Configuration
+
 **File:** `assets/js/home.js` and `assets/js/product.js`
 
 ```javascript
 const CONFIG = {
-  useWordPress: false,  // Enable WordPress integration
-  wordPressURL: 'https://your-site.com/wp-json/bmr/v1'
+  useWordPress: false, // Enable WordPress integration
+  wordPressURL: 'https://your-site.com/wp-json/bmr/v1',
 };
 ```
 
 ### Server Configuration
+
 **File:** `.env`
 
 ```
@@ -216,6 +239,7 @@ All API calls implement fallback mechanisms:
 ## Rate Limiting
 
 Consider implementing rate limiting for:
+
 - Newsletter subscriptions
 - Payment processing
 - Inventory checks

@@ -10,7 +10,7 @@ const checkoutBtn = document.getElementById('checkoutBtn');
 const SHIPPING_RATE = 5.0;
 
 // Retrieve cart data
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 // Utility: Save cart back to localStorage
 function saveCart() {
@@ -27,7 +27,8 @@ function renderCart() {
   cartContainer.innerHTML = '';
 
   if (cart.length === 0) {
-    cartContainer.innerHTML = `<p>Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>`;
+    cartContainer.innerHTML =
+      '<p>Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>';
     subtotalEl.textContent = formatPrice(0);
     totalEl.textContent = formatPrice(0);
     return;
@@ -136,6 +137,9 @@ function renderCart() {
   subtotalEl.textContent = formatPrice(subtotal);
   const total = subtotal + SHIPPING_RATE;
   totalEl.textContent = formatPrice(total);
+  if (shippingEl) {
+    shippingEl.textContent = formatPrice(SHIPPING_RATE);
+  }
 
   attachEventListeners();
 }

@@ -79,11 +79,13 @@ GOOGLE_ANALYTICS_ID=UA-XXXXXXXXX-X
 ### Production vs Sandbox
 
 **Sandbox (Testing):**
+
 - Use Square sandbox credentials
 - Test payment flows without real charges
 - Debug and verify integrations
 
 **Production:**
+
 - Use Square production credentials
 - Real payments are processed
 - Ensure PCI compliance
@@ -95,17 +97,20 @@ GOOGLE_ANALYTICS_ID=UA-XXXXXXXXX-X
 #### Heroku
 
 1. **Install Heroku CLI**
+
    ```bash
    curl https://cli-assets.heroku.com/install.sh | sh
    ```
 
 2. **Login and create app**
+
    ```bash
    heroku login
    heroku create bad-moon-rizn
    ```
 
 3. **Set environment variables**
+
    ```bash
    heroku config:set SQUARE_ACCESS_TOKEN=your_token
    heroku config:set SQUARE_LOCATION_ID=your_location_id
@@ -113,6 +118,7 @@ GOOGLE_ANALYTICS_ID=UA-XXXXXXXXX-X
    ```
 
 4. **Deploy**
+
    ```bash
    git push heroku main
    ```
@@ -125,6 +131,7 @@ GOOGLE_ANALYTICS_ID=UA-XXXXXXXXX-X
 **Heroku-specific files:**
 
 Create `Procfile`:
+
 ```
 web: node server.js
 ```
@@ -167,6 +174,7 @@ web: node server.js
    - Recommended: 2GB RAM, 2 CPUs
 
 2. **Initial server setup**
+
    ```bash
    # SSH into server
    ssh root@your_server_ip
@@ -185,6 +193,7 @@ web: node server.js
    ```
 
 3. **Deploy application**
+
    ```bash
    # Clone repository
    git clone https://github.com/VidiVici98/Bad-Moon-Rizn-Website-Core.git
@@ -204,12 +213,14 @@ web: node server.js
    ```
 
 4. **Configure Nginx reverse proxy**
+
    ```bash
    sudo apt install nginx
    sudo nano /etc/nginx/sites-available/badmoonrizn
    ```
 
    Add configuration:
+
    ```nginx
    server {
        listen 80;
@@ -230,6 +241,7 @@ web: node server.js
    ```
 
    Enable site:
+
    ```bash
    sudo ln -s /etc/nginx/sites-available/badmoonrizn /etc/nginx/sites-enabled/
    sudo nginx -t
@@ -255,10 +267,11 @@ For frontend-only deployment with serverless functions:
 
 2. **Create serverless function for payments**
    Create `netlify/functions/process-payment.js`:
+
    ```javascript
    const { Client, Environment } = require('square');
 
-   exports.handler = async (event) => {
+   exports.handler = async event => {
      if (event.httpMethod !== 'POST') {
        return { statusCode: 405, body: 'Method Not Allowed' };
      }
@@ -276,19 +289,19 @@ For frontend-only deployment with serverless functions:
          idempotencyKey: require('uuid').v4(),
          amountMoney: {
            amount: parseInt(amountCents, 10),
-           currency: 'USD'
+           currency: 'USD',
          },
-         locationId: process.env.SQUARE_LOCATION_ID
+         locationId: process.env.SQUARE_LOCATION_ID,
        });
 
        return {
          statusCode: 200,
-         body: JSON.stringify({ success: true, payment: result.payment })
+         body: JSON.stringify({ success: true, payment: result.payment }),
        };
      } catch (error) {
        return {
          statusCode: 500,
-         body: JSON.stringify({ error: error.message })
+         body: JSON.stringify({ error: error.message }),
        };
      }
    };
@@ -314,16 +327,20 @@ For frontend-only deployment with serverless functions:
    - Use services like Cloudflare for DDoS protection
 
 4. **CORS Configuration**
+
    ```javascript
    // In server.js, update CORS for production
-   app.use(cors({
-     origin: 'https://yourdomain.com',
-     credentials: true
-   }));
+   app.use(
+     cors({
+       origin: 'https://yourdomain.com',
+       credentials: true,
+     })
+   );
    ```
 
 5. **Security Headers**
    Add to server.js:
+
    ```javascript
    app.use((req, res, next) => {
      res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -340,6 +357,7 @@ For frontend-only deployment with serverless functions:
    - Use parameterized queries if using database
 
 7. **Dependency Security**
+
    ```bash
    # Regular security audits
    npm audit
@@ -352,6 +370,7 @@ For frontend-only deployment with serverless functions:
 ### PCI Compliance
 
 When handling payments:
+
 - Never store credit card data
 - Use Square's secure payment forms
 - Maintain SSL/TLS encryption
@@ -363,6 +382,7 @@ When handling payments:
 ### Immediate Actions
 
 1. **Verify deployment**
+
    ```bash
    curl -I https://yourdomain.com
    # Should return 200 OK with HTTPS
@@ -428,12 +448,14 @@ When handling payments:
 ### Monitoring Tools
 
 **Free Options:**
+
 - UptimeRobot - Uptime monitoring
 - Google Analytics - Traffic analysis
 - PM2 - Process monitoring (if self-hosted)
 - New Relic (free tier) - Application performance
 
 **Paid Options:**
+
 - Datadog - Infrastructure monitoring
 - Sentry - Error tracking
 - LogRocket - Session replay
@@ -442,18 +464,21 @@ When handling payments:
 ### Backup Strategy
 
 **What to Backup:**
+
 - Product data (`data/*.json` files)
 - Environment configuration
 - User-uploaded content (if any)
 - Database (if using)
 
 **Backup Schedule:**
+
 - Daily automated backups
 - Keep 30 days of daily backups
 - Keep 12 months of monthly backups
 - Store backups off-site
 
 **Testing Backups:**
+
 - Monthly restore test
 - Document restore procedure
 - Verify backup integrity
@@ -470,11 +495,13 @@ If issues occur after deployment:
 2. **Quick rollback options**
 
    **Heroku:**
+
    ```bash
    heroku rollback
    ```
 
    **PM2:**
+
    ```bash
    git checkout previous-stable-tag
    npm install
@@ -500,17 +527,21 @@ If issues occur after deployment:
 ### Production Optimizations
 
 1. **Enable compression**
+
    ```javascript
    const compression = require('compression');
    app.use(compression());
    ```
 
 2. **Cache static assets**
+
    ```javascript
-   app.use(express.static('public', {
-     maxAge: '1d',
-     etag: true
-   }));
+   app.use(
+     express.static('public', {
+       maxAge: '1d',
+       etag: true,
+     })
+   );
    ```
 
 3. **CDN for assets**
@@ -528,23 +559,27 @@ If issues occur after deployment:
 ### Common Issues
 
 **Port already in use:**
+
 ```bash
 lsof -i :3030
 kill -9 <PID>
 ```
 
 **Permission denied:**
+
 ```bash
 sudo chown -R deploy:deploy /path/to/app
 ```
 
 **Module not found:**
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
 **502 Bad Gateway (Nginx):**
+
 ```bash
 # Check if app is running
 pm2 list
@@ -555,6 +590,7 @@ sudo tail -f /var/log/nginx/error.log
 ## Support
 
 For deployment assistance:
+
 - Review [README.md](../README.md) for setup basics
 - Check [CONTRIBUTING.md](../CONTRIBUTING.md) for development workflow
 - Open an issue on GitHub

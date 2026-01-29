@@ -3,10 +3,7 @@
    ===================================== */
 .layout-minimal {
   min-height: 100vh;
-  background: radial-gradient(
-                    at top,
-                    hsl(150, 15%, 60%) 0%,
-                    hsl(100, 25%, 75%) 60%);
+  background: radial-gradient(at top, hsl(150, 15%, 60%) 0%, hsl(100, 25%, 75%) 60%);
 }
 
 #homepage-main {
@@ -743,40 +740,40 @@
   .minimal-hero-title {
     font-size: 3rem;
   }
-  
+
   .hero-cta-group {
     flex-direction: column;
     width: 100%;
   }
-  
+
   .minimal-cta {
     width: 100%;
   }
-  
+
   .value-props {
     grid-template-columns: 1fr 1fr;
   }
-  
+
   .category-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .featured-container {
     grid-template-columns: 1fr;
   }
-  
+
   .gallery-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .testimonials-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .newsletter-form {
     flex-direction: column;
   }
-  
+
   .trust-grid {
     grid-template-columns: 1fr;
   }

@@ -1,11 +1,13 @@
 # WordPress Integration Guide
 
 ## Overview
+
 This document explains how to integrate the Bad Moon Rizn apparel store with WordPress for easy content management without requiring coding knowledge.
 
 ## Architecture
 
 The front-end is built with vanilla JavaScript and can pull data from:
+
 1. **Local JSON files** (default) - `/data/colors.json` and `/data/designs.json`
 2. **WordPress REST API** - Dynamic loading from WordPress custom post types or WooCommerce
 
@@ -58,11 +60,13 @@ add_action('init', 'bmr_register_color_post_type');
 Install **Advanced Custom Fields (ACF)** plugin and create field groups:
 
 **For Designs:**
+
 - `design_image` (Image)
 - `data_name` (Text) - unique identifier (e.g., "its-a-togg-thing")
 - `related_designs` (Post Object - Multiple)
 
 **For Colors:**
+
 - `data_name` (Text) - unique identifier (e.g., "white")
 - `hex_color` (Color Picker)
 
@@ -78,7 +82,7 @@ add_action('rest_api_init', function() {
         'callback' => 'bmr_get_designs',
         'permission_callback' => '__return_true'
     ));
-    
+
     register_rest_route('bmr/v1', '/colors', array(
         'methods' => 'GET',
         'callback' => 'bmr_get_colors',
@@ -92,19 +96,19 @@ function bmr_get_designs() {
         'posts_per_page' => -1,
         'post_status' => 'publish'
     ));
-    
+
     $result = array();
     foreach($designs as $design) {
         $image = get_field('design_image', $design->ID);
         $related = get_field('related_designs', $design->ID);
         $related_names = array();
-        
+
         if($related) {
             foreach($related as $rel) {
                 $related_names[] = get_field('data_name', $rel->ID);
             }
         }
-        
+
         $result[] = array(
             'data-name' => get_field('data_name', $design->ID),
             'image' => basename($image['url']),
@@ -112,7 +116,7 @@ function bmr_get_designs() {
             'related' => $related_names
         );
     }
-    
+
     return array('designs' => $result);
 }
 
@@ -124,7 +128,7 @@ function bmr_get_colors() {
         'orderby' => 'menu_order',
         'order' => 'ASC'
     ));
-    
+
     $result = array();
     foreach($colors as $color) {
         $result[] = array(
@@ -133,7 +137,7 @@ function bmr_get_colors() {
             'title' => $color->post_title
         );
     }
-    
+
     return array('colors' => $result);
 }
 ```
@@ -145,22 +149,25 @@ In `assets/js/home.js` and `assets/js/product.js`, update:
 ```javascript
 const CONFIG = {
   useWordPress: true,
-  wordPressURL: 'https://your-wordpress-site.com/wp-json/bmr/v1'
+  wordPressURL: 'https://your-wordpress-site.com/wp-json/bmr/v1',
 };
 ```
 
 ### Option 2: WooCommerce Integration (For E-Commerce Features)
 
 #### 1. Install WooCommerce
+
 Install and activate WooCommerce plugin.
 
 #### 2. Configure Products
+
 - Create products as "Variable Products"
 - Add variations for colors and sizes
 - Use product attributes for design selection
 - Set inventory per variation
 
 #### 3. Use WooCommerce REST API
+
 Update configuration to use WooCommerce endpoints:
 
 ```javascript
@@ -168,11 +175,12 @@ const CONFIG = {
   useWordPress: true,
   wordPressURL: 'https://your-site.com/wp-json/wc/v3',
   consumerKey: 'your_consumer_key',
-  consumerSecret: 'your_consumer_secret'
+  consumerSecret: 'your_consumer_secret',
 };
 ```
 
 #### 4. Sync Inventory
+
 Create a WordPress plugin or use WooCommerce hooks to sync inventory:
 
 ```php
@@ -202,6 +210,7 @@ The JavaScript automatically falls back to local JSON if WordPress loading fails
 ### Adding a New Design (Without Code)
 
 **Using WordPress:**
+
 1. Go to WordPress Admin → Designs → Add New
 2. Enter design title (e.g., "Haunted By Goats")
 3. Upload design image
@@ -225,6 +234,7 @@ Edit `/data/designs.json`:
 ### Adding a New Color
 
 **Using WordPress:**
+
 1. Go to WordPress Admin → Colors → Add New
 2. Enter color name (e.g., "Purple")
 3. Fill in custom fields:
@@ -246,6 +256,7 @@ Edit `/data/colors.json`:
 ### Updating Inventory
 
 **Using WooCommerce:**
+
 1. Go to Products → Select product
 2. Go to Variations tab
 3. Update stock for each variation
@@ -264,17 +275,20 @@ Edit inventory object in `/assets/js/product.js` (temporary solution)
 ## Troubleshooting
 
 ### WordPress data not loading
+
 - Check CORS settings on WordPress
 - Verify REST API is enabled (`/wp-json/` is accessible)
 - Check browser console for errors
 - Verify custom endpoints are registered
 
 ### Images not displaying
+
 - Ensure images are in `/assets/images/` directory
 - Check file names match exactly (case-sensitive)
 - Verify image uploads in WordPress Media Library
 
 ### Inventory not syncing
+
 - Check WooCommerce product variations
 - Verify custom sync code is active
 - Check file permissions on `/data/` directory
@@ -298,6 +312,7 @@ Edit inventory object in `/assets/js/product.js` (temporary solution)
 ## Support
 
 For issues or questions, refer to:
+
 - WordPress REST API documentation
 - WooCommerce REST API documentation
 - This repository's README.md

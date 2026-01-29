@@ -29,8 +29,6 @@
       "image": null
     }
   },
-  "gallery": [
-    "http://localhost:8081/wp-content/uploads/2025/09/SorellaEvinEvans-768x1024.jpg"
-  ],
+  "gallery": ["http://localhost:8081/wp-content/uploads/2025/09/SorellaEvinEvans-768x1024.jpg"],
   "notes": ""
 }

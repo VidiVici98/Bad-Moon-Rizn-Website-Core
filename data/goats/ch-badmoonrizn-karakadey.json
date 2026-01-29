@@ -29,8 +29,6 @@
       "image": null
     }
   },
-  "gallery": [
-    "http://localhost:8081/wp-content/uploads/2025/01/Karakudder-768x1024.jpg"
-  ],
+  "gallery": ["http://localhost:8081/wp-content/uploads/2025/01/Karakudder-768x1024.jpg"],
   "notes": ""
 }

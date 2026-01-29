@@ -6,10 +6,12 @@
 const CONFIG = {
   useWordPress: false, // Set to true to load data from WordPress REST API
   wordPressURL: 'https://your-wordpress-site.com/wp-json/wp/v2',
-  localDataPath: './data'
+  localDataPath: './data',
 };
 
 // Load data from WordPress REST API or local JSON
+// Reserved for future WordPress integration
+// eslint-disable-next-line no-unused-vars
 async function loadProductData() {
   if (CONFIG.useWordPress) {
     try {
@@ -69,7 +71,7 @@ async function renderGallery() {
 
       const item = document.createElement('div');
       item.className = 'gallery-item';
-      
+
       item.innerHTML = `
         <div class="gallery-image-wrapper">
           <img src="${design.artwork}" alt="${design.name}">
@@ -79,12 +81,12 @@ async function renderGallery() {
           <p>$${price.toFixed(2)}</p>
         </div>
       `;
-      
+
       // Add click handler to navigate to catalog
       item.addEventListener('click', () => {
         window.location.href = 'catalog.html';
       });
-      
+
       grid.appendChild(item);
     });
   } catch (error) {
@@ -108,7 +110,7 @@ function setupNewsletterForm() {
   const form = document.getElementById('newsletterForm');
   if (!form) return;
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const emailInput = form.querySelector('input[type="email"]');
     const email = emailInput.value;
@@ -121,7 +123,7 @@ function setupNewsletterForm() {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ email })
+          body: JSON.stringify({ email }),
         });
 
         if (response.ok) {
@@ -158,9 +160,12 @@ async function initHomePage() {
 function updateCartCount() {
   const cart = JSON.parse(localStorage.getItem('cart')) || [];
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  
-  // You can add a cart count badge to the nav if desired
-  console.log('Cart has', totalItems, 'items');
+
+  // Update cart badge if it exists
+  const cartBadge = document.querySelector('.cart-badge, .cart-count');
+  if (cartBadge) {
+    cartBadge.textContent = totalItems;
+  }
 }
 
 // Initialize when DOM is ready
