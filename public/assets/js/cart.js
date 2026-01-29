@@ -5,6 +5,7 @@
 const cartContainer = document.getElementById('cartItems');
 const subtotalEl = document.getElementById('cartSubtotal');
 const totalEl = document.getElementById('cartTotal');
+const shippingEl = document.getElementById('cartShipping');
 const checkoutBtn = document.getElementById('checkoutBtn');
 const SHIPPING_RATE = 5.0;
 
@@ -136,6 +137,9 @@ function renderCart() {
   subtotalEl.textContent = formatPrice(subtotal);
   const total = subtotal + SHIPPING_RATE;
   totalEl.textContent = formatPrice(total);
+  if (shippingEl) {
+    shippingEl.textContent = formatPrice(SHIPPING_RATE);
+  }
 
   attachEventListeners();
 }
