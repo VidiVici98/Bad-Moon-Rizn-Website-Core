@@ -237,7 +237,7 @@ See `docs/ADDING_NEW_DESIGNS.md` for detailed instructions.
 ### Modifying Styles
 
 1. Use CSS variables from `:root` in `public/assets/css/styles.css`
-2. Never hardcode colors - always use variables
+2. Never hard-code colors - always use variables
 3. Test responsive design at all breakpoints
 4. Run `npm run format` before committing
 
