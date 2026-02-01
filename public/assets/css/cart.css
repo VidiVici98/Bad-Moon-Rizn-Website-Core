@@ -153,6 +153,90 @@
   padding-top: 0.8rem;
   margin-top: 0.8rem;
 }
+/* Promo Code Section */
+.cart-container .promo-code-section {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.8rem 0;
+  border-top: 1px dashed #ddd;
+  border-bottom: 1px dashed #ddd;
+}
+.cart-container .promo-input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+.cart-container .promo-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+.cart-container .apply-promo-btn {
+  padding: 0.6rem 1rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.cart-container .apply-promo-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+.cart-container .apply-promo-btn:disabled {
+  background: #10b981;
+  cursor: not-allowed;
+}
+.cart-container .discount-line {
+  color: #10b981;
+  font-weight: 600;
+}
+.cart-container .free-shipping-notice {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: #f0fdf4;
+  border-radius: 6px;
+}
+.cart-container .cart-summary hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 0.8rem 0;
+}
+.cart-container .total-line {
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding-top: 0.8rem;
+}
+/* Trust Badges */
+.cart-container .trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+.cart-container .trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+.cart-container .badge-icon {
+  font-size: 1.2rem;
+}
+.cart-container .badge-text {
+  font-weight: 500;
+}
 /* Checkout Button */
 .cart-container .checkout-btn {
   border-color: #2a64c4;

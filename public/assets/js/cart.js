@@ -6,8 +6,23 @@ const cartContainer = document.getElementById('cartItems');
 const subtotalEl = document.getElementById('cartSubtotal');
 const totalEl = document.getElementById('cartTotal');
 const shippingEl = document.getElementById('cartShipping');
+const discountEl = document.getElementById('cartDiscount');
+const discountLineEl = document.getElementById('discount');
 const checkoutBtn = document.getElementById('checkoutBtn');
+const promoCodeInput = document.getElementById('promoCode');
+const applyPromoBtn = document.getElementById('applyPromoBtn');
 const SHIPPING_RATE = 5.0;
+const FREE_SHIPPING_THRESHOLD = 50.0;
+
+// Promo codes (in production, validate these server-side)
+const PROMO_CODES = {
+  'GOAT10': { type: 'percentage', value: 10, description: '10% off' },
+  'SAVE5': { type: 'fixed', value: 5, description: '$5 off' },
+  'FREESHIP': { type: 'free_shipping', value: 0, description: 'Free shipping' },
+  'WELCOME15': { type: 'percentage', value: 15, description: '15% off your first order' }
+};
+
+let appliedPromo = null;
 
 // Retrieve cart data
 const cart = JSON.parse(localStorage.getItem('cart')) || [];
@@ -27,10 +42,19 @@ function renderCart() {
   cartContainer.innerHTML = '';
 
   if (cart.length === 0) {
-    cartContainer.innerHTML =
-      '<p>Your cart is empty. <a href="/product.html">Continue shopping</a>.</p>';
+    cartContainer.innerHTML = `
+      <div style="text-align:center;padding:2rem;">
+        <p style="font-size:1.2rem;margin-bottom:1rem;">Your cart is empty.</p>
+        <a href="/product.html" style="color:var(--primary-color);text-decoration:none;font-weight:600;">← Continue Shopping</a>
+        <div style="margin-top:2rem;">
+          <h3 style="margin-bottom:1rem;">Popular Products</h3>
+          <p style="color:#666;">Check out our bestselling designs!</p>
+        </div>
+      </div>
+    `;
     subtotalEl.textContent = formatPrice(0);
     totalEl.textContent = formatPrice(0);
+    if (shippingEl) shippingEl.textContent = formatPrice(0);
     return;
   }
 
@@ -134,11 +158,40 @@ function renderCart() {
     cartContainer.appendChild(div);
   });
 
+  // Calculate totals with promo code
+  let discount = 0;
+  let shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_RATE;
+
+  if (appliedPromo) {
+    const promo = PROMO_CODES[appliedPromo];
+    if (promo.type === 'percentage') {
+      discount = subtotal * (promo.value / 100);
+    } else if (promo.type === 'fixed') {
+      discount = Math.min(promo.value, subtotal);
+    } else if (promo.type === 'free_shipping') {
+      shipping = 0;
+    }
+  }
+
   subtotalEl.textContent = formatPrice(subtotal);
-  const total = subtotal + SHIPPING_RATE;
-  totalEl.textContent = formatPrice(total);
+
+  if (discount > 0) {
+    discountEl.textContent = `-${formatPrice(discount)}`;
+    discountLineEl.style.display = 'flex';
+  } else {
+    discountLineEl.style.display = 'none';
+  }
+
   if (shippingEl) {
-    shippingEl.textContent = formatPrice(SHIPPING_RATE);
+    shippingEl.textContent = shipping === 0 ? 'FREE' : formatPrice(shipping);
+  }
+
+  const total = subtotal - discount + shipping;
+  totalEl.textContent = formatPrice(total);
+
+  // Save promo code to localStorage for checkout
+  if (appliedPromo) {
+    localStorage.setItem('appliedPromo', appliedPromo);
   }
 
   attachEventListeners();
@@ -174,10 +227,51 @@ function attachEventListeners() {
   });
 }
 
+// Promo code handling
+if (applyPromoBtn) {
+  applyPromoBtn.addEventListener('click', () => {
+    const code = promoCodeInput.value.trim().toUpperCase();
+    if (!code) {
+      alert('Please enter a promo code.');
+      return;
+    }
+
+    if (PROMO_CODES[code]) {
+      appliedPromo = code;
+      const promo = PROMO_CODES[code];
+      alert(`Promo code applied! ${promo.description}`);
+      promoCodeInput.value = '';
+      promoCodeInput.disabled = true;
+      applyPromoBtn.textContent = 'Applied ✓';
+      applyPromoBtn.disabled = true;
+      renderCart();
+    } else {
+      alert('Invalid promo code. Please try again.');
+    }
+  });
+}
+
 // Checkout
 checkoutBtn.addEventListener('click', () => {
-  alert('Proceeding to checkout (to be implemented)');
+  if (cart.length === 0) {
+    alert('Your cart is empty. Please add items before checking out.');
+    return;
+  }
+  window.location.href = '/checkout.html';
 });
 
 // Initialize
+// Check if there's a saved promo code
+const savedPromo = localStorage.getItem('appliedPromo');
+if (savedPromo && PROMO_CODES[savedPromo]) {
+  appliedPromo = savedPromo;
+  if (promoCodeInput) {
+    promoCodeInput.disabled = true;
+    promoCodeInput.value = savedPromo;
+  }
+  if (applyPromoBtn) {
+    applyPromoBtn.textContent = 'Applied ✓';
+    applyPromoBtn.disabled = true;
+  }
+}
 renderCart();
