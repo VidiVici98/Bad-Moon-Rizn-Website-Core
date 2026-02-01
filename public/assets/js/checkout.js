@@ -328,10 +328,15 @@ const savedCustomerData = localStorage.getItem('customerData');
 if (savedCustomerData) {
   try {
     const data = JSON.parse(savedCustomerData);
+    const fieldMapping = {
+      firstName: 'firstName',
+      lastName: 'lastName',
+      email: 'customerEmail'
+    };
+
     Object.keys(data).forEach(key => {
-      const input = document.getElementById(key === 'firstName' ? 'firstName' :
-        key === 'lastName' ? 'lastName' :
-          key === 'customerEmail' ? 'customerEmail' : key);
+      const inputId = fieldMapping[key] || key;
+      const input = document.getElementById(inputId);
       if (input && data[key]) {
         input.value = data[key];
       }
