@@ -712,8 +712,8 @@ button::after, .btn::after {
 }
 
 button:active::after, .btn:active::after {
-  width: 300px;
-  height: 300px;
+  width: 200%;
+  height: 200%;
 }
 
 /* Primary button enhancement */
