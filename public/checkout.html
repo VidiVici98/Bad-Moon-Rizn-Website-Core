@@ -14,29 +14,141 @@
 <header id="header-embed-container"></header>
 <nav id="breadcrumbs"></nav>
   <div class="site-header">
-    <h1>BadMoonRizn Apparel — Checkout</h1>
-    <a class="back-link" href="product.html">← Back to shop</a>
+    <h1>Checkout</h1>
+    <a class="back-link" href="cart.html">← Back to cart</a>
   </div>
+  
+  <!-- Progress Indicator -->
+  <div class="checkout-progress">
+    <div class="progress-step active">
+      <div class="step-number">1</div>
+      <div class="step-label">Information</div>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <div class="step-number">2</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <div class="step-number">3</div>
+      <div class="step-label">Complete</div>
+    </div>
+  </div>
+  
   <main class="checkout-page">
     <section class="checkout-left">
-      <div class="cart-items" id="cartItems"></div>
+      <!-- Customer Information Section -->
+      <div class="checkout-section" id="customerInfoSection">
+        <h2>Contact Information</h2>
+        <form id="customerInfoForm" class="info-form">
+          <div class="form-group">
+            <label for="customerEmail">Email *</label>
+            <input type="email" id="customerEmail" name="email" required placeholder="your@email.com">
+            <span class="form-hint">We'll send your order confirmation here</span>
+          </div>
+          
+          <h3 style="margin-top:1.5rem;">Shipping Address</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <input type="text" id="address" name="address" required placeholder="Street address">
+          </div>
+          
+          <div class="form-group">
+            <label for="apartment">Apartment, suite, etc. (optional)</label>
+            <input type="text" id="apartment" name="apartment">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input type="text" id="state" name="state" required placeholder="e.g., CA">
+            </div>
+            <div class="form-group">
+              <label for="zipCode">ZIP Code *</label>
+              <input type="text" id="zipCode" name="zipCode" required pattern="[0-9]{5}">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+            <span class="form-hint">In case we need to contact you about your order</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="orderNotes">Order Notes (optional)</label>
+            <textarea id="orderNotes" name="orderNotes" rows="3" placeholder="Any special instructions for your order?"></textarea>
+          </div>
+          
+          <button type="button" id="continueToPaymentBtn" class="continue-btn">Continue to Payment →</button>
+        </form>
+      </div>
+      
+      <!-- Payment Section (initially hidden) -->
+      <div class="checkout-section" id="paymentSection" style="display:none;">
+        <h2>Payment</h2>
+        <div class="payment-methods-display">
+          <span>We accept:</span>
+          <div class="payment-icons">
+            <span class="payment-icon">💳</span>
+            <span class="payment-label">Credit/Debit Cards</span>
+          </div>
+        </div>
+        
+        <div class="cart-items" id="cartItems"></div>
+      </div>
     </section>
+    
     <aside class="checkout-right">
       <div class="cart-summary">
         <h2>Order Summary</h2>
-        <p>Subtotal <span id="checkoutSubtotal">$0.00</span></p>
-        <p>Shipping <span id="checkoutShipping">$5.00</span></p>
-        <p id="total">Total <strong id="checkoutTotal">$0.00</strong></p>
+        <div id="orderItemsSummary" class="order-items-preview"></div>
         <hr>
-        <h3>Payment</h3>
-        <div id="card-container">
-          <p id="small-muted">Loading payment form...</p>
+        <p>Subtotal <span id="checkoutSubtotal">$0.00</span></p>
+        <p id="discountLine" style="display:none;color:#10b981;font-weight:600;">Discount <span id="checkoutDiscount">-$0.00</span></p>
+        <p>Shipping <span id="checkoutShipping">$5.00</span></p>
+        <p class="free-shipping-notice">🚚 Free shipping on orders over $50</p>
+        <hr>
+        <p id="total" class="total-line">Total <strong id="checkoutTotal">$0.00</strong></p>
+        
+        <!-- Payment form (shown when in payment step) -->
+        <div id="paymentFormContainer" style="display:none;">
+          <h3 style="margin-top:1.5rem;">Payment Details</h3>
+          <div id="card-container">
+            <p id="small-muted">Loading payment form...</p>
+          </div>
+          <div id="payment-errors" role="alert" style="color:crimson;margin-top:.5rem;"></div>
+          <form id="checkoutForm" style="margin-top:1rem;">
+            <button id="pay-button" type="submit" class="checkout-btn">Complete Order</button>
+          </form>
+          <div class="security-badges">
+            <div class="security-badge">
+              <span>🔒</span>
+              <span>Secure SSL Encryption</span>
+            </div>
+            <div class="security-badge">
+              <span>💯</span>
+              <span>30-Day Money-Back Guarantee</span>
+            </div>
+          </div>
+          <p style="margin-top:0.5rem;font-size:0.85rem;color:#666;text-align:center;">Using Square sandbox for test payments.</p>
         </div>
-        <div id="payment-errors" role="alert" style="color:crimson;margin-top:.5rem;"></div>
-        <form id="checkoutForm" style="margin-top:1rem;">
-          <button id="pay-button" type="submit" class="checkout-btn">Pay</button>
-        </form>
-        <p style="margin-top:0.5rem;font-size:0.9rem;color:#666;">Using Square sandbox for test payments.</p>
       </div>
     </aside>
   </main>

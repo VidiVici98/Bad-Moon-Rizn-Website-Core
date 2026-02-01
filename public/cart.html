@@ -22,9 +22,36 @@
     <aside class="cart-summary">
       <h2>Order Summary</h2>
       <p id="subtotal">Subtotal: <span id="cartSubtotal">$0.00</span></p>
+      
+      <!-- Promo Code Section -->
+      <div class="promo-code-section">
+        <input type="text" id="promoCode" class="promo-input" placeholder="Enter promo code">
+        <button id="applyPromoBtn" class="apply-promo-btn">Apply</button>
+      </div>
+      <p id="discount" class="discount-line" style="display:none;">Discount: <span id="cartDiscount">-$0.00</span></p>
+      
       <p id="shipping">Shipping: <span id="cartShipping">$5.00</span></p>
-      <p id="total">Total: <span id="cartTotal">$0.00</span></p>
+      <p class="free-shipping-notice">🚚 Free shipping on orders over $50</p>
+      <hr>
+      <p id="total" class="total-line">Total: <span id="cartTotal">$0.00</span></p>
+      
       <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+      
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <span class="badge-icon">🔒</span>
+          <span class="badge-text">Secure Checkout</span>
+        </div>
+        <div class="trust-badge">
+          <span class="badge-icon">↩️</span>
+          <span class="badge-text">30-Day Returns</span>
+        </div>
+        <div class="trust-badge">
+          <span class="badge-icon">💯</span>
+          <span class="badge-text">Money-Back Guarantee</span>
+        </div>
+      </div>
     </aside>
   </main>
   <footer id="footer-embed-container"></footer>
