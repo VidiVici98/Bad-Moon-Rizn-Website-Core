@@ -10,7 +10,7 @@ const path = require('path');
 
 // Screenshot configuration
 const BASE_URL = 'http://localhost:3030';
-const REPO_ROOT = '/home/runner/work/Bad-Moon-Rizn-Website-Core/Bad-Moon-Rizn-Website-Core';
+const REPO_ROOT = path.resolve(__dirname, '..');
 const OUTPUT_DIR = path.join(REPO_ROOT, 'docs/screenshots');
 const DESKTOP_DIR = path.join(OUTPUT_DIR, 'desktop');
 const MOBILE_DIR = path.join(OUTPUT_DIR, 'mobile');
@@ -46,34 +46,38 @@ const PRODUCT_STATES = [
     name: 'product-black-shirt',
     description: 'Product page with black shirt',
     actions: async (page) => {
-      await page.waitForTimeout(2000);
+      await page.waitForLoadState('networkidle');
       // Select black color
       const blackBtn = await page.$('[data-color="#000000"]');
-      if (blackBtn) await blackBtn.click();
-      await page.waitForTimeout(1000);
+      if (blackBtn) {
+        await blackBtn.click();
+        await page.waitForLoadState('domcontentloaded');
+      }
     }
   },
   {
     name: 'product-hoodie',
     description: 'Product page with hoodie selected',
     actions: async (page) => {
-      await page.waitForTimeout(2000);
+      await page.waitForLoadState('networkidle');
       // Select hoodie
       const hoodieBtn = await page.$('[data-product-type="hoodie"]');
-      if (hoodieBtn) await hoodieBtn.click();
-      await page.waitForTimeout(1000);
+      if (hoodieBtn) {
+        await hoodieBtn.click();
+        await page.waitForLoadState('domcontentloaded');
+      }
     }
   },
   {
     name: 'product-with-design',
     description: 'Product page with design selected',
     actions: async (page) => {
-      await page.waitForTimeout(2000);
+      await page.waitForLoadState('networkidle');
       // Select a design from dropdown
       const designSelect = await page.$('#design-dropdown');
       if (designSelect) {
-        await designSelect.selectOption({ index: 1 }); // Select first design
-        await page.waitForTimeout(1000);
+        await designSelect.selectOption({ index: 1 }); // Select second design option
+        await page.waitForLoadState('domcontentloaded');
       }
     }
   }
@@ -172,7 +176,8 @@ async function captureAllPages() {
       try {
         const url = `${BASE_URL}${pageConfig.url}`;
         await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
-        await page.waitForTimeout(2000); // Wait for any animations
+        // Wait for page to be fully rendered
+        await page.waitForLoadState('domcontentloaded');
         
         const filepath = path.join(outputDir, `${pageConfig.name}-${viewport}.png`);
         await captureScreenshot(page, filepath);
@@ -188,7 +193,7 @@ async function captureAllPages() {
       try {
         await addItemsToCart(page);
         await page.goto(`${BASE_URL}/cart.html`, { waitUntil: 'networkidle' });
-        await page.waitForTimeout(2000);
+        await page.waitForLoadState('domcontentloaded');
         
         const filepath = path.join(outputDir, '04-cart-with-items-desktop.png');
         await captureScreenshot(page, filepath);
@@ -200,7 +205,7 @@ async function captureAllPages() {
       console.log('Capturing: 05-checkout-with-items (Checkout with demo items)');
       try {
         await page.goto(`${BASE_URL}/checkout.html`, { waitUntil: 'networkidle' });
-        await page.waitForTimeout(2000);
+        await page.waitForLoadState('domcontentloaded');
         
         const filepath = path.join(outputDir, '05-checkout-with-items-desktop.png');
         await captureScreenshot(page, filepath);
